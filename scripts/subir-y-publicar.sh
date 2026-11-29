@@ -33,5 +33,8 @@ for LOTE in "$@"; do
   done
 done
 rm -f .pasada.tmp
+# Subtítulos de lo recién subido (scripts/subtitulos.py): van al repo junto con el catálogo.
+python scripts/subtitulos.py --aplicar > /dev/null 2>&1 && git add subs && git commit -q -m "chore(subtitulos): subtítulos de las películas nuevas" -m "Co-Authored-By: Claude <noreply@anthropic.com>" -- subs src/data/catalog.json
 publicar
+git push -q origin HEAD && git push -q origin HEAD:main
 echo "=== Fin $(date '+%F %T') ==="
