@@ -2,6 +2,8 @@ export interface Subtitle {
   lang: string
   label: string
   src: string
+  /** Turned on by itself: the forced track, for the parts spoken in another language. */
+  default?: boolean
 }
 
 export interface Movie {

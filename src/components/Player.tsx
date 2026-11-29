@@ -89,7 +89,10 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit }: Pro
   const [buffered, setBuffered] = useState(0)
   const [waiting, setWaiting] = useState(true)
   const [error, setError] = useState('')
-  const [subIndex, setSubIndex] = useState(-1)
+  const [subIndex, setSubIndex] = useState(() => (movie.subtitles ?? []).findIndex((s) => s.default))
+  // Subtitle files live on another origin; read as text and served from blob: URLs, a <track> needs
+  // no CORS on the <video> (which would turn every video request into a CORS one).
+  const [subUrls, setSubUrls] = useState<Record<string, string>>({})
   const [flash, setFlash] = useState('')
   const [scrub, setScrubState] = useState<number | null>(null)
   const [fullscreen, setFullscreen] = useState(false)
@@ -240,10 +243,34 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit }: Pro
   }, [movie, startAt])
 
   useEffect(() => {
+    const list = movie.subtitles ?? []
+    setSubIndex(list.findIndex((s) => s.default))
+    setSubUrls({})
+    let alive = true
+    const made: string[] = []
+    list.forEach((s) =>
+      fetch(s.src)
+        .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
+        .then((text) => {
+          const url = URL.createObjectURL(new Blob([text], { type: 'text/vtt' }))
+          made.push(url)
+          if (alive) setSubUrls((cur) => ({ ...cur, [s.src]: url }))
+        })
+        .catch(() => undefined),
+    )
+    return () => {
+      alive = false
+      made.forEach((u) => URL.revokeObjectURL(u))
+    }
+  }, [movie])
+
+  useEffect(() => {
     const tracks = videoRef.current?.textTracks
     if (!tracks) return
-    for (let i = 0; i < tracks.length; i++) tracks[i].mode = i === subIndex ? 'showing' : 'disabled'
-  }, [subIndex])
+    // Tracks are added as their files arrive, so match them by label, not by position.
+    const want = movie.subtitles?.[subIndex]?.label
+    for (let i = 0; i < tracks.length; i++) tracks[i].mode = tracks[i].label === want ? 'showing' : 'disabled'
+  }, [subIndex, subUrls, movie.subtitles])
 
   const poke = useCallback(() => {
     // Con los controles ocultos no se refresca el reloj (ver onTimeUpdate): al reaparecer,
@@ -486,9 +513,9 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit }: Pro
           fail(v.error?.code)
         }}
       >
-        {subs.map((s) => (
-          <track key={s.lang} kind="subtitles" srcLang={s.lang} label={s.label} src={s.src} />
-        ))}
+        {subs.map((s) =>
+          subUrls[s.src] ? <track key={s.lang} kind="subtitles" srcLang={s.lang.slice(0, 2)} label={s.label} src={subUrls[s.src]} /> : null,
+        )}
       </video>
 
       {waiting && !error && (
