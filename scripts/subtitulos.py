@@ -3,6 +3,7 @@
 
     python scripts/subtitulos.py              # qué haría
     python scripts/subtitulos.py --aplicar    # escribe subs/*.vtt y los pone en el catálogo
+    python scripts/subtitulos.py --todas      # rehace también las que ya tienen subtítulos
 
 Cada original se busca en la carpeta de Telegram y en E:\\KinoPulse_Backup\\originales. Se
 reconoce qué película es por los lotes (scripts/upload-batch*.py) y, si no está en ninguno, por
@@ -21,6 +22,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 import unicodedata
 from pathlib import Path
 
@@ -101,10 +103,21 @@ def pistas(ruta):
     return res
 
 
-def a_vtt(ruta, n):
-    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ruta), "-map", f"0:s:{n}", "-f", "webvtt", "-"],
-                       capture_output=True, text=True, encoding="utf-8")
-    return r.stdout if r.returncode == 0 else ""
+def a_vtt(ruta, numeros):
+    """Todas las pistas pedidas en una sola lectura del archivo (en un disco USB, leerlo una vez
+    por pista multiplicaba el tiempo). Devuelve {número: texto webvtt}."""
+    if not numeros:
+        return {}
+    with tempfile.TemporaryDirectory() as tmp:
+        cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(ruta)]
+        for n in numeros:
+            cmd += ["-map", f"0:s:{n}", "-f", "webvtt", str(Path(tmp) / f"{n}.vtt")]
+        subprocess.run(cmd, capture_output=True)
+        res = {}
+        for n in numeros:
+            f = Path(tmp) / f"{n}.vtt"
+            res[n] = f.read_text(encoding="utf-8", errors="replace") if f.exists() else ""
+        return res
 
 
 def lineas(vtt):
@@ -125,11 +138,13 @@ def main():
             if ruta.suffix.lower() not in VIDEO:
                 continue
             m = pelicula_de(ruta.name, catalogo, lotes)
-            if not m or m["id"] in nuevos:
+            if not m or m["id"] in nuevos or (m.get("subtitles") and "--todas" not in sys.argv):
                 continue
             candidatas = []
-            for p in pistas(ruta):
-                vtt = a_vtt(ruta, p["n"])
+            encontradas = pistas(ruta)
+            textos = a_vtt(ruta, [p["n"] for p in encontradas])
+            for p in encontradas:
+                vtt = textos.get(p["n"], "")
                 if lineas(vtt) >= 3:
                     candidatas.append({**p, "vtt": vtt, "lineas": lineas(vtt)})
             if not candidatas:
