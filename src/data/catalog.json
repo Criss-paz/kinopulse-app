@@ -7867,6 +7867,21 @@
           "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_418.es.vtt"
         }
       ]
+    },
+    {
+      "id": "kp_419",
+      "title": "Doctor Strange en el multiverso de la locura",
+      "year": 2022,
+      "duration": 127,
+      "category": "superheroes",
+      "rating": "+16",
+      "synopsis": "Doctor Strange protege a America Chavez, una joven capaz de viajar entre universos, de una amenaza que resulta ser alguien muy cercano: la Bruja Escarlata.",
+      "poster": "https://image.tmdb.org/t/p/w780/PnF6nvTRGLWOiLpUYnJSYGOZHx.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/AdyJH8kDm8xT8IKTlgpEC15ny4u.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0f4574a9c7.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
