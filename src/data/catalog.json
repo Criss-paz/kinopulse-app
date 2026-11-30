@@ -8122,6 +8122,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_436",
+      "title": "Scary Movie 2: Otra película de miedo",
+      "year": 2001,
+      "duration": 83,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Cindy y sus amigos aceptan pasar una noche en una mansión embrujada para un experimento universitario, en una parodia de El exorcista y las películas de casas encantadas.",
+      "poster": "https://image.tmdb.org/t/p/w780/90G7YLxKXbEdfcRvlOSRBwbTLS6.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/cjSB3ZjaMpaa9oHFyeYha3KG0mp.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4df7d621fc.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
