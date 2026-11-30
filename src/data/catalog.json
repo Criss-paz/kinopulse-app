@@ -7912,6 +7912,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_422",
+      "title": "Kick-Ass 2",
+      "year": 2013,
+      "duration": 103,
+      "category": "superheroes",
+      "rating": "+16",
+      "synopsis": "Kick-Ass se une a un grupo de vigilantes enmascarados, mientras el hijo del mafioso que derrotó se convierte en el primer supervillano del mundo para vengarse.",
+      "poster": "https://image.tmdb.org/t/p/w780/wjFX0jaUl7tfgN0CDAbdgqqRwOT.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/dHBYguQvCDa00GMoidNYa7IOD8y.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_e11f63ebf8.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
