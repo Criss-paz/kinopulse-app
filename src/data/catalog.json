@@ -8107,6 +8107,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_435",
+      "title": "Scary Movie: Una película de miedo",
+      "year": 2000,
+      "duration": 89,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Un grupo de adolescentes que encubrió un accidente es perseguido por un asesino enmascarado en esta parodia de Scream y otras películas de terror.",
+      "poster": "https://image.tmdb.org/t/p/w780/kfAiQqJGnfbQj52Bna7Ohlu04y3.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/m5dA4JZsj78EBTa2D6imWOAebwB.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_bb41b269c9.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
