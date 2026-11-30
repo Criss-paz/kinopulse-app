@@ -8062,6 +8062,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_432",
+      "title": "¿Qué pasó ayer?",
+      "year": 2009,
+      "duration": 100,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Tres amigos despiertan en Las Vegas tras una despedida de soltero sin recordar nada, con un tigre en el baño y sin rastro del novio, que se casa en dos días.",
+      "poster": "https://image.tmdb.org/t/p/w780/kZaaJQEi7n3mrBct1H3l2g45Ijb.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/iuRVt8tFiXDPGgzavhuSa3QHRxD.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_ca28e42884.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
