@@ -7987,6 +7987,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_427",
+      "title": "Angry Birds: La película",
+      "year": 2016,
+      "duration": 97,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "En una isla de aves que no vuelan, el gruñón Red y sus amigos Chuck y Bomb sospechan de unos cerdos verdes recién llegados que parecen demasiado amistosos.",
+      "poster": "https://image.tmdb.org/t/p/w780/ndFOgZXIBdAobly9YO595lUb79E.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/o4mhrLxv6I70kvYA42qANGUF7ya.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_056403f1bf.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
