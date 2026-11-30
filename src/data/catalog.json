@@ -8167,6 +8167,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_439",
+      "title": "Una loca película de Esparta",
+      "year": 2008,
+      "duration": 86,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "El rey Leónidas reúne a trece espartanos para enfrentar al ejército persa en esta parodia de 300 y de la cultura pop.",
+      "poster": "https://image.tmdb.org/t/p/w780/iX4ArGBpWfUEqu12knFb5ptUx9U.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/8D3dBwSoPSGWRusbTYS8oR1tAu9.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_662749bcfc.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
