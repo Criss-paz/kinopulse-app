@@ -7972,6 +7972,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_426",
+      "title": "Super Mario Bros. La película",
+      "year": 2023,
+      "duration": 92,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Mario, un plomero de Brooklyn, llega al Reino Champiñón y se une a la princesa Peach para rescatar a su hermano Luigi y detener al malvado Bowser.",
+      "poster": "https://image.tmdb.org/t/p/w780/zNKs1T0VZuJiVuhuL5GSCNkGdxf.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/9n2tJBplPbgR2ca05hS5CKXwP2c.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c78db43365.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
