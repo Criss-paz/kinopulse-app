@@ -8077,6 +8077,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_433",
+      "title": "¿Qué pasó ayer? Parte II",
+      "year": 2011,
+      "duration": 102,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "La manada viaja a Tailandia para la boda de Stu y, tras otra noche descontrolada en Bangkok, debe encontrar al hermano menor de la novia.",
+      "poster": "https://image.tmdb.org/t/p/w780/dzaVnS19yDTkkGZRlf89sND75i7.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/aGmsekNU5cMOkJMpbdRutkvmVMl.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f17fbd4c74.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
