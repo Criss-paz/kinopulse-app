@@ -7927,6 +7927,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_423",
+      "title": "Sonic: La película",
+      "year": 2020,
+      "duration": 99,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Sonic, un erizo azul supersónico, llega a la Tierra y se alía con un sheriff de pueblo para escapar del malvado Dr. Robotnik, que quiere usar sus poderes para dominar el mundo.",
+      "poster": "https://image.tmdb.org/t/p/w780/u1mezbnfvthluOFa6nmwu6SMW11.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/stmYfCUGd8Iy6kAMBr6AmWqx8Bq.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_db884fcfe5.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
