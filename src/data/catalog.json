@@ -8092,6 +8092,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_434",
+      "title": "¿Qué pasó ayer? Parte III",
+      "year": 2013,
+      "duration": 100,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Esta vez no hay boda ni despedida: la manada debe rescatar a Doug de un gánster, y para eso necesita encontrar al impredecible Mr. Chow.",
+      "poster": "https://image.tmdb.org/t/p/w780/1goOfrB3ZRnoJenHHIDqiskMi9q.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/o8ZS811VjYbBi4pRYwILLdWCVey.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a89b396fa9.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
