@@ -8152,6 +8152,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_438",
+      "title": "Jackass para siempre",
+      "year": 2022,
+      "duration": 96,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Johnny Knoxville y su equipo vuelven con una nueva tanda de bromas y acrobacias extremas, más absurdas y dolorosas que nunca.",
+      "poster": "https://image.tmdb.org/t/p/w780/rCfviMjtmvMJUGBWK1xjUsQhn7S.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/f2J8DpT5bqV0AiI9VVcfiuqKo5l.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_01d3fe1c49.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
