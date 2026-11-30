@@ -8212,6 +8212,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_442",
+      "title": "Priest: El vengador",
+      "year": 2011,
+      "duration": 87,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "En un mundo arrasado por la guerra entre humanos y vampiros, un sacerdote guerrero desobedece a la Iglesia para rescatar a su sobrina, secuestrada por los vampiros.",
+      "poster": "https://image.tmdb.org/t/p/w780/fBs0ScJQPb2xi0Jt9BGPcdaITvh.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/fqoNZ3X6AW8UoF6ACrBnm8l5Ii9.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_83ef50d244.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
