@@ -7957,6 +7957,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_425",
+      "title": "Sonic 3: La película",
+      "year": 2024,
+      "duration": 110,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Sonic, Knuckles y Tails se enfrentan a Shadow, un misterioso erizo con poderes nunca vistos, y a una alianza inesperada entre los Robotnik.",
+      "poster": "https://image.tmdb.org/t/p/w780/nRJH3KgLc3dMLaDJgLQ9u7CxsJg.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/zOpe0eHsq0A2NvNyBbtT6sj53qV.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_090b1d6aac.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
