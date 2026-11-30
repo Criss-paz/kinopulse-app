@@ -8197,6 +8197,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_441",
+      "title": "13 fantasmas",
+      "year": 2001,
+      "duration": 91,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Una familia hereda la mansión de un tío excéntrico, una casa de cristal que resulta ser una máquina que mantiene atrapados a doce fantasmas peligrosos.",
+      "poster": "https://image.tmdb.org/t/p/w780/77pqeCDToMB0EpfJyT8JUiupze1.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/x30bpi16AFWrfGVhYMqujbcCAWS.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c019bb163e.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
