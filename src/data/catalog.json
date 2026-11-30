@@ -8182,6 +8182,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_440",
+      "title": "¿Y dónde está el fantasma?",
+      "year": 2013,
+      "duration": 86,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Malcolm se muda con su novia, pero descubre que ella está poseída por un demonio, en esta parodia de Actividad paranormal.",
+      "poster": "https://image.tmdb.org/t/p/w780/pAVGfrADDvKMgoZnJLSCiLBCCiG.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/mgnMFeLCEaNTOiD7w2DOaqzddyJ.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1fce2c7853.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
