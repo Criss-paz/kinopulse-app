@@ -8002,6 +8002,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_428",
+      "title": "Angry Birds 2: La película",
+      "year": 2019,
+      "duration": 97,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Las aves y los cerdos dejan de lado su rivalidad para unir fuerzas contra una nueva amenaza que llega desde una isla helada.",
+      "poster": "https://image.tmdb.org/t/p/w780/i3jIGEdv9shazc4cqBmIKCXpX4u.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/tTVjF5q63fli9ecSg5L9ljHibKJ.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_3ea3abf2af.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
