@@ -8017,6 +8017,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_429",
+      "title": "Emoji: La película",
+      "year": 2017,
+      "duration": 86,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Gene, un emoji que puede hacer muchas expresiones en lugar de una sola, emprende un viaje por las aplicaciones del teléfono para convertirse en un emoji normal.",
+      "poster": "https://image.tmdb.org/t/p/w780/3Gsc5NFpeT22l43sEHd7rVZSbXK.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/kTrgxhRSj2sun89bDbnGCPBiey6.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a948355250.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
