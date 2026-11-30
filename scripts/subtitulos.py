@@ -147,13 +147,23 @@ def main():
                 vtt = textos.get(p["n"], "")
                 if lineas(vtt) >= 3:
                     candidatas.append({**p, "vtt": vtt, "lineas": lineas(vtt)})
+            # Subtítulos sueltos junto al video (Pelicula.1080P_Track05.srt): mismo nombre al principio.
+            base = ruta.stem.lower()
+            for suelto in sorted(carpeta.iterdir()):
+                if suelto.suffix.lower() in (".srt", ".ass", ".ssa", ".vtt") and suelto.name.lower().startswith(base):
+                    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(suelto), "-f", "webvtt", "-"],
+                                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+                    if lineas(r.stdout) >= 3:
+                        candidatas.append({"n": suelto.name, "titulo": suelto.name.lower(), "vtt": r.stdout,
+                                           "lineas": lineas(r.stdout), "forzada": "forz" in suelto.name.lower()})
             if not candidatas:
                 continue
             completa = max(candidatas, key=lambda p: p["lineas"])
             if completa["lineas"] < MIN_COMPLETOS or completa["forzada"]:
                 completa = None
             forzadas = [p for p in candidatas if p is not completa and
-                        (p["forzada"] or (completa and p["lineas"] < completa["lineas"] * 0.35))]
+                        (p["forzada"] or (completa and p["lineas"] < completa["lineas"] * 0.35)
+                         or (not completa and p["lineas"] < MIN_COMPLETOS))]
             forzada = max(forzadas, key=lambda p: p["lineas"]) if forzadas else None
             subs = []
             if forzada:
