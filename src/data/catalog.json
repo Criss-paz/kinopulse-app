@@ -8568,6 +8568,34 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_447",
+      "title": "Una batalla tras otra",
+      "year": 2025,
+      "duration": 162,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "Bob, un exrevolucionario que vive escondido con su hija, ve cómo su pasado vuelve a alcanzarlo cuando un viejo enemigo reaparece y ella desaparece, en esta película de Paul Thomas Anderson.",
+      "poster": "https://image.tmdb.org/t/p/w780/kgVBwI8V4jjYTEbfyugEr6sDa7v.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/hiazLNa1UXuX35OTnMQRKOx3eTk.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_7691412981.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es-forzados",
+          "label": "Español (solo otros idiomas)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_447.forzados.vtt",
+          "default": true
+        },
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_447.es.vtt"
+        }
+      ]
     }
   ]
 }
