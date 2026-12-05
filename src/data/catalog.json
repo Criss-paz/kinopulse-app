@@ -8525,6 +8525,21 @@
           "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_444.es.vtt"
         }
       ]
+    },
+    {
+      "id": "kp_445",
+      "title": "Espías a escondidas",
+      "year": 2019,
+      "duration": 102,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Lance Sterling, el mejor espía del mundo, termina convertido en paloma por un invento de Walter, un joven científico, y ambos deberán trabajar juntos para salvar el mundo.",
+      "poster": "https://image.tmdb.org/t/p/w780/kKBHCrorQRfFMksOXLq38yyDIJK.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/uG1v9Hk1XKICd6IJChRR20mBh8i.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_96468d050a.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
