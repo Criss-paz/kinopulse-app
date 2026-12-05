@@ -8539,6 +8539,34 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_96468d050a.mp4",
       "type": "mp4",
       "license": "Private Stream",
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es-forzados",
+          "label": "Español (solo otros idiomas)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_445.forzados.vtt",
+          "default": true
+        },
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_445.es.vtt"
+        }
+      ]
+    },
+    {
+      "id": "kp_446",
+      "title": "Street Fighter (2026)",
+      "year": 2026,
+      "duration": 124,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "Ryu, Ken y otros grandes peleadores son atraídos a un torneo mundial de artes marciales que esconde una conspiración mucho más peligrosa que cualquier rival en el ring.",
+      "poster": "https://image.tmdb.org/t/p/w780/rmTVgrYx06UuXirxQgDYYvJ8pwq.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/4ZQoQ5OeTHI2gsKMwRhb6UStG6y.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_046daf2a20.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
       "source": "HuggingFace CDN"
     }
   ]
