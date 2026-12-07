@@ -9247,6 +9247,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_462",
+      "title": "Nosotros (Us)",
+      "year": 2019,
+      "duration": 116,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Una familia de vacaciones en la playa es aterrorizada por un grupo de desconocidos que son idénticos a ellos, como dobles malvados.",
+      "poster": "https://image.tmdb.org/t/p/w780/kUEbVMrs80nWXtTA8tKd8jRwnIn.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/sC0b8iPUHfZdD8kseLiHw3N8gkp.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a15ebc099a.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
