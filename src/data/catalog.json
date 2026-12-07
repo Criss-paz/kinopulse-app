@@ -9262,6 +9262,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_463",
+      "title": "Los otros",
+      "year": 2001,
+      "duration": 104,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "En una mansión aislada tras la Segunda Guerra Mundial, una madre que protege a sus hijos fotosensibles empieza a sospechar que la casa está habitada por presencias.",
+      "poster": "https://image.tmdb.org/t/p/w780/5lxDhfR0TCPvkmYnod0GWqlorzc.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/FY0NvzWMeCZeF3xdHIu0GtFHj7.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_ca66131ead.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
