@@ -9307,6 +9307,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_466",
+      "title": "Annabelle 2: La creación",
+      "year": 2017,
+      "duration": 110,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Años después de la muerte de su hija, un fabricante de muñecas recibe en su casa a una monja y a unas huérfanas, que despiertan a su creación más temida: Annabelle.",
+      "poster": "https://image.tmdb.org/t/p/w780/dpdPo1kPE5y1pBopxKnchlSX8i8.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/sxNGD6Wxp7qNUjKN5jLeZk4ORAy.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_78996cc508.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
