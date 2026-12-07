@@ -9367,6 +9367,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_470",
+      "title": "Incantation",
+      "year": 2022,
+      "duration": 111,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Seis años después de romper un tabú religioso, una madre debe proteger a su hija de una maldición que ella misma provocó en esta película taiwanesa grabada como documental.",
+      "poster": "https://image.tmdb.org/t/p/w780/bEN0YnUefVD7AR4I0leT4Ep9tSm.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/6d1mHKcozT5AaZeI76ehJrBt0hr.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_54e5082880.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
