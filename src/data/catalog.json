@@ -9142,6 +9142,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_455",
+      "title": "Hellboy",
+      "year": 2004,
+      "duration": 132,
+      "category": "superheroes",
+      "rating": "+16",
+      "synopsis": "Hellboy, un demonio rescatado por los Aliados en la Segunda Guerra Mundial, trabaja para una agencia secreta que protege al mundo de las amenazas sobrenaturales.",
+      "poster": "https://image.tmdb.org/t/p/w780/5PWLsq6g52HqBMVJPVj64Q77p1L.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/avwEj8wiywFH6FZ6h2wzvyJpiH7.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_d9d77a7515.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
