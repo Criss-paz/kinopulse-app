@@ -9097,6 +9097,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_452",
+      "title": "Mad Max: Furia en el camino",
+      "year": 2015,
+      "duration": 120,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "En un desierto posapocalíptico, Max se une a Furiosa, una guerrera que huye con las esposas del tirano Immortan Joe, en una persecución brutal a través de la tierra baldía.",
+      "poster": "https://image.tmdb.org/t/p/w780/ixSuKuBnSfHmyzZbcWCywOKZ6Ho.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/uT895WNwm0aIJRtGizcQhrejWUo.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_d33f1560bc.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
