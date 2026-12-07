@@ -8611,6 +8611,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_449",
+      "title": "Forrest Gump",
+      "year": 1994,
+      "duration": 142,
+      "category": "drama",
+      "rating": "+16",
+      "synopsis": "Forrest, un hombre de buen corazón y pocas luces, recorre sin proponérselo los grandes momentos de la historia de Estados Unidos mientras espera volver a ver a Jenny, el amor de su vida.",
+      "poster": "https://image.tmdb.org/t/p/w780/1u0Ha1Tzuf6rMVJv9rl9tEULEcn.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/66Kn4XWhkuPkJxOJyPEx4U2CUfN.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_807e287679.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
