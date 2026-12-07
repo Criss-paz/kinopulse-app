@@ -9082,6 +9082,21 @@
       "license": "Private Stream",
       "source": "HuggingFace CDN",
       "trailer": "isD3Sk_b5BA"
+    },
+    {
+      "id": "kp_451",
+      "title": "El lobo de Wall Street",
+      "year": 2013,
+      "duration": 179,
+      "category": "drama",
+      "rating": "+16",
+      "synopsis": "La historia real de Jordan Belfort, un corredor de bolsa que amasó una fortuna con fraudes y excesos, hasta que el FBI se puso tras sus pasos.",
+      "poster": "https://image.tmdb.org/t/p/w780/7E14ZPR7SehW7Tpm2cVCkR6k3l7.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/7Nwnmyzrtd0FkcRyPqmdzTPppQa.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_9f468349ed.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
