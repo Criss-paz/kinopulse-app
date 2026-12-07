@@ -9127,6 +9127,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_454",
+      "title": "En ruta de escape",
+      "year": 2026,
+      "duration": 87,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "Un veterano de guerra convertido en conductor de vehículos compartidos intenta ayudar a una pasajera aterrorizada a escapar de una red de trata de personas que sirve a clientes adinerados.",
+      "poster": "https://image.tmdb.org/t/p/w780/1lqV0i0bRFfgpxEmkCH54787Y6J.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/8Tw90S4hVrvUoqmQWDoO6U4toZT.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a53da69114.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
