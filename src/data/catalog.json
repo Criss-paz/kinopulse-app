@@ -9157,6 +9157,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_456",
+      "title": "Hellboy II: El ejército dorado",
+      "year": 2008,
+      "duration": 120,
+      "category": "superheroes",
+      "rating": "+16",
+      "synopsis": "Un príncipe del mundo mágico rompe una antigua tregua y busca despertar al Ejército Dorado, unas máquinas invencibles, y Hellboy debe detenerlo.",
+      "poster": "https://image.tmdb.org/t/p/w780/3iD8i2t8UkgeL8TOJOy6hQvUKmW.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/gqQKxYVIaYv53Qoy72nQqQxdXYF.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_2132034b61.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
