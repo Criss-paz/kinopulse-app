@@ -9172,6 +9172,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_457",
+      "title": "Hellboy (2019)",
+      "year": 2019,
+      "duration": 121,
+      "category": "superheroes",
+      "rating": "+16",
+      "synopsis": "Hellboy se enfrenta a Nimue, la Reina de Sangre, una antigua hechicera que vuelve de entre los muertos dispuesta a vengarse de la humanidad.",
+      "poster": "https://image.tmdb.org/t/p/w780/gh1ln4LefTfWheKW5MYZuRjVHqV.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/djiDKVB07xTy7tDFbWb9k7KLI3E.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_90073e647e.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
