@@ -9352,6 +9352,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_469",
+      "title": "Cuando acecha la maldad",
+      "year": 2023,
+      "duration": 100,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "En un pueblo rural de Argentina, dos hermanos encuentran a un hombre poseído por un demonio a punto de nacer, y al intentar deshacerse de él desatan el mal por toda la región.",
+      "poster": "https://image.tmdb.org/t/p/w780/AukMMYYHYWaj5G3TPkmgKg7Qr96.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/cavK9ox37pxDg11RvJINMH63onU.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_501496376a.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
