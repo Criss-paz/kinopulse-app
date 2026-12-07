@@ -9217,6 +9217,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_460",
+      "title": "Inferno",
+      "year": 2016,
+      "duration": 122,
+      "category": "suspenso",
+      "rating": "+16",
+      "synopsis": "Robert Langdon despierta en Florencia sin memoria y debe seguir las pistas de la Divina Comedia de Dante para detener un virus que podría acabar con media humanidad.",
+      "poster": "https://image.tmdb.org/t/p/w780/lCGqpwsgjegq26fMiR54ugJtIc6.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/y3w1fdR3QfYy22ryvhRl6YyHohs.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_5cb3ad1f85.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
