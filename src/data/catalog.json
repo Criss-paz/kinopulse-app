@@ -9232,6 +9232,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_461",
+      "title": "Huye (Get Out)",
+      "year": 2017,
+      "duration": 104,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Chris, un joven afroamericano, visita a la familia de su novia blanca durante un fin de semana, y lo que parece simple incomodidad esconde algo mucho más siniestro.",
+      "poster": "https://image.tmdb.org/t/p/w780/s0BriSYHEOIypAM0ZhUIQUOr3HE.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/bBQHALHRAaaORlPNXv7fNcRXYdx.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_067f703511.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
