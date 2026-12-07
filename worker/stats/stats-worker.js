@@ -6,6 +6,12 @@
 //   GET  /top                                        ids of the most watched movies of the last 30 days (public, no counts)
 //   POST /suggest {id, text}                         a movie a viewer would like added (a few per device and day)
 //   POST /suggest/done {sid}  (admin password)       mark a suggestion as handled, so it leaves the list
+//   POST /rate   {id, movie, stars}                  this device's 1-5 stars for a movie (0 takes them back)
+//   GET  /ratings                                    average and count of every rated movie (public)
+//   GET  /movie?id=kp_x&device=UUID                  a movie's rating, this device's stars and its comments
+//   POST /comment {id, movie, name, text}            a comment; goes up at once unless the word filter hides it
+//   POST /comment/delete {id, cid}                   the author takes down their own comment
+//   POST /comment/moderate {cid, action, text?, reason?}  (admin password) remove, restore or edit-and-restore
 //   POST /sync   {id, code?, data}                   save a device's progress and list; without code, makes a new one
 //   GET  /sync?code=XXXXXXXX                         what was saved under that code
 //   GET  /stats?from=YYYY-MM-DD&to=YYYY-MM-DD        everything the admin panel shows, for that range of days
@@ -55,6 +61,13 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS suggestions_day_id ON suggestions (day, id)`,
   `CREATE TABLE IF NOT EXISTS visits (day TEXT NOT NULL, id TEXT NOT NULL, kind TEXT NOT NULL, browser TEXT NOT NULL,
      PRIMARY KEY (day, id)) WITHOUT ROWID`,
+  `CREATE TABLE IF NOT EXISTS ratings (movie TEXT NOT NULL, id TEXT NOT NULL, stars INTEGER NOT NULL, updated INTEGER NOT NULL,
+     PRIMARY KEY (movie, id)) WITHOUT ROWID`,
+  `CREATE TABLE IF NOT EXISTS comments (cid INTEGER PRIMARY KEY, movie TEXT NOT NULL, id TEXT NOT NULL, name TEXT NOT NULL, text TEXT NOT NULL,
+     created INTEGER NOT NULL, edited INTEGER NOT NULL DEFAULT 0, original TEXT,
+     removed INTEGER NOT NULL DEFAULT 0, removed_by TEXT, reason TEXT, removed_at INTEGER)`,
+  `CREATE INDEX IF NOT EXISTS comments_movie ON comments (movie, removed, created)`,
+  `CREATE INDEX IF NOT EXISTS comments_id ON comments (id, created)`,
 ]
 // Columns added after the first deploy. ALTER fails once the column exists, and that is fine.
 const MIGRATIONS = [`ALTER TABLE devices ADD COLUMN kind TEXT`, `ALTER TABLE devices ADD COLUMN browser TEXT`]
@@ -223,6 +236,173 @@ async function syncLoad(db, code) {
   return row ? { data: JSON.parse(row.data), updated: row.updated } : null
 }
 
+// ---- Ratings and comments ----
+//
+// Comments go up at once. The only check is a word filter: a comment with an insult is kept but
+// hidden, with who hid it and why, so the admin panel can restore it as it was or with the word fixed.
+
+// Whole words, compared without accents, case or repeated letters, and with the usual digit swaps
+// (put0, p3ndejo). A trailing * matches any ending (pendej* = pendejo, pendejos, pendejada). Words that
+// are also movie titles or ordinary speech (idiota, estúpido, retrasado, vergüenza) stay out on purpose.
+const BAD_WORDS = [
+  'puta', 'putas', 'puto', 'putos', 'putita', 'putito', 'putazo', 'hijueput*', 'hijodeput*', 'hdp', 'hdps', 'hpta', 'ptm', 'ctm', 'csm', 'cdtm', 'alv',
+  'mierd*', 'verga', 'vergas', 'vergon', 'vergazo', 'vergaz*', 'vergueo', 'verguer*', 'pija', 'pijas', 'culer*', 'culo', 'culos', 'pendej*', 'cabron*', 'chingad*', 'chingar', 'chingue', 'chinguen', 'chingo',
+  'joder', 'jodete', 'jodan', 'coño', 'malparid*', 'gonorrea', 'marica', 'maricas', 'maricon*', 'mariconad*', 'mamaguev*', 'mamahuev*', 'mamaverg*', 'cerot*', 'zorra', 'zorras',
+  'perra', 'perras', 'cagad*', 'imbecil*', 'naco', 'nacos',
+  'follar', 'follen', 'cojer', 'pene', 'tetas', 'semen', 'porno', 'mamada', 'mamadas', 'pajer*', 'malnacid*', 'webon*', 'huevon*', 'guevon*',
+  'fuck*', 'shit', 'bitch*', 'asshole', 'nigga*', 'nigger*', 'motherfuck*', 'cunt',
+]
+
+const LEET = { 0: 'o', '@': 'a', 4: 'a', $: 's', 5: 's', 3: 'e', 1: 'i', 7: 't' }
+const normalizeWord = (w) =>
+  w
+    .toLowerCase()
+    .replace(/ñ/g, '\u0001')
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/\u0001/g, 'ñ')
+    .replace(/[0@4$5317]/g, (c) => LEET[c])
+    .replace(/(.)\1+/g, '$1')
+
+const BAD_EXACT = new Set(BAD_WORDS.filter((w) => !w.endsWith('*')).map(normalizeWord))
+const BAD_STEMS = BAD_WORDS.filter((w) => w.endsWith('*')).map((w) => normalizeWord(w.slice(0, -1)))
+
+// The insults found in a text, as written; empty when it is clean.
+function badWordsIn(text) {
+  const found = []
+  for (const raw of text.split(/[^\p{L}\p{N}@$]+/u)) {
+    if (!raw) continue
+    const w = normalizeWord(raw)
+    if (BAD_EXACT.has(w) || BAD_STEMS.some((s) => w.startsWith(s))) found.push(raw)
+  }
+  return [...new Set(found)]
+}
+
+const MAX_COMMENT_CHARS = 500
+const MAX_NAME_CHARS = 30
+const MAX_COMMENTS_PER_DAY = 15 // per device
+const cleanText = (s, max) =>
+  String(s ?? '')
+    .replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+    .slice(0, max)
+
+async function rate(db, body) {
+  const { id, movie, stars } = body
+  if (!UUID.test(id) || !MOVIE.test(movie) || !Number.isInteger(stars) || stars < 0 || stars > 5) return false
+  if (stars === 0) await db.prepare(`DELETE FROM ratings WHERE movie = ?1 AND id = ?2`).bind(movie, id).run()
+  else
+    await db
+      .prepare(`INSERT INTO ratings (movie, id, stars, updated) VALUES (?1, ?2, ?3, ?4) ON CONFLICT (movie, id) DO UPDATE SET stars = ?3, updated = ?4`)
+      .bind(movie, id, stars, now())
+      .run()
+  return true
+}
+
+// Average and count of every rated movie, for the cards and the "best rated" row.
+async function ratings(db) {
+  const { results } = await db.prepare(`SELECT movie, ROUND(AVG(stars), 2) AS avg, COUNT(*) AS n FROM ratings GROUP BY movie`).all()
+  return results
+}
+
+// A movie's page: its rating, this device's own stars, and the visible comments (newest first).
+// Device ids are never sent back: "mine" tells the app which comments it may delete.
+async function movieInfo(db, movie, device) {
+  if (!MOVIE.test(movie)) return null
+  const me = UUID.test(device ?? '') ? device : ''
+  const [summary, mine, comments] = await db.batch([
+    db.prepare(`SELECT ROUND(AVG(stars), 2) AS avg, COUNT(*) AS n FROM ratings WHERE movie = ?1`).bind(movie),
+    db.prepare(`SELECT stars FROM ratings WHERE movie = ?1 AND id = ?2`).bind(movie, me),
+    db
+      .prepare(
+        `SELECT c.cid, c.name, c.text, c.created, c.edited, c.id = ?2 AS mine, r.stars FROM comments c
+         LEFT JOIN ratings r ON r.movie = c.movie AND r.id = c.id
+         WHERE c.movie = ?1 AND c.removed = 0 ORDER BY c.created DESC LIMIT 200`,
+      )
+      .bind(movie, me),
+  ])
+  return {
+    avg: summary.results[0].avg ?? 0,
+    n: summary.results[0].n ?? 0,
+    mine: mine.results[0]?.stars ?? 0,
+    comments: comments.results.map((c) => ({ ...c, mine: !!c.mine, edited: !!c.edited })),
+  }
+}
+
+// {cid} when it went up, {blocked: [words]} when the filter hid it, {limit} when this device wrote
+// too many today, or null if the request is invalid.
+async function comment(db, body) {
+  const { id, movie } = body
+  if (!UUID.test(id) || !MOVIE.test(movie)) return null
+  const name = cleanText(body.name, MAX_NAME_CHARS).replace(/\n/g, ' ')
+  const text = cleanText(body.text, MAX_COMMENT_CHARS)
+  if (name.length < 2 || text.length < 2) return null
+  const ts = now()
+  const { n } = await db.prepare(`SELECT COUNT(*) AS n FROM comments WHERE id = ?1 AND created >= ?2`).bind(id, ts - DAY_S).first()
+  if (n >= MAX_COMMENTS_PER_DAY) return { limit: true }
+  const bad = badWordsIn(`${name} ${text}`)
+  const removed = bad.length > 0
+  const row = await db
+    .prepare(
+      `INSERT INTO comments (movie, id, name, text, created, removed, removed_by, reason, removed_at)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9) RETURNING cid`,
+    )
+    .bind(movie, id, name, text, ts, removed ? 1 : 0, removed ? 'Filtro automático' : null, removed ? `Groserías: ${bad.join(', ')}` : null, removed ? ts : null)
+    .first()
+  return removed ? { blocked: bad } : { cid: row.cid }
+}
+
+// The author takes down their own comment.
+async function uncomment(db, body) {
+  const { id, cid } = body
+  if (!UUID.test(id) || !Number.isInteger(cid)) return false
+  await db
+    .prepare(
+      `UPDATE comments SET removed = 1, removed_by = 'El autor', reason = 'Lo borró quien lo escribió', removed_at = ?3
+       WHERE cid = ?1 AND id = ?2 AND removed = 0`,
+    )
+    .bind(cid, id, now())
+    .run()
+  return true
+}
+
+// Admin: hide a comment, bring it back as it was, or bring it back with the text fixed (the original
+// is kept the first time it is edited).
+async function moderate(db, body) {
+  const { cid, action } = body
+  if (!Number.isInteger(cid)) return false
+  if (action === 'remove') {
+    const reason = cleanText(body.reason, 200) || 'Sin motivo'
+    await db
+      .prepare(`UPDATE comments SET removed = 1, removed_by = 'Administrador', reason = ?2, removed_at = ?3 WHERE cid = ?1`)
+      .bind(cid, reason, now())
+      .run()
+  } else if (action === 'restore') {
+    await db.prepare(`UPDATE comments SET removed = 0 WHERE cid = ?1`).bind(cid).run()
+  } else if (action === 'edit') {
+    const text = cleanText(body.text, MAX_COMMENT_CHARS)
+    if (text.length < 2) return false
+    await db.prepare(`UPDATE comments SET original = COALESCE(original, text), text = ?2, edited = 1, removed = 0 WHERE cid = ?1`).bind(cid, text).run()
+  } else return false
+  return true
+}
+
+// For the admin panel: the hidden comments (with who hid them and why) and the latest visible ones.
+async function commentsForAdmin(db) {
+  const cols = `cid, movie, name, text, original, created, edited, removed_by, reason, removed_at`
+  const [removed, recent, totals] = await db.batch([
+    db.prepare(`SELECT ${cols} FROM comments WHERE removed = 1 ORDER BY removed_at DESC LIMIT 100`),
+    db.prepare(`SELECT ${cols} FROM comments WHERE removed = 0 ORDER BY created DESC LIMIT 60`),
+    db.prepare(
+      `SELECT (SELECT COUNT(*) FROM comments WHERE removed = 0) AS visible, (SELECT COUNT(*) FROM comments WHERE removed = 1) AS hidden,
+              (SELECT COUNT(*) FROM ratings) AS ratings`,
+    ),
+  ])
+  return { removed: removed.results, recent: recent.results, ...totals.results[0] }
+}
+
 async function stats(db) {
   const ts = now()
   const today = dayOf(ts)
@@ -367,11 +547,27 @@ export default {
     try {
       await ensureSchema(env.DB)
       offsetS = (Number(env.TZ_OFFSET_MIN) || 0) * 60
-      const write = request.method === 'POST' && new Map([['/ping', ping], ['/play', play], ['/report', report], ['/suggest', suggest]]).get(pathname)
+      const write = request.method === 'POST' && new Map([['/ping', ping], ['/play', play], ['/report', report], ['/suggest', suggest], ['/rate', rate], ['/comment/delete', uncomment]]).get(pathname)
       if (write) {
         const body = await readBody(request)
         const ok = body && (await write(env.DB, body, request.headers.get('User-Agent') || ''))
         return reply(ok ? 204 : 400)
+      }
+      if (request.method === 'GET' && pathname === '/ratings') return reply(200, await ratings(env.DB), 'public, max-age=300')
+      if (request.method === 'GET' && pathname === '/movie') {
+        const info = await movieInfo(env.DB, searchParams.get('id') || '', searchParams.get('device'))
+        return info ? reply(200, info) : reply(400, { error: 400 })
+      }
+      if (request.method === 'POST' && pathname === '/comment') {
+        const body = await readBody(request, 2000)
+        const result = body && (await comment(env.DB, body))
+        return result ? reply(result.limit ? 429 : 200, result) : reply(400, { error: 400 })
+      }
+      if (request.method === 'POST' && pathname === '/comment/moderate') {
+        const status = await authorize(request, env, env.DB)
+        if (status !== 200) return reply(status, { error: status })
+        const body = await readBody(request, 2000)
+        return reply(body && (await moderate(env.DB, body)) ? 204 : 400)
       }
       if (request.method === 'GET' && pathname === '/top') return reply(200, await top(env.DB), 'public, max-age=600')
       if (pathname === '/sync' && request.method === 'POST') {
@@ -403,8 +599,8 @@ export default {
         if (from > to) from = to
         if (from < addDays(to, -(MAX_RANGE_DAYS - 1))) from = addDays(to, -(MAX_RANGE_DAYS - 1))
         // The older fields stay for installed apps whose admin panel still reads them.
-        const [legacy, range] = await Promise.all([stats(env.DB), rangeStats(env.DB, from, to)])
-        return reply(200, { ...legacy, ...range })
+        const [legacy, range, comments] = await Promise.all([stats(env.DB), rangeStats(env.DB, from, to), commentsForAdmin(env.DB)])
+        return reply(200, { ...legacy, ...range, comments })
       }
       return reply(404, { error: 404 })
     } catch (e) {

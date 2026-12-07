@@ -3,6 +3,7 @@ import { REPO } from '../lib/config'
 import { categories, formatDuration, movies, refreshLiveCatalog } from '../lib/catalog'
 import { focusFirst } from '../lib/spatial'
 import { fetchStats, markSuggestionDone, statsEnabled, StatsError, type Stats } from '../lib/stats'
+import AdminComments from './AdminComments'
 
 const PASS_KEY = 'kp_admin_pass'
 const REFRESH_MS = 10 * 1000
@@ -467,6 +468,10 @@ export default function Admin({ onBack }: { onBack: () => void }) {
                   </ul>
                 )}
               </section>
+            )}
+
+            {stats.comments && (
+              <AdminComments password={password} data={stats.comments} onChange={(comments) => setStats((cur) => (cur ? { ...cur, comments } : cur))} />
             )}
 
             <h2 className="mb-4 mt-10 text-2xl font-bold text-white">Descargas e instalaciones</h2>

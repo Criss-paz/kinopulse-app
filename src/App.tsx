@@ -14,6 +14,7 @@ import { focusEl, initSpatialNav } from './lib/spatial'
 import { startHeartbeat } from './lib/stats'
 import { startSync } from './lib/sync'
 import { nextInSaga } from './lib/sagas'
+import { closeTopLayer } from './lib/back'
 
 const focusTopBar = () => {
   const first = document.querySelector<HTMLElement>('header [data-nav]')
@@ -81,6 +82,7 @@ export default function App() {
     if (now - lastBack.current < 400) return
     lastBack.current = now
     const inTopBar = !!document.activeElement?.closest('header')
+    if (closeTopLayer()) return
     if (exitOpen) setExitOpen(false)
     else if (view === 'player') setView('details')
     else if (view === 'admin') closeAdmin()

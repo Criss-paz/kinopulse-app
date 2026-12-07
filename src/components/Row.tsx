@@ -34,9 +34,11 @@ interface CardProps {
   note?: string
   /** La película de la ficha abierta, dentro de la fila de su saga. */
   current?: boolean
+  /** Promedio de estrellas de quienes la calificaron. */
+  stars?: number
 }
 
-export function MovieCard({ movie: m, onOpen, onHover, progress: p, seen, note, current }: CardProps) {
+export function MovieCard({ movie: m, onOpen, onHover, progress: p, seen, note, current, stars }: CardProps) {
   const pct = p && p.time >= 15 && p.duration > 0 ? Math.min(95, Math.max(5, (p.time / p.duration) * 100)) : 0
   return (
     <button
@@ -49,6 +51,7 @@ export function MovieCard({ movie: m, onOpen, onHover, progress: p, seen, note, 
       aria-label={`${m.title} (${m.year})${seen ? ', ya vista' : ''}`}
     >
       <img src={m.poster} alt="" loading="lazy" className={`h-full w-full object-cover ${seen ? 'opacity-60' : ''}`} />
+      {stars ? <span className="absolute left-2 top-2 rounded-full bg-black/75 px-2 py-0.5 text-xs font-bold text-amber-400">★ {stars.toFixed(1)}</span> : null}
       {seen && <span className="absolute right-2 top-2 rounded-full bg-black/75 px-2 py-0.5 text-xs font-bold text-pulse-cyan">✓ Vista</span>}
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/70 to-transparent p-2 pb-3 text-left">
         <p className="truncate text-sm font-semibold text-white">{m.title}</p>

@@ -21,6 +21,8 @@ export interface Movie {
   license: string
   source: string
   subtitles?: Subtitle[]
+  /** YouTube id of its trailer (scripts/trailers.py); empty when none was found. */
+  trailer?: string
   draft?: boolean
   legacyNotice?: boolean
 }

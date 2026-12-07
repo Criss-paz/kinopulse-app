@@ -1,5 +1,6 @@
 import { App } from '@capacitor/app'
 import { STATS_URL, isNative } from './config'
+import type { CommentsData } from '../components/AdminComments'
 
 // Anonymous usage stats (worker/stats/stats-worker.js). The id is a random UUID made up on first
 // launch: it tells installs apart, nothing else. With STATS_URL empty, none of this does anything.
@@ -53,6 +54,8 @@ export interface Stats {
   }
   /** Movies viewers asked for, newest first, still not marked as handled. */
   suggestions?: { sid: number; text: string; created: number }[]
+  /** Comment moderation; missing until the worker is redeployed with comments. */
+  comments?: CommentsData
 }
 
 export type DeviceKind = 'tv' | 'phone' | 'tablet' | 'pc'

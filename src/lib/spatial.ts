@@ -114,14 +114,14 @@ export function initSpatialNav(onBack: () => void) {
     const dir = dirOf(e)
     if (dir) {
       const t = e.target as HTMLElement
-      if (t.tagName === 'INPUT' && (dir === 'left' || dir === 'right')) return
+      if ((t.tagName === 'INPUT' || t.tagName === 'TEXTAREA') && (dir === 'left' || dir === 'right')) return
       // Always swallow the key, even with no target in that direction: otherwise the TV's own
       // focus search takes over and jumps to whatever is above, usually the sticky top bar.
       e.preventDefault()
       move(dir)
       return
     }
-    const typing = (e.target as HTMLElement).tagName === 'INPUT'
+    const typing = ['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement).tagName)
     if (e.key === 'Escape' || (e.key === 'Backspace' && !typing) || e.key === 'GoBack' || e.key === 'BrowserBack') {
       e.preventDefault()
       onBack()

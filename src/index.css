@@ -20,6 +20,10 @@
   .kp-btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-6 py-3 text-base font-semibold text-white backdrop-blur transition duration-200 hover:bg-white/20 md:text-lg;
   }
+  /* Barra de arriba: en el teléfono, botones redondos solo con el ícono; desde tablet, con su texto. */
+  .kp-icon-btn {
+    @apply h-11 w-11 shrink-0 p-0 md:h-auto md:w-auto md:px-4 md:py-2 md:text-base;
+  }
   .kp-btn-sm {
     @apply px-4 py-2 text-sm md:text-base;
   }
@@ -109,4 +113,14 @@
 video::cue {
   font-size: 1.6rem;
   background: rgba(0, 0, 0, 0.6);
+}
+
+/* El destacado del inicio entra con un fundido al cambiar de película. */
+@keyframes kp-fade {
+  from {
+    opacity: 0;
+  }
+}
+.kp-fade {
+  animation: kp-fade 0.7s ease-out;
 }

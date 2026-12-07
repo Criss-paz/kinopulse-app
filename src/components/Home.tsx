@@ -4,7 +4,8 @@ import { categories, formatDuration, movies, moviesByCategory, refreshLiveCatalo
 import { DONATE_URL } from '../lib/config'
 import { getLibrary, hideSeen, setHideSeen } from '../lib/library'
 import { getAllProgress } from '../lib/progress'
-import { categoryOrder } from '../lib/sagas'
+import { categoryOrder, nextInSaga, sagaOf, similarTo } from '../lib/sagas'
+import { cachedRatings, ratingScore, refreshRatings } from '../lib/social'
 import { focusFirst } from '../lib/spatial'
 import { cachedTop, refreshTop } from '../lib/stats'
 import { MovieCard, Row } from './Row'
@@ -36,6 +37,7 @@ const SORTS: [label: string, compare: ((a: Movie, b: Movie) => number) | null][]
   ['Más nuevas', (a, b) => b.year - a.year],
   ['Más antiguas', (a, b) => a.year - b.year],
   ['A–Z', (a, b) => a.title.localeCompare(b.title, 'es')],
+  ['Mejor calificadas', (a, b) => ratingScore(ratingsNow[b.id]) - ratingScore(ratingsNow[a.id]) || b.year - a.year],
   ['Más cortas', (a, b) => a.duration - b.duration],
   ['Más largas', (a, b) => b.duration - a.duration],
 ]
@@ -56,12 +58,65 @@ const LENGTHS: [label: string, test: (min: number) => boolean][] = [
 // Fuera del componente por lo mismo que savedView: que al volver de una ficha sigan puestos.
 let savedFilters = { sort: 0, year: 0, length: 0 }
 
+// Las calificaciones de este render, para el orden «Mejor calificadas» (leerlas en cada comparación
+// sería abrir el almacenamiento cientos de veces).
+let ratingsNow: Record<string, { avg: number; n: number }> = {}
+
 // Los ids son correlativos (kp_001, kp_002…): el más alto es la película agregada más reciente.
 const idNumber = (m: Movie) => Number(m.id.replace(/\D/g, '')) || 0
 
+const HERO_COUNT = 8
+const HERO_MS = 9000
+// Al pasar por una tarjeta el destacado la muestra a ella y el carrusel espera este rato.
+const HERO_PAUSE_MS = 20000
+const BEST_RATED_MIN = 4 // películas calificadas que hacen falta para mostrar la fila
+const BECAUSE_ROWS = 2
+
+// El carrusel del inicio: películas sin ver de las categorías que más ve este dispositivo, con algo
+// de las mejor calificadas y las recién agregadas. Cambia cada día, no en cada visita, y no repite
+// más de dos de la misma categoría.
+function heroPicks(): { picks: Movie[]; personal: boolean } {
+  const library = getLibrary()
+  const progress = getAllProgress()
+  const ratings = cachedRatings()
+  const watched = movies.filter((m) => library.seen[m.id] > 0 || (progress[m.id]?.time ?? 0) > 300 || library.list[m.id] > 0)
+  const weight = new Map<string, number>()
+  for (const m of watched) weight.set(m.category, (weight.get(m.category) ?? 0) + 1)
+  const top = Math.max(1, ...weight.values())
+  const newest = Math.max(...movies.map(idNumber))
+  const day = Math.floor(Date.now() / 86400000)
+  const jitter = (m: Movie) => (((idNumber(m) * 9301 + day * 49297) % 233280) / 233280) * 1.5
+  const score = (m: Movie) =>
+    ((weight.get(m.category) ?? 0) / top) * 3 + ratingScore(ratings[m.id]) / 5 + (idNumber(m) > newest - 25 ? 0.8 : 0) + jitter(m)
+  const perCategory = new Map<string, number>()
+  const picks = movies
+    .filter((m) => !(library.seen[m.id] > 0) && !progress[m.id] && m.backdrop)
+    .sort((a, b) => score(b) - score(a))
+    .filter((m) => {
+      const n = perCategory.get(m.category) ?? 0
+      perCategory.set(m.category, n + 1)
+      return n < 2
+    })
+    .slice(0, HERO_COUNT)
+  return { picks: picks.length ? picks : movies.slice(0, 1), personal: watched.length > 0 }
+}
+
 export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, onSelectCategory, onOpenMore, lastOpenedId }: Props) {
   const [, setTick] = useState(0)
-  const [hero, setHero] = useState<Movie>(() => movies[0])
+  const [carousel, setCarousel] = useState(heroPicks)
+  const [heroIndex, setHeroIndex] = useState(0)
+  const [hovered, setHovered] = useState<Movie | null>(null)
+  const pausedUntil = useRef(0)
+  const hero = hovered ?? carousel.picks[heroIndex % carousel.picks.length]
+  const setHero = (m: Movie) => {
+    pausedUntil.current = Date.now() + HERO_PAUSE_MS
+    setHovered(m)
+  }
+  const showHero = (i: number) => {
+    pausedUntil.current = Date.now() + HERO_PAUSE_MS
+    setHovered(null)
+    setHeroIndex(i)
+  }
   const [filters, setFiltersState] = useState(savedFilters)
   const setFilters = (next: typeof savedFilters) => {
     savedFilters = next
@@ -114,18 +169,32 @@ export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, on
   }, [])
 
   useEffect(() => {
+    const timer = window.setInterval(() => {
+      if (Date.now() < pausedUntil.current || document.visibilityState !== 'visible') return
+      setHovered(null)
+      setHeroIndex((i) => i + 1)
+    }, HERO_MS)
+    return () => window.clearInterval(timer)
+  }, [])
+
+  useEffect(() => {
     refreshLiveCatalog()
     refreshTop()
-    const rerender = () => {
-      setTick((t) => t + 1)
-      setHero((prev) => movies.find((m) => m.id === prev?.id) || movies[0])
+    refreshRatings()
+    const rerender = () => setTick((t) => t + 1)
+    const newPicks = () => {
+      setCarousel(heroPicks())
+      setHovered((prev) => (prev && movies.find((m) => m.id === prev.id)) || null)
+      rerender()
     }
-    window.addEventListener('kp-catalog-updated', rerender)
+    window.addEventListener('kp-catalog-updated', newPicks)
+    window.addEventListener('kp-ratings-updated', rerender)
     window.addEventListener('kp-progress-updated', rerender)
     window.addEventListener('kp-library-updated', rerender)
     window.addEventListener('kp-top-updated', rerender)
     return () => {
-      window.removeEventListener('kp-catalog-updated', rerender)
+      window.removeEventListener('kp-catalog-updated', newPicks)
+      window.removeEventListener('kp-ratings-updated', rerender)
       window.removeEventListener('kp-progress-updated', rerender)
       window.removeEventListener('kp-library-updated', rerender)
       window.removeEventListener('kp-top-updated', rerender)
@@ -153,8 +222,10 @@ export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, on
 
   if (!hero) return null
 
-  const renderCard = (m: Movie) => (
-    <MovieCard key={m.id} movie={m} onOpen={onOpen} onHover={setHero} progress={progressMap[m.id]} seen={seen(m)} />
+  const ratings = cachedRatings()
+  ratingsNow = ratings
+  const renderCard = (m: Movie, note?: string) => (
+    <MovieCard key={m.id} movie={m} onOpen={onOpen} onHover={setHero} progress={progressMap[m.id]} seen={seen(m)} stars={ratings[m.id]?.avg} note={note} />
   )
 
   // Con «Ocultar vistas», las ya vistas salen de las filas para descubrir; no de las propias
@@ -164,6 +235,25 @@ export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, on
   const myList = movies.filter((m) => library.list[m.id] > 0).sort((a, b) => library.list[b.id] - library.list[a.id])
   const recent = unseen([...movies].sort((a, b) => idNumber(b) - idNumber(a)).slice(0, RECENT_COUNT))
   const mostWatched = unseen(cachedTop().map((id) => movies.find((m) => m.id === id)).filter((m): m is Movie => !!m))
+  const rated = movies.filter((m) => ratings[m.id]?.n > 0)
+  const bestRated = rated.length >= BEST_RATED_MIN ? unseen([...rated].sort((a, b) => ratingScore(ratings[b.id]) - ratingScore(ratings[a.id])).slice(0, 20)) : []
+
+  // Lo último que terminó de ver: si es de una saga, la que sigue; si no, parecidas que no ha visto.
+  const lastSeen = Object.entries(library.seen)
+    .filter(([, t]) => t > 0)
+    .sort((a, b) => b[1] - a[1])
+    .map(([id]) => movies.find((m) => m.id === id))
+    .filter((m): m is Movie => !!m)
+  const sagaNext: Movie[] = []
+  for (const m of lastSeen) {
+    const next = nextInSaga(m.id)
+    if (next && !seen(next) && !progressMap[next.id] && !sagaNext.includes(next)) sagaNext.push(next)
+  }
+  const because = lastSeen
+    .filter((m) => !sagaOf(m.id) || !nextInSaga(m.id))
+    .slice(0, BECAUSE_ROWS)
+    .map((m) => ({ movie: m, list: similarTo(m, 16).filter((x) => !seen(x)) }))
+    .filter((r) => r.list.length >= 4)
 
   // Categorías que realmente tienen películas cargadas
   const activeCategories = categories.filter((c) => moviesByCategory(c.id).length > 0)
@@ -191,12 +281,12 @@ export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, on
     <main>
       {/* Hero Banner (oculto al buscar para que los resultados queden a la vista) */}
       {q === '' && <section className="relative h-[58vh] min-h-[340px] w-full overflow-hidden md:h-[68vh]">
-        <img src={hero.backdrop} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-sm" />
+        <img key={hero.id} src={hero.backdrop} alt="" className="kp-fade absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-sm" />
         <div className="absolute inset-0 bg-gradient-to-r from-obsidian-950 via-obsidian-950/70 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent" />
         <div className="relative flex h-full max-w-3xl flex-col justify-end gap-3 px-4 pb-8 md:px-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-pulse-cyan">Destacado</p>
-          <h1 className="text-3xl font-black text-white md:text-5xl">{hero.title}</h1>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-pulse-cyan">{hovered ? 'Destacado' : carousel.personal ? 'Para ti' : 'Destacado'}</p>
+          <h1 key={hero.id} className="kp-fade text-3xl font-black text-white md:text-5xl">{hero.title}</h1>
           <p className="text-sm text-white/70 md:text-base">
             {hero.year} • {formatDuration(hero.duration)} • {hero.rating}
           </p>
@@ -209,6 +299,19 @@ export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, on
               ℹ Más información
             </button>
           </div>
+          {carousel.picks.length > 1 && (
+            <div className="flex gap-2 pt-2">
+              {carousel.picks.map((m, i) => (
+                <button
+                  key={m.id}
+                  tabIndex={-1}
+                  onClick={() => showHero(i)}
+                  aria-label={`Ver ${m.title}`}
+                  className={`h-1.5 rounded-full transition-all ${!hovered && i === heroIndex % carousel.picks.length ? 'w-8 bg-pulse-cyan' : 'w-3 bg-white/30 hover:bg-white/60'}`}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </section>}
 
@@ -243,9 +346,11 @@ export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, on
           ))}
         </div>
         <div data-nav-group="filters" className="flex items-center gap-2 overflow-x-auto py-2">
-          <button data-nav className={`kp-btn kp-btn-sm shrink-0 ${filters.sort ? 'kp-btn-active' : ''}`} onClick={() => cycle('sort', SORTS)}>
-            ⇅ Orden: {SORTS[filters.sort][0]}
-          </button>
+          {!showGrid && (
+            <button data-nav className="kp-btn kp-btn-sm shrink-0" onClick={() => setFilters({ ...filters, sort: 1 })}>
+              ⇅ Ordenar
+            </button>
+          )}
           <button data-nav className={`kp-btn kp-btn-sm shrink-0 ${filters.year ? 'kp-btn-active' : ''}`} onClick={() => cycle('year', YEARS)}>
             Año: {YEARS[filters.year][0]}
           </button>
@@ -267,9 +372,24 @@ export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, on
         {/* Si el usuario está buscando texto o eligió una categoría específica, mostrar cuadrícula filtrada */}
         {showGrid ? (
           <section className="px-4 md:px-12">
-            <h2 className="mb-4 text-xl font-bold text-white md:text-2xl">
+            <h2 className="mb-2 text-xl font-bold text-white md:text-2xl">
               {gridTitle}
             </h2>
+            <div data-nav-group="sort" className="mb-3 flex items-center gap-2 overflow-x-auto py-2">
+              <span className="shrink-0 text-sm text-white/60">Ordenar:</span>
+              {SORTS.map(([label], i) => (
+                <button
+                  key={label}
+                  data-nav
+                  className={`kp-btn kp-btn-sm shrink-0 ${filters.sort === i ? 'kp-btn-active' : ''}`}
+                  onClick={() => setFilters({ ...filters, sort: i })}
+                  aria-pressed={filters.sort === i}
+                >
+                  {filters.sort === i && '✓ '}
+                  {label}
+                </button>
+              ))}
+            </div>
             {filteredMovies.length === 0 ? (
               <p className="py-12 text-center text-white/60">
                 {selectedCategory === MY_LIST && !q && !filtering
@@ -278,7 +398,7 @@ export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, on
               </p>
             ) : (
               <div data-nav-group="filtered-grid" className="flex flex-wrap gap-4 py-2 md:gap-6">
-                {filteredMovies.map(renderCard)}
+                {filteredMovies.map((m) => renderCard(m))}
               </div>
             )}
           </section>
@@ -287,30 +407,51 @@ export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, on
             {continueWatching.length > 0 && (
               <section>
                 <h2 className="mb-3 px-4 text-xl font-bold text-white md:px-12 md:text-2xl">Continuar viendo</h2>
-                <Row group="continue-watching">{continueWatching.map(renderCard)}</Row>
+                <Row group="continue-watching">{continueWatching.map((m) => renderCard(m))}</Row>
               </section>
             )}
 
             {myList.length > 0 && (
               <section>
                 <h2 className="mb-3 px-4 text-xl font-bold text-white md:px-12 md:text-2xl">★ Mi lista</h2>
-                <Row group="my-list">{myList.map(renderCard)}</Row>
+                <Row group="my-list">{myList.map((m) => renderCard(m))}</Row>
+              </section>
+            )}
+
+            {sagaNext.length > 0 && (
+              <section>
+                <h2 className="mb-3 px-4 text-xl font-bold text-white md:px-12 md:text-2xl">Sigue con la saga</h2>
+                <Row group="saga-next">{sagaNext.map((m) => renderCard(m, `Sigue: ${sagaOf(m.id)?.name ?? ''}`))}</Row>
               </section>
             )}
 
             {recent.length > 0 && (
               <section>
                 <h2 className="mb-3 px-4 text-xl font-bold text-white md:px-12 md:text-2xl">Recién agregadas</h2>
-                <Row group="recent">{recent.map(renderCard)}</Row>
+                <Row group="recent">{recent.map((m) => renderCard(m))}</Row>
               </section>
             )}
 
             {mostWatched.length > 0 && (
               <section>
                 <h2 className="mb-3 px-4 text-xl font-bold text-white md:px-12 md:text-2xl">Lo más visto en KinoPulse</h2>
-                <Row group="most-watched">{mostWatched.map(renderCard)}</Row>
+                <Row group="most-watched">{mostWatched.map((m) => renderCard(m))}</Row>
               </section>
             )}
+
+            {bestRated.length > 0 && (
+              <section>
+                <h2 className="mb-3 px-4 text-xl font-bold text-white md:px-12 md:text-2xl">⭐ Mejor calificadas</h2>
+                <Row group="best-rated">{bestRated.map((m) => renderCard(m))}</Row>
+              </section>
+            )}
+
+            {because.map(({ movie, list }) => (
+              <section key={`because-${movie.id}`}>
+                <h2 className="mb-3 px-4 text-xl font-bold text-white md:px-12 md:text-2xl">Porque viste «{movie.title}»</h2>
+                <Row group={`because-${movie.id}`}>{list.map((m) => renderCard(m))}</Row>
+              </section>
+            ))}
 
             {activeCategories.map((c) => {
               const list = unseen(categoryOrder(moviesByCategory(c.id)))
@@ -318,7 +459,7 @@ export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, on
               return (
                 <section key={c.id}>
                   <h2 className="mb-3 px-4 text-xl font-bold text-white md:px-12 md:text-2xl">{c.name}</h2>
-                  <Row group={c.id}>{list.map(renderCard)}</Row>
+                  <Row group={c.id}>{list.map((m) => renderCard(m))}</Row>
                 </section>
               )
             })}

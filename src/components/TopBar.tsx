@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { App as NativeApp } from '@capacitor/app'
 import { isNativeApp } from '../lib/updater'
 import { focusFirst } from '../lib/spatial'
+import { CloseIcon, MenuIcon, PowerIcon, RefreshIcon, SearchIcon } from './Icons'
 
 interface Props {
   searchQuery: string
@@ -83,22 +84,25 @@ export default function TopBar({ searchQuery, onSearch, onExit, onSecret, onOpen
         <button
           ref={searchBtnRef}
           data-nav
-          className="kp-btn kp-btn-sm"
+          className="kp-btn kp-icon-btn"
           onClick={() => (searchOpen ? closeSearch() : setSearchOpen(true))}
           aria-label={searchOpen ? 'Cerrar búsqueda' : 'Buscar'}
         >
-          {searchOpen ? '✕' : '🔍'}
+          {searchOpen ? <CloseIcon /> : <SearchIcon />}
           <span className="hidden md:inline">{searchOpen ? 'Cerrar' : 'Buscar'}</span>
         </button>
-        <button data-nav className="kp-btn kp-btn-sm" onClick={() => window.location.reload()} aria-label="Refrescar">
-          ⟳<span className="hidden md:inline">Refrescar</span>
+        <button data-nav className="kp-btn kp-icon-btn" onClick={() => window.location.reload()} aria-label="Refrescar">
+          <RefreshIcon />
+          <span className="hidden md:inline">Refrescar</span>
         </button>
-        <button data-nav className="kp-btn kp-btn-sm" onClick={onOpenMore} aria-label="Más opciones">
-          ☰<span className="hidden md:inline">Más</span>
+        <button data-nav className="kp-btn kp-icon-btn" onClick={onOpenMore} aria-label="Más opciones">
+          <MenuIcon />
+          <span className="hidden md:inline">Más</span>
         </button>
         {canExit() && (
-          <button data-nav className="kp-btn kp-btn-sm" onClick={onExit} aria-label="Salir de la app">
-            ⏻<span className="hidden md:inline">Salir</span>
+          <button data-nav className="kp-btn kp-icon-btn" onClick={onExit} aria-label="Salir de la app">
+            <PowerIcon />
+            <span className="hidden md:inline">Salir</span>
           </button>
         )}
       </div>
