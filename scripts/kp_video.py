@@ -28,6 +28,7 @@ Lo que mira, y por qué:
 import os
 import re
 import subprocess
+import time
 import sys
 
 A_30 = ("30/1", "30000/1001")
@@ -53,12 +54,25 @@ RECODIFICAR = [
 ]
 
 
+# Lo que dijo ffprobe la última vez que no devolvió nada: va en el motivo del rechazo.
+ultimo_error = ""
+
+
 def _probe(path, entries, extra=()):
+    # En lotes largos ffprobe a veces sale sin leer nada (archivo ocupado un momento, el sistema sin
+    # recursos): eso rechazaba como "dañadas" películas sanas, una tras otra. Se reintenta antes.
+    global ultimo_error
     cmd = ["ffprobe", "-v", "error", *extra, "-show_entries", entries, "-of", "default=nw=1:nk=1", str(path)]
-    try:
-        return subprocess.run(cmd, capture_output=True, text=True, timeout=300).stdout.split()
-    except Exception:
-        return []
+    for intento in range(4):
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True, errors="ignore", timeout=300)
+            if r.stdout.split():
+                return r.stdout.split()
+            ultimo_error = (r.stderr.strip() or f"ffprobe salió con código {r.returncode} sin datos")[-300:]
+        except Exception as e:
+            ultimo_error = f"{type(e).__name__}: {e}"[-300:]
+        time.sleep(5 * (intento + 1))
+    return []
 
 
 def _uno(path, entry, extra=("-select_streams", "v:0")):
@@ -161,7 +175,7 @@ def revisar(path, size_gb=None):
     reetiquetar = False
     if not codec or not dur:
         return {"video": [], "motivos": [], "avisos": [], "fps": fps, "codec": codec, "mbps": 0, "res": "?",
-                "rechazo": "no se puede leer el vídeo: descarga incompleta o archivo dañado. Vuelve a bajarlo."}
+                "rechazo": f"no se puede leer el vídeo: descarga incompleta o archivo dañado. Vuelve a bajarlo. ({ultimo_error})"}
     if codec != "h264":
         motivos.append(f"códec {codec or 'desconocido'} (las teles piden H.264)")
     else:
