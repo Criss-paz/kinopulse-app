@@ -9187,6 +9187,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_458",
+      "title": "El código Da Vinci",
+      "year": 2006,
+      "duration": 175,
+      "category": "suspenso",
+      "rating": "+16",
+      "synopsis": "El experto en simbología Robert Langdon investiga un asesinato en el Louvre y descubre pistas ocultas en las obras de Leonardo da Vinci que apuntan a un secreto milenario.",
+      "poster": "https://image.tmdb.org/t/p/w780/q7Ney0RPcvtexTYdcXcOTJ6drlk.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/4NsQl44oXVMiuIM9t7ZsVgYzOkv.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_46a4fcb9ee.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
