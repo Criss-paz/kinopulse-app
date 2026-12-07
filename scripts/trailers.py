@@ -4,15 +4,19 @@
     python scripts/trailers.py              # qué elegiría, sin tocar nada
     python scripts/trailers.py --aplicar    # lo escribe en el catálogo
     python scripts/trailers.py --todas      # vuelve a buscar también las que ya tienen
+    python scripts/trailers.py --revisar --aplicar   # prueba los que ya están y cambia los que no se ven
 
 La app lo muestra dentro de la ficha con el reproductor de YouTube. Se prefiere el tráiler
-doblado al español latino, luego en español; se descartan reseñas, resúmenes y videos largos,
-y los que YouTube no deja poner dentro de otra página. Una película sin tráiler queda con
+doblado al español latino, luego en español; se descartan reseñas, resúmenes y videos largos.
+Cada candidato se abre en el reproductor incrustado (scripts/revisar-trailers.mjs, con Chrome):
+muchos tráileres los bloquea el dueño de la música o la película fuera de YouTube ("ha bloqueado
+que se muestre en este sitio web o aplicación"), y esos se saltan. Una película sin tráiler queda con
 "trailer": "" para no volver a buscarla en cada lote.
 """
 import importlib.util
 import json
 import re
+import subprocess
 import sys
 import time
 import unicodedata
@@ -73,13 +77,17 @@ def videos(consulta):
     return res
 
 
-def se_puede_insertar(vid):
-    # oEmbed responde 401 cuando el dueño no deja ponerlo dentro de otra página.
-    try:
-        abrir("https://www.youtube.com/oembed?format=json&url=" + urllib.parse.quote(f"https://www.youtube.com/watch?v={vid}"))
-        return True
-    except Exception:
-        return False
+def se_ven(ids):
+    """{id: True/False}: si el reproductor incrustado lo reproduce de verdad."""
+    if not ids:
+        return {}
+    out = subprocess.run(["node", str(REPO / "scripts" / "revisar-trailers.mjs"), *ids], capture_output=True, text=True, encoding="utf-8", timeout=600).stdout
+    res = {}
+    for linea in out.splitlines():
+        if "	" in linea:
+            vid, estado = linea.split("	", 1)
+            res[vid] = estado.strip() == "ok"
+    return res
 
 
 def puntos(movie, titulo, seg):
@@ -110,7 +118,7 @@ def puntos(movie, titulo, seg):
     return p
 
 
-def elegir(movie):
+def elegir(movie, descartar=()):
     vistos = {}
     for consulta in (f"{movie['title']} {movie['year']} tráiler español latino", f"{movie['title']} {movie['year']} trailer"):
         for orden, (vid, titulo, seg) in enumerate(videos(consulta)[:12]):
@@ -119,9 +127,13 @@ def elegir(movie):
                 vistos[vid] = (p - orden * 0.15, titulo)
         if any(p >= 7 for p, _ in vistos.values()):
             break
-    for vid, (p, titulo) in sorted(vistos.items(), key=lambda kv: -kv[1][0]):
-        if se_puede_insertar(vid):
-            return vid, titulo
+    orden = [(vid, t) for vid, (p, t) in sorted(vistos.items(), key=lambda kv: -kv[1][0]) if vid not in descartar]
+    for i in range(0, min(len(orden), 12), 4):
+        tanda = orden[i:i + 4]
+        ok = se_ven([vid for vid, _ in tanda])
+        for vid, titulo in tanda:
+            if ok.get(vid):
+                return vid, titulo
     return "", ""
 
 
@@ -129,12 +141,24 @@ def main():
     aplicar = "--aplicar" in sys.argv
     todas = "--todas" in sys.argv
     cat = json.loads(lote.CATALOG_PATH.read_text(encoding="utf-8-sig"))
-    pendientes = [m for m in cat["movies"] if m.get("stream") and not m.get("legacyNotice") and (todas or "trailer" not in m)]
+    descartar = {}
+    if "--revisar" in sys.argv:
+        con = [m for m in cat["movies"] if m.get("trailer")]
+        ok = {}
+        for i in range(0, len(con), 40):
+            ok.update(se_ven([m["trailer"] for m in con[i:i + 40]]))
+            print(f"probados {min(i + 40, len(con))}/{len(con)}", flush=True)
+        malos = [m for m in con if not ok.get(m["trailer"])]
+        print(f"{len(malos)} tráileres no se ven dentro de la app")
+        descartar = {m["id"]: {m["trailer"]} for m in malos}
+        pendientes = malos + [m for m in cat["movies"] if m.get("stream") and m.get("trailer") == ""]
+    else:
+        pendientes = [m for m in cat["movies"] if m.get("stream") and not m.get("legacyNotice") and (todas or "trailer" not in m)]
     print(f"{len(pendientes)} películas por buscar")
     elegidos = {}
     for i, m in enumerate(pendientes, 1):
         try:
-            vid, titulo = elegir(m)
+            vid, titulo = elegir(m, descartar.get(m["id"], ()))
         except Exception as e:
             print(f"[{i}] {m['title']}: error {e}")
             continue
