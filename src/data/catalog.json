@@ -9277,6 +9277,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_464",
+      "title": "La monja",
+      "year": 2018,
+      "duration": 97,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Un sacerdote y una novicia son enviados a una abadía en Rumania para investigar el suicidio de una monja y se enfrentan a Valak, un demonio con forma de religiosa.",
+      "poster": "https://image.tmdb.org/t/p/w780/7fxjwtEvqI1BYkXEbGqJ3dQBgXD.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/cMnVmutb5mVgIBeiMOncAbwNjvG.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b532583373.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
