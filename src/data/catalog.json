@@ -9202,6 +9202,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_459",
+      "title": "Ángeles y demonios",
+      "year": 2009,
+      "duration": 146,
+      "category": "suspenso",
+      "rating": "+16",
+      "synopsis": "Robert Langdon viaja al Vaticano para detener a una antigua sociedad secreta, los Illuminati, que amenaza con destruir la Iglesia durante la elección del nuevo papa.",
+      "poster": "https://image.tmdb.org/t/p/w780/kLTpEwwVyquJmWak9qKGc4icFMK.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/olz8Xw3yOLpBAHKgPoSRwmomdM.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a3ca59079d.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
