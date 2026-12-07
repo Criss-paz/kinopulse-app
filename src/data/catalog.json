@@ -9322,6 +9322,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_467",
+      "title": "Annabelle 3: Viene a casa",
+      "year": 2019,
+      "duration": 106,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Los Warren encierran a Annabelle en su cuarto de objetos malditos, pero la hija de ambos y sus niñeras la liberan sin querer, y con ella a todos los espíritus de la habitación.",
+      "poster": "https://image.tmdb.org/t/p/w780/iz4SaRVObEiFBEBdnVUkN0seGmV.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/tKgOSGe3f8qG5EqG0I82NHJmCRS.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6e8a235f38.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
