@@ -8626,6 +8626,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_450",
+      "title": "Parásitos",
+      "year": 2019,
+      "duration": 132,
+      "category": "drama",
+      "rating": "+16",
+      "synopsis": "Una familia pobre se infiltra poco a poco en la casa de una familia rica haciéndose pasar por empleados calificados, hasta que un secreto escondido en la mansión lo cambia todo.",
+      "poster": "https://image.tmdb.org/t/p/w780/j4AOjNlhvudYDijiT0lxeHAsPkk.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/hiKmpZMGZsrkA3cdce8a7Dpos1j.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4249ba86cd.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
