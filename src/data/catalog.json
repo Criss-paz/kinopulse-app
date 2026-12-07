@@ -9337,6 +9337,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_468",
+      "title": "La maldición de la Llorona",
+      "year": 2019,
+      "duration": 93,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "En Los Ángeles en los años setenta, una trabajadora social y sus hijos son acechados por La Llorona, un espíritu que busca niños para reemplazar a los suyos.",
+      "poster": "https://image.tmdb.org/t/p/w780/1BIWytsnEr2aRobU6ERutzewm63.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/8MCCpfOe7hkG28cNmkXVrOWRIlK.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f7b65557ed.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
