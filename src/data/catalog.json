@@ -9457,6 +9457,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_476",
+      "title": "Camino hacia el terror 3: Abandonado para morir",
+      "year": 2009,
+      "duration": 92,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Un autobús que traslada presos se accidenta en los bosques de Virginia Occidental, y guardias y reos deben unirse para sobrevivir a un caníbal implacable.",
+      "poster": "https://image.tmdb.org/t/p/w780/xh122zfOAFmeI5g4c6axmESfUy.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/8568C7FeSsjmqLGuObSB0oB6kOU.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_2a04f18b4e.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
