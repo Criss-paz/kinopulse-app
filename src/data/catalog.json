@@ -10232,6 +10232,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_502",
+      "title": "El príncipe de Persia: Las arenas del tiempo",
+      "year": 2010,
+      "duration": 116,
+      "category": "epica",
+      "rating": "+16",
+      "synopsis": "Dastan, un príncipe adoptado, se une a una misteriosa princesa para proteger una daga capaz de hacer retroceder el tiempo, antes de que caiga en manos de quien quiere dominar el mundo.",
+      "poster": "https://image.tmdb.org/t/p/w780/vhATwS2BVbVvu5ltv8F1aodLTPE.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/iP0capCU4w5nxCDl398CH7yR1r9.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_8890859534.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
