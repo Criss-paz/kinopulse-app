@@ -10097,6 +10097,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_493",
+      "title": "Inframundo: La rebelión de los Lycans",
+      "year": 2009,
+      "duration": 92,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "Siglos atrás, el licántropo Lucian, esclavo de los vampiros, se rebela contra el tirano Viktor y desata la guerra entre las dos razas por amor a la hija de su amo.",
+      "poster": "https://image.tmdb.org/t/p/w780/tadBNxIcplfcNUS6nySLQCXBevB.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/agQrynTKEWWKAowcf7Dvb3I2F9A.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0d8dd6563e.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
