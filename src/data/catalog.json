@@ -10187,6 +10187,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_499",
+      "title": "Resident Evil 4: La resurrección",
+      "year": 2010,
+      "duration": 97,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "Alice busca un refugio prometido en Alaska y termina atrapada en una cárcel de Los Ángeles rodeada de infectados, donde se reencuentra con viejos aliados.",
+      "poster": "https://image.tmdb.org/t/p/w780/fRWIWoGwRwhkRFdfMiGBxVPYCm9.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/8AvzydMm6vKICPOUuUG2KIW2on.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b0cf4e818b.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
