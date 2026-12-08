@@ -10382,6 +10382,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_512",
+      "title": "Capitán Phillips",
+      "year": 2013,
+      "duration": 134,
+      "category": "drama",
+      "rating": "+16",
+      "synopsis": "La historia real del capitán de un buque de carga estadounidense secuestrado por piratas somalíes frente a las costas de África.",
+      "poster": "https://image.tmdb.org/t/p/w780/mW3rSOoC99HX6tBUEU3j6Mn4d4H.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/fLrGQzvfhTwn9m7AqlJh65FMFfG.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_ec1537c4e9.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
