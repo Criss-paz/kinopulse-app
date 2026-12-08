@@ -10112,6 +10112,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_494",
+      "title": "Inframundo: El despertar",
+      "year": 2012,
+      "duration": 89,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "Tras años congelada en un laboratorio, Selene despierta en un mundo donde los humanos persiguen a vampiros y licántropos, y descubre que tiene una hija con poderes extraordinarios.",
+      "poster": "https://image.tmdb.org/t/p/w780/8qh7I05jfRlDpk5GLvBZjINGxk2.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/wJJJS5ey53DqJ3cTuu7GFJsRsWu.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a75b3bf1a7.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
