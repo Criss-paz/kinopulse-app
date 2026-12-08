@@ -9412,6 +9412,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_473",
+      "title": "Jeepers Creepers 2",
+      "year": 2003,
+      "duration": 104,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "El último día de su ciclo de alimentación, la criatura ataca un autobús escolar varado en medio de la nada, y los jóvenes a bordo deben luchar por sus vidas.",
+      "poster": "https://image.tmdb.org/t/p/w780/q6RYpWhrlCtqsBI3VzSsAem5Q8o.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/pPZUYQx5PuH4xkXkFizirTd0ey1.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_47e05bebc9.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
