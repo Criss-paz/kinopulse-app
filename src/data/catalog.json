@@ -10052,6 +10052,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_490",
+      "title": "Guerra Mundial Z",
+      "year": 2013,
+      "duration": 123,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "Un exinvestigador de la ONU recorre el mundo en una carrera contra el tiempo para encontrar el origen de una pandemia zombi que amenaza con acabar con la humanidad.",
+      "poster": "https://image.tmdb.org/t/p/w780/a8ogjWFd0QS6BzBkzfDMWukc26i.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/kg2FOT2Oe5PSCgs3L4vLel6B7ck.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0002d58e9d.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
