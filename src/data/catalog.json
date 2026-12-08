@@ -9427,6 +9427,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_474",
+      "title": "Camino hacia el terror",
+      "year": 2003,
+      "duration": 84,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Un grupo de jóvenes varados en un camino aislado de Virginia Occidental es perseguido por una familia de caníbales deformes que vive en el bosque.",
+      "poster": "https://image.tmdb.org/t/p/w780/mzKmbsdyMUNlXhMgHrVNljhMsBr.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/6FYkeJOKKEdrUVg9g5sSye802RH.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_79f3e46536.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
