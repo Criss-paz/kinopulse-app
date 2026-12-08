@@ -10322,6 +10322,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_508",
+      "title": "Los 4 Fantásticos: Primeros pasos",
+      "year": 2025,
+      "duration": 115,
+      "category": "superheroes",
+      "rating": "+16",
+      "synopsis": "En un mundo retrofuturista de los años sesenta, la primera familia de superhéroes debe defender la Tierra de Galactus, un devorador de planetas, y de su heraldo plateado.",
+      "poster": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800&q=80",
+      "backdrop": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800&q=80",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0866f8b595.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
