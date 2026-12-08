@@ -10412,6 +10412,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_514",
+      "title": "El títere",
+      "year": 2007,
+      "duration": 92,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Tras el misterioso asesinato de su esposa, un joven vuelve a su pueblo natal para descubrir la leyenda de una ventrílocua que fue asesinada y juró vengarse.",
+      "poster": "https://image.tmdb.org/t/p/w780/1pxvpPnXmcZ9oIlV88vdLRTiYnF.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/xMjAkXpCb55FTAV7By31p3TQMxb.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_8bee449f7e.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
