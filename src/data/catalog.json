@@ -10367,6 +10367,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_511",
+      "title": "Clayface",
+      "year": 2026,
+      "duration": 109,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Un actor de Gotham desfigurado por un ataque se somete a un tratamiento experimental que convierte su cuerpo en arcilla viva, capaz de tomar cualquier forma, y se lanza a vengarse.",
+      "poster": "https://image.tmdb.org/t/p/w780/avCm6vJzdIz9SCIZJ2CuBupGWDQ.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/f1TVhqJJdxMvUsUDuKHS0ekgYkk.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1dfb5179f9.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
