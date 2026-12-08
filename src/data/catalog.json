@@ -10262,6 +10262,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_504",
+      "title": "Capitán América: El primer vengador",
+      "year": 2011,
+      "duration": 124,
+      "category": "superheroes",
+      "rating": "+16",
+      "synopsis": "En la Segunda Guerra Mundial, Steve Rogers, un joven enclenque pero valiente, se convierte en un supersoldado y enfrenta a Cráneo Rojo, líder de la organización secreta Hydra.",
+      "poster": "https://image.tmdb.org/t/p/w780/82ucHZ4ioVGiweT1XMl1mUZaodq.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/yFuKvT4Vm3sKHdFY4eG6I4ldAnn.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_21e7e9ac65.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
