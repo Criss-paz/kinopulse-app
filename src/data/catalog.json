@@ -10142,6 +10142,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_496",
+      "title": "Resident Evil: El huésped maldito",
+      "year": 2002,
+      "duration": 101,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "Un comando entra en una instalación subterránea de la Corporación Umbrella donde un virus convirtió al personal en zombis, y Alice, sin memoria, debe ayudar a contener la catástrofe.",
+      "poster": "https://image.tmdb.org/t/p/w780/u1YAvcPSnWgJulzrvkOy4NNrDZO.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/WcmrlndXAPw3a2l9VJw9hHeKOo.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_67201ae3bd.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
