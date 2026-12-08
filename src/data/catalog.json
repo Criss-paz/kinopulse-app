@@ -10217,6 +10217,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_501",
+      "title": "Resident Evil: Capítulo final",
+      "year": 2016,
+      "duration": 107,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "Alice vuelve a Raccoon City, donde empezó todo, para enfrentar a Umbrella por última vez y conseguir un antivirus capaz de salvar a los últimos humanos.",
+      "poster": "https://image.tmdb.org/t/p/w780/cC2dEleI8zDT045QhuqVjf527yv.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/3CDdtUUppnfPgemljqkgvy5d9Bw.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_86cdad8010.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
