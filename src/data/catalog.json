@@ -10337,6 +10337,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_509",
+      "title": "Shang-Chi y la leyenda de los diez anillos",
+      "year": 2021,
+      "duration": 132,
+      "category": "superheroes",
+      "rating": "+16",
+      "synopsis": "Shang-Chi, un experto en artes marciales que huyó de su pasado, es obligado a enfrentar a su padre, líder de la organización de los Diez Anillos.",
+      "poster": "https://image.tmdb.org/t/p/w780/9VqajJXm29uprSaxOcEh7O0d6E9.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/r7K6Xt0RX4Mw0cAbZVw5cyb1Tux.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_684d0218a2.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
