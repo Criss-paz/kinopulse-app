@@ -9517,6 +9517,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_480",
+      "title": "Camino hacia el terror: La fundación",
+      "year": 2021,
+      "duration": 110,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Un grupo de amigos que recorre el sendero de los Apalaches se desvía del camino y cae en territorio de La Fundación, una comunidad oculta que no perdona a los intrusos.",
+      "poster": "https://image.tmdb.org/t/p/w780/cny2yzaSZGMQ1bSLsLNVm67mIvI.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/8p8VIkTyeL9udfYJJHewWdhRLEO.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_13afe2093c.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
