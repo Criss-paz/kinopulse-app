@@ -10202,6 +10202,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_500",
+      "title": "Resident Evil 5: La venganza",
+      "year": 2012,
+      "duration": 96,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "Capturada por Umbrella, Alice despierta en una instalación submarina que recrea ciudades enteras y debe escapar con ayuda de un equipo de rescate.",
+      "poster": "https://image.tmdb.org/t/p/w780/oLNcOs6H7hpbQOjun2PhmZduxaz.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/mLgFebdy051NX1vfFrpuUPRQHgg.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_3d1557422b.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
