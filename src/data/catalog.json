@@ -9547,6 +9547,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_482",
+      "title": "Cars 2",
+      "year": 2011,
+      "duration": 107,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Rayo McQueen y Mate viajan por el mundo para el Gran Premio Mundial, pero Mate termina envuelto en una misión de espionaje internacional.",
+      "poster": "https://image.tmdb.org/t/p/w780/eQo1LQs5Vo9RHVHYUhNSfMZa3VB.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/robYRZk9LxJTwD7GlZCginji5k.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_d3a13b9bf2.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
