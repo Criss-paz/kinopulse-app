@@ -5,6 +5,7 @@ import Details from './components/Details'
 import Downloads from './components/Downloads'
 import Admin from './components/Admin'
 import More from './components/More'
+import Profile from './components/Profile'
 import UpdateModal from './components/UpdateModal'
 import DownloadButtons from './components/DownloadButtons'
 import TopBar, { ExitDialog, canExit } from './components/TopBar'
@@ -29,7 +30,7 @@ const ADMIN_HASH = '#/admin'
 const ADMIN_SEARCH = '/admin'
 
 export default function App() {
-  const [view, setView] = useState<'home' | 'details' | 'player' | 'downloads' | 'admin' | 'more'>(() =>
+  const [view, setView] = useState<'home' | 'details' | 'player' | 'downloads' | 'admin' | 'more' | 'profile'>(() =>
     window.location.hash === ADMIN_HASH ? 'admin' : 'home',
   )
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null)
@@ -86,6 +87,7 @@ export default function App() {
     if (exitOpen) setExitOpen(false)
     else if (view === 'player') setView('details')
     else if (view === 'admin') closeAdmin()
+    else if (view === 'profile') setView('more')
     else if (view !== 'home') setView('home')
     else if (searchQuery) setSearchQuery('')
     else if (!inTopBar) focusTopBar()
@@ -134,12 +136,14 @@ export default function App() {
 
       {view === 'admin' && <Admin onBack={closeAdmin} />}
 
-      {view === 'more' && <More onBack={() => setView('home')} />}
+      {view === 'more' && <More onBack={() => setView('home')} onOpenProfile={() => setView('profile')} />}
+
+      {view === 'profile' && <Profile onBack={() => setView('more')} />}
 
       {exitOpen && <ExitDialog onCancel={() => setExitOpen(false)} />}
 
       {view === 'home' && (
-        <TopBar searchQuery={searchQuery} onSearch={setSearchQuery} onExit={() => setExitOpen(true)} onSecret={() => setView('admin')} onOpenMore={() => setView('more')} />
+        <TopBar searchQuery={searchQuery} onSearch={setSearchQuery} onExit={() => setExitOpen(true)} onSecret={() => setView('admin')} onOpenMore={() => setView('more')} onOpenProfile={() => setView('profile')} />
       )}
 
       {view === 'home' && (

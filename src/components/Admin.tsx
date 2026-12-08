@@ -450,7 +450,10 @@ export default function Admin({ onBack }: { onBack: () => void }) {
                   <ul className="w-full divide-y divide-white/5">
                     {stats.suggestions.map((s) => (
                       <li key={s.sid} className="flex items-center gap-4 py-2">
-                        <span className="flex-1 break-words text-white/90">{s.text}</span>
+                        <span className="flex-1 break-words text-white/90">
+                          {s.text}
+                          {s.notify ? <span className="ml-2 text-xs text-pulse-cyan">✉ se le avisará por correo</span> : null}
+                        </span>
                         <span className="shrink-0 text-sm text-white/40">{new Date(s.created * 1000).toLocaleDateString()}</span>
                         <button
                           data-nav

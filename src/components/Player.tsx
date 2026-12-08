@@ -6,6 +6,7 @@ import { setSeen } from '../lib/library'
 import { saveMovieProgress, clearMovieProgress } from '../lib/progress'
 import { PLAY_AFTER_MS, reportProblem, setWatching, trackPlay, type ReportKind } from '../lib/stats'
 import { dirOf, focusEl } from '../lib/spatial'
+import { Orientation } from '../lib/orientation'
 
 const HIDE_AFTER = 3000
 const SEEK_STEP = 10
@@ -343,6 +344,15 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit }: Pro
   }
 
   const toggleFullscreen = useCallback(() => {
+    // En la app del teléfono la pantalla ya es toda del reproductor (sin barras del sistema): lo que
+    // falta es girarla. El WebView ignora requestFullscreen y orientation.lock, así que lo hace Android.
+    if (isNative()) {
+      setFullscreen((on) => {
+        ;(on ? Orientation.free() : Orientation.landscape()).catch(() => undefined)
+        return !on
+      })
+      return
+    }
     const doc = document as Document & { webkitFullscreenElement?: Element; webkitExitFullscreen?: () => void }
     const root = rootRef.current as (HTMLDivElement & { webkitRequestFullscreen?: () => void }) | null
     if (document.fullscreenElement || doc.webkitFullscreenElement) {
@@ -370,6 +380,7 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit }: Pro
       // Al salir del reproductor, la app vuelve a su tamaño normal.
       if (document.fullscreenElement) document.exitFullscreen().catch(() => undefined)
       ;(screen.orientation as ScreenOrientation & { unlock?: () => void })?.unlock?.()
+      if (isNative()) Orientation.free().catch(() => undefined)
     }
   }, [])
 

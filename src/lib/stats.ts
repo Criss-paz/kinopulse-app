@@ -1,6 +1,7 @@
 import { App } from '@capacitor/app'
 import { STATS_URL, isNative } from './config'
 import type { CommentsData } from '../components/AdminComments'
+import { authHeader } from './account'
 
 // Anonymous usage stats (worker/stats/stats-worker.js). The id is a random UUID made up on first
 // launch: it tells installs apart, nothing else. With STATS_URL empty, none of this does anything.
@@ -53,7 +54,7 @@ export interface Stats {
     problems: { movie: string; kind: ReportKind; platform: Platform; n: number }[]
   }
   /** Movies viewers asked for, newest first, still not marked as handled. */
-  suggestions?: { sid: number; text: string; created: number }[]
+  suggestions?: { sid: number; text: string; created: number; notify?: number }[]
   /** Comment moderation; missing until the worker is redeployed with comments. */
   comments?: CommentsData
 }
@@ -199,7 +200,7 @@ export async function sendSuggestion(text: string): Promise<boolean> {
     const res = await fetch(endpoint('/suggest'), {
       method: 'POST',
       body: JSON.stringify({ id: deviceId(), text: text.slice(0, SUGGESTION_MAX) }),
-      headers: { 'Content-Type': 'text/plain' },
+      headers: { 'Content-Type': 'text/plain', ...authHeader() },
     })
     return res.ok
   } catch {

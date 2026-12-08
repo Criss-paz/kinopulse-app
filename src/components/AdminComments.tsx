@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { movies } from '../lib/catalog'
-import { moderateComment, timeAgo, type AdminComment } from '../lib/social'
+import { moderateComment, removeProfilePhoto, timeAgo, type AdminComment } from '../lib/social'
 
 export interface CommentsData {
   removed: AdminComment[]
@@ -59,6 +59,15 @@ export default function AdminComments({ password, data, onChange }: { password: 
     <p className="text-sm text-white/50">
       <span className="font-semibold text-white">{c.name}</span> en <span className="text-pulse-cyan">{titleOf(c.movie)}</span> · {timeAgo(c.created)}
       {c.edited ? ' · editado' : ''}
+      {c.uid && (
+        <button
+          data-nav
+          className="ml-3 rounded-full px-2 py-0.5 text-xs text-white/60 hover:bg-white/10 focus-visible:ring-4 focus-visible:ring-pulse-cyan"
+          onClick={() => removeProfilePhoto(password, c.uid!).then((ok) => setFailed(ok ? `Se quitó la foto de perfil de ${c.name}.` : 'No se pudo quitar la foto.'))}
+        >
+          Quitar su foto de perfil
+        </button>
+      )}
     </p>
   )
 

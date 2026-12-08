@@ -3,6 +3,8 @@ import { App as NativeApp } from '@capacitor/app'
 import { isNativeApp } from '../lib/updater'
 import { focusFirst } from '../lib/spatial'
 import { CloseIcon, MenuIcon, PowerIcon, RefreshIcon, SearchIcon } from './Icons'
+import { cachedProfile } from '../lib/account'
+import { profileImage } from './Profile'
 
 interface Props {
   searchQuery: string
@@ -10,6 +12,7 @@ interface Props {
   onExit: () => void
   onSecret: () => void
   onOpenMore: () => void
+  onOpenProfile: () => void
 }
 
 const SECRET_HOLD_MS = 2000
@@ -24,7 +27,14 @@ export function exitApp() {
   else window.close()
 }
 
-export default function TopBar({ searchQuery, onSearch, onExit, onSecret, onOpenMore }: Props) {
+export default function TopBar({ searchQuery, onSearch, onExit, onSecret, onOpenMore, onOpenProfile }: Props) {
+  const [profile, setProfile] = useState(cachedProfile)
+  useEffect(() => {
+    const update = () => setProfile(cachedProfile())
+    window.addEventListener('kp-account-updated', update)
+    return () => window.removeEventListener('kp-account-updated', update)
+  }, [])
+
   // Holding the logo opens the hidden admin panel.
   const holdTimer = useRef(0)
   const startHold = () => {
@@ -95,6 +105,11 @@ export default function TopBar({ searchQuery, onSearch, onExit, onSecret, onOpen
           <RefreshIcon />
           <span className="hidden md:inline">Refrescar</span>
         </button>
+        {profile && (
+          <button data-nav className="shrink-0 rounded-full focus-visible:ring-4 focus-visible:ring-pulse-cyan" onClick={onOpenProfile} aria-label={`Mi perfil (${profile.name})`}>
+            <img src={profileImage(profile)} alt="" className="h-11 w-11 rounded-full object-cover" />
+          </button>
+        )}
         <button data-nav className="kp-btn kp-icon-btn" onClick={onOpenMore} aria-label="Más opciones">
           <MenuIcon />
           <span className="hidden md:inline">Más</span>

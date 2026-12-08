@@ -21,6 +21,9 @@ import {
 import { focusEl, focusFirst } from '../lib/spatial'
 import { reportProblem, statsEnabled, type ReportKind } from '../lib/stats'
 import { CloseIcon, FilmIcon, StarIcon } from './Icons'
+import { cachedProfile } from '../lib/account'
+import { avatarUrl } from '../lib/avatars'
+import { profileImage } from './Profile'
 import { MovieCard, Row } from './Row'
 
 const PROBLEMS: [kind: ReportKind, label: string][] = [
@@ -93,6 +96,7 @@ export default function Details({ movie, onPlay, onOpen, onBack }: Props) {
   const [info, setInfo] = useState<MovieInfo | null>(null)
   const [hoverStars, setHoverStars] = useState(0)
   const [name, setName] = useState(savedName)
+  const profile = cachedProfile()
   const [text, setText] = useState('')
   const [sending, setSending] = useState(false)
   const [notice, setNotice] = useState('')
@@ -148,11 +152,12 @@ export default function Details({ movie, onPlay, onOpen, onBack }: Props) {
     setInfo((cur) => (cur ? { ...cur, mine } : cur))
   }
 
+  const author = profile?.name ?? name.trim()
   const send = () => {
-    if (sending || name.trim().length < 2 || text.trim().length < 2) return
+    if (sending || author.length < 2 || text.trim().length < 2) return
     setSending(true)
     setNotice('')
-    postComment(movie.id, name.trim(), text.trim()).then((r) => {
+    postComment(movie.id, author, text.trim()).then((r) => {
       setSending(false)
       if (r.ok) {
         setText('')
@@ -323,15 +328,22 @@ export default function Details({ movie, onPlay, onOpen, onBack }: Props) {
               Comentarios {comments.length > 0 && <span className="text-white/50">({comments.length})</span>}
             </h2>
             <div data-nav-group="details-comment-form" className="kp-panel !gap-3 !p-4 md:!p-5">
-              <input
-                data-nav
-                value={name}
-                maxLength={NAME_MAX}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Tu nombre"
-                aria-label="Tu nombre"
-                className="w-full rounded-xl bg-white/10 px-4 py-2.5 text-white placeholder-white/40 outline-none focus:ring-4 focus:ring-pulse-cyan md:w-72"
-              />
+              {profile ? (
+                <p className="flex items-center gap-3 font-semibold text-white">
+                  <img src={profileImage(profile)} alt="" className="h-9 w-9 rounded-full object-cover" />
+                  {profile.name}
+                </p>
+              ) : (
+                <input
+                  data-nav
+                  value={name}
+                  maxLength={NAME_MAX}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Tu nombre"
+                  aria-label="Tu nombre"
+                  className="w-full rounded-xl bg-white/10 px-4 py-2.5 text-white placeholder-white/40 outline-none focus:ring-4 focus:ring-pulse-cyan md:w-72"
+                />
+              )}
               <textarea
                 data-nav
                 value={text}
@@ -343,7 +355,7 @@ export default function Details({ movie, onPlay, onOpen, onBack }: Props) {
                 className="w-full resize-none rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/40 outline-none focus:ring-4 focus:ring-pulse-cyan"
               />
               <div className="flex w-full flex-wrap items-center gap-3">
-                <button data-nav className="kp-btn kp-btn-sm kp-btn-primary" onClick={send} disabled={sending || name.trim().length < 2 || text.trim().length < 2}>
+                <button data-nav className="kp-btn kp-btn-sm kp-btn-primary" onClick={send} disabled={sending || author.length < 2 || text.trim().length < 2}>
                   {sending ? 'Publicando…' : 'Publicar comentario'}
                 </button>
                 <span className="text-xs text-white/40">
@@ -360,6 +372,7 @@ export default function Details({ movie, onPlay, onOpen, onBack }: Props) {
                 {(showAll ? comments : comments.slice(0, COMMENTS_SHOWN)).map((c) => (
                   <li key={c.cid} data-nav-group={`comment-${c.cid}`} className="rounded-2xl bg-white/5 p-4">
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      {(c.photo || c.avatar) && <img src={c.photo ?? avatarUrl(c.avatar)} alt="" className="h-8 w-8 rounded-full object-cover" />}
                       <span className="font-semibold text-white">{c.name}</span>
                       {c.stars ? <Stars value={c.stars} /> : null}
                       <span className="text-xs text-white/40">

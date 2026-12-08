@@ -1,0 +1,164 @@
+import { endpoint, statsEnabled } from './stats'
+
+// The optional profile (worker/stats, /account). The session token lives on this device; the profile
+// is cached next to it so the app can show the name and avatar without waiting for the server.
+
+export interface Profile {
+  uid: string
+  email: string
+  name: string
+  avatar: string
+  /** URL of the uploaded photo; null when the drawn avatar is used. */
+  photo: string | null
+  genres: string[]
+  favorites: string[]
+  notify: { requests: boolean; weekly: boolean; new: boolean }
+}
+
+const TOKEN_KEY = 'kp_account_token'
+const PROFILE_KEY = 'kp_account_profile'
+export const PHOTO_SIZE = 256
+
+const read = (key: string) => {
+  try {
+    return localStorage.getItem(key)
+  } catch {
+    return null
+  }
+}
+
+export const accountToken = () => read(TOKEN_KEY)
+
+export function cachedProfile(): Profile | null {
+  try {
+    return accountToken() ? (JSON.parse(read(PROFILE_KEY) || 'null') as Profile | null) : null
+  } catch {
+    return null
+  }
+}
+
+function store(token: string | null, profile: Profile | null) {
+  try {
+    if (token) localStorage.setItem(TOKEN_KEY, token)
+    else localStorage.removeItem(TOKEN_KEY)
+    if (profile) localStorage.setItem(PROFILE_KEY, JSON.stringify(profile))
+    else localStorage.removeItem(PROFILE_KEY)
+  } catch {
+    // no storage: the session lasts until the app closes
+  }
+  window.dispatchEvent(new Event('kp-account-updated'))
+}
+
+export const authHeader = (): Record<string, string> => {
+  const t = accountToken()
+  return t ? { Authorization: `Bearer ${t}` } : {}
+}
+
+async function call(path: string, body?: object): Promise<{ status: number; data: Record<string, unknown> }> {
+  const res = await fetch(endpoint(path), {
+    method: body ? 'POST' : 'GET',
+    headers: { 'Content-Type': 'text/plain', ...authHeader() },
+    body: body ? JSON.stringify(body) : undefined,
+    cache: 'no-store',
+  })
+  let data: Record<string, unknown> = {}
+  try {
+    data = (await res.json()) as Record<string, unknown>
+  } catch {
+    // 204 has no body
+  }
+  return { status: res.status, data }
+}
+
+export const accountsEnabled = statsEnabled
+
+/** 'sent', or why not: 'email' (invalid), 'limit' (too many), 'mail' (mail not set up yet), 'network'. */
+export async function requestCode(email: string): Promise<'sent' | 'email' | 'limit' | 'mail' | 'network'> {
+  try {
+    const { status } = await call('/account/code', { email })
+    if (status === 200) return 'sent'
+    if (status === 400) return 'email'
+    if (status === 429) return 'limit'
+    return 'mail'
+  } catch {
+    return 'network'
+  }
+}
+
+/** The profile on success; otherwise 'code' (wrong, with tries left), 'expired', 'tries' or 'network'. */
+export async function verifyCode(email: string, code: string): Promise<{ profile: Profile; created: boolean } | { error: string; left?: number }> {
+  try {
+    const { status, data } = await call('/account/verify', { email, code })
+    if (status === 200) {
+      store(data.token as string, data.profile as Profile)
+      return { profile: data.profile as Profile, created: !!data.created }
+    }
+    return { error: (data.error as string) || 'code', left: data.left as number | undefined }
+  } catch {
+    return { error: 'network' }
+  }
+}
+
+// Brings the cached profile up to date; a token the server no longer knows signs this device out.
+export async function refreshProfile(): Promise<void> {
+  if (!accountToken()) return
+  try {
+    const { status, data } = await call('/account')
+    if (status === 200) store(accountToken(), data.profile as Profile)
+    else if (status === 401) store(null, null)
+  } catch {
+    // offline: keep the cached one
+  }
+}
+
+export type ProfileChanges = Omit<Profile, 'uid' | 'email' | 'photo'> & { photo?: string | null }
+
+export async function saveProfile(changes: ProfileChanges): Promise<{ ok: true } | { ok: false; blocked?: string[]; error?: string }> {
+  try {
+    const { status, data } = await call('/account', changes)
+    if (status === 200) {
+      store(accountToken(), data.profile as Profile)
+      return { ok: true }
+    }
+    if (status === 401) store(null, null)
+    return { ok: false, blocked: data.blocked as string[] | undefined, error: data.error as string | undefined }
+  } catch {
+    return { ok: false, error: 'network' }
+  }
+}
+
+export async function logout(): Promise<void> {
+  await call('/account/logout', {}).catch(() => undefined)
+  store(null, null)
+}
+
+export async function deleteAccount(): Promise<boolean> {
+  try {
+    const { status } = await call('/account/delete', {})
+    if (status === 204) store(null, null)
+    return status === 204
+  } catch {
+    return false
+  }
+}
+
+// A picked photo, cropped to a centered square and shrunk to a small JPEG (data URL).
+export function shrinkPhoto(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file)
+    const img = new Image()
+    img.onload = () => {
+      const side = Math.min(img.width, img.height)
+      const canvas = document.createElement('canvas')
+      canvas.width = canvas.height = PHOTO_SIZE
+      canvas.getContext('2d')!.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, PHOTO_SIZE, PHOTO_SIZE)
+      URL.revokeObjectURL(url)
+      resolve(canvas.toDataURL('image/jpeg', 0.82))
+    }
+    img.onerror = () => {
+      URL.revokeObjectURL(url)
+      reject(new Error('imagen'))
+    }
+    img.src = url
+  })
+}

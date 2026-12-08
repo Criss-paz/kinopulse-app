@@ -6,6 +6,7 @@ import { getLibrary, hideSeen, setHideSeen } from '../lib/library'
 import { getAllProgress } from '../lib/progress'
 import { categoryOrder, nextInSaga, sagaOf, similarTo } from '../lib/sagas'
 import { cachedRatings, ratingScore, refreshRatings } from '../lib/social'
+import { cachedProfile } from '../lib/account'
 import { focusFirst } from '../lib/spatial'
 import { cachedTop, refreshTop } from '../lib/stats'
 import { MovieCard, Row } from './Row'
@@ -82,6 +83,9 @@ function heroPicks(): { picks: Movie[]; personal: boolean } {
   const watched = movies.filter((m) => library.seen[m.id] > 0 || (progress[m.id]?.time ?? 0) > 300 || library.list[m.id] > 0)
   const weight = new Map<string, number>()
   for (const m of watched) weight.set(m.category, (weight.get(m.category) ?? 0) + 1)
+  // Los géneros que la persona eligió en su perfil cuentan como si hubiera visto varias de cada uno.
+  const liked = cachedProfile()?.genres ?? []
+  for (const g of liked) weight.set(g, (weight.get(g) ?? 0) + Math.max(3, watched.length / 4))
   const top = Math.max(1, ...weight.values())
   const newest = Math.max(...movies.map(idNumber))
   const day = Math.floor(Date.now() / 86400000)
@@ -98,7 +102,7 @@ function heroPicks(): { picks: Movie[]; personal: boolean } {
       return n < 2
     })
     .slice(0, HERO_COUNT)
-  return { picks: picks.length ? picks : movies.slice(0, 1), personal: watched.length > 0 }
+  return { picks: picks.length ? picks : movies.slice(0, 1), personal: watched.length > 0 || liked.length > 0 }
 }
 
 export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, onSelectCategory, onOpenMore, lastOpenedId }: Props) {
@@ -188,12 +192,14 @@ export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, on
       rerender()
     }
     window.addEventListener('kp-catalog-updated', newPicks)
+    window.addEventListener('kp-account-updated', newPicks)
     window.addEventListener('kp-ratings-updated', rerender)
     window.addEventListener('kp-progress-updated', rerender)
     window.addEventListener('kp-library-updated', rerender)
     window.addEventListener('kp-top-updated', rerender)
     return () => {
       window.removeEventListener('kp-catalog-updated', newPicks)
+      window.removeEventListener('kp-account-updated', newPicks)
       window.removeEventListener('kp-ratings-updated', rerender)
       window.removeEventListener('kp-progress-updated', rerender)
       window.removeEventListener('kp-library-updated', rerender)

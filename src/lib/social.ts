@@ -1,4 +1,5 @@
 import { deviceId, endpoint, statsEnabled } from './stats'
+import { authHeader } from './account'
 
 // Stars and comments (worker/stats). Anonymous like the rest: a rating belongs to this device's id,
 // and a comment carries only the name the viewer typed.
@@ -13,6 +14,9 @@ export interface MovieComment {
   mine: boolean
   /** The stars its author gave the movie, if any. */
   stars: number | null
+  /** Its author's profile picture: a drawn avatar's id, or a photo URL. Both null for comments without a profile. */
+  avatar: string | null
+  photo: string | null
 }
 
 export interface MovieInfo {
@@ -34,6 +38,8 @@ export interface AdminComment {
   removed_by: string | null
   reason: string | null
   removed_at: number | null
+  /** The author's profile, when they wrote it signed in. */
+  uid: string | null
 }
 
 export const COMMENT_MAX = 500
@@ -72,8 +78,7 @@ export async function fetchMovieInfo(movieId: string): Promise<MovieInfo | null>
 }
 
 function postJson(path: string, body: object, password?: string) {
-  const headers: Record<string, string> = { 'Content-Type': 'text/plain' }
-  if (password) headers.Authorization = `Bearer ${password}`
+  const headers: Record<string, string> = { 'Content-Type': 'text/plain', ...(password ? { Authorization: `Bearer ${password}` } : authHeader()) }
   return fetch(endpoint(path), { method: 'POST', body: JSON.stringify(body), headers })
 }
 
@@ -122,6 +127,15 @@ export async function moderateComment(
 ): Promise<boolean> {
   try {
     return (await postJson('/comment/moderate', { cid, action, ...extra }, password)).ok
+  } catch {
+    return false
+  }
+}
+
+// Admin: take down the photo of the profile that wrote a comment (it goes back to its drawn avatar).
+export async function removeProfilePhoto(password: string, uid: string): Promise<boolean> {
+  try {
+    return (await postJson('/account/photo/remove', { uid }, password)).ok
   } catch {
     return false
   }

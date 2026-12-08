@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
 import { DONATE_URL } from '../lib/config'
 import { focusFirst } from '../lib/spatial'
+import { cachedProfile } from '../lib/account'
+import { profileImage } from './Profile'
 import { sendSuggestion, statsEnabled, SUGGESTION_MAX } from '../lib/stats'
 import { createSync, formatCode, joinSync, leaveSync, syncCode, syncEnabled, syncNow } from '../lib/sync'
 
-export default function More({ onBack }: { onBack: () => void }) {
+export default function More({ onBack, onOpenProfile }: { onBack: () => void; onOpenProfile: () => void }) {
+  const profile = cachedProfile()
   const [code, setCode] = useState(syncCode)
   const [draft, setDraft] = useState('')
   const [busy, setBusy] = useState(false)
@@ -70,6 +73,21 @@ export default function More({ onBack }: { onBack: () => void }) {
         <h1 className="mb-8 text-4xl font-black text-white md:text-5xl">Más</h1>
 
         <div className="grid gap-6 md:grid-cols-2">
+          <section data-nav-group="more-profile" className="kp-panel md:col-span-2 md:flex-row md:items-center">
+            {profile && <img src={profileImage(profile)} alt="" className="h-16 w-16 shrink-0 rounded-full object-cover" />}
+            <div className="flex-1">
+              <h2 className="kp-panel-title">👤 Mi perfil</h2>
+              <p className="text-white/70">
+                {profile
+                  ? `Hola, ${profile.name}. Cambia tu avatar o tu foto, tus géneros y películas favoritas, y los avisos por correo.`
+                  : 'Crea tu perfil con tu correo: elige un avatar o sube tu foto, tus géneros y películas favoritas, y recibe avisos de estrenos y de las películas que pidas.'}
+              </p>
+            </div>
+            <button data-nav className="kp-btn kp-btn-primary shrink-0" onClick={onOpenProfile}>
+              {profile ? 'Editar mi perfil' : 'Crear mi perfil'}
+            </button>
+          </section>
+
           {DONATE_URL && (
             <section className="kp-panel md:col-span-2">
               <h2 className="kp-panel-title">☕ ¿Te gusta KinoPulse? Invítame un café</h2>
