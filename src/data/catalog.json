@@ -9487,6 +9487,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_478",
+      "title": "Camino hacia el terror 5: El linaje caníbal",
+      "year": 2012,
+      "duration": 91,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Durante un festival en un pueblo de Virginia Occidental, cinco amigos quedan atrapados con un sheriff y un preso al que los caníbales quieren liberar.",
+      "poster": "https://image.tmdb.org/t/p/w780/7bwCfuWm2zFUKsZ6itwMr2j7toF.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/6PTWsiDugvnI44QwmP2f2Yq2fhN.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b700446ca8.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
