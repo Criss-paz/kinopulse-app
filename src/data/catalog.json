@@ -10277,6 +10277,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_505",
+      "title": "Capitán América: El soldado del invierno",
+      "year": 2014,
+      "duration": 136,
+      "category": "superheroes",
+      "rating": "+16",
+      "synopsis": "Steve Rogers descubre una conspiración dentro de S.H.I.E.L.D. y, junto a la Viuda Negra, enfrenta a un asesino misterioso conocido como el Soldado del Invierno.",
+      "poster": "https://image.tmdb.org/t/p/w780/3Zv12uAqBxj4xAdeHeVySEQzY1o.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/5YAssBZnyFJ8uAUf6iWNH1o0MjO.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_d09ada2d71.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
