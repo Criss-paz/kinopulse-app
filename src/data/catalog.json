@@ -10247,6 +10247,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_503",
+      "title": "Knock Knock",
+      "year": 2015,
+      "duration": 99,
+      "category": "suspenso",
+      "rating": "+16",
+      "synopsis": "Un padre de familia solo en casa durante el fin de semana abre la puerta a dos jóvenes empapadas por la lluvia, y lo que parece una aventura se convierte en una pesadilla.",
+      "poster": "https://image.tmdb.org/t/p/w780/iMtBIv0umx6zxM9qxVSnY8qVZaw.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/9DclZBBDxMrbcqNS81Pjz8opZTW.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_3dc4b78173.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
