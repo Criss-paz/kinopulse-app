@@ -10172,6 +10172,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_498",
+      "title": "Resident Evil 3: La extinción",
+      "year": 2007,
+      "duration": 94,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "Con el mundo convertido en un desierto lleno de infectados, Alice viaja con un convoy de sobrevivientes mientras Umbrella intenta capturarla para usar su sangre.",
+      "poster": "https://image.tmdb.org/t/p/w780/aE4iLd3hcjLCc2o9xsuRjGp8P.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/mcEMCgoTCr7EGv64y2CyUSTlRlA.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b5c8a4ea8c.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
