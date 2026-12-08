@@ -9442,6 +9442,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_475",
+      "title": "Camino hacia el terror 2: Final mortal",
+      "year": 2007,
+      "duration": 97,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Los participantes de un reality show de supervivencia en el bosque descubren que una familia de caníbales los está cazando de verdad.",
+      "poster": "https://image.tmdb.org/t/p/w780/6Z73beEN0fv4rsu2C72T7axoySh.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/o2SeAw8ARPB1D8oudCRJcxW3w60.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_e1b7a34016.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
