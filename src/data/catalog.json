@@ -9532,6 +9532,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_481",
+      "title": "Cars",
+      "year": 2006,
+      "duration": 117,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Rayo McQueen, un auto de carreras arrogante, queda varado en Radiador Springs, un pueblo olvidado de la Ruta 66 donde descubre que hay cosas más importantes que ganar.",
+      "poster": "https://image.tmdb.org/t/p/w780/oWNiWzEG8R94dXwXbYtm5YBqmRQ.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/sd4xN5xi8tKRPrJOWwNiZEile7f.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_bc30d5cd70.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
