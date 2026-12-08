@@ -6,7 +6,8 @@ import { fetchStats, markSuggestionDone, statsEnabled, StatsError, type Stats } 
 import AdminComments from './AdminComments'
 
 const PASS_KEY = 'kp_admin_pass'
-const REFRESH_MS = 10 * 1000
+// The server keeps the totals for a minute: asking more often only spends its daily database reads.
+const REFRESH_MS = 60 * 1000
 const DOWNLOADS_REFRESH_MS = 10 * 60 * 1000
 
 const PLATFORM_LABEL: Record<string, string> = { tv: 'Android TV', android: 'Android (teléfono)', pwa: 'App de escritorio (PWA)', web: 'Navegador' }

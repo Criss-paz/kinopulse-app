@@ -873,6 +873,17 @@ async function authorize(request, env, db) {
   return 401
 }
 
+// Answers that many clients ask for, kept at Cloudflare's edge for a while: the database has a daily
+// read limit, and the admin panel left open was spending it in a few hours.
+async function cached(key, seconds, compute) {
+  const req = new Request(`https://cache.kinopulse.internal/${key}`)
+  const hit = await caches.default.match(req)
+  if (hit) return hit.json()
+  const value = await compute()
+  await caches.default.put(req, new Response(JSON.stringify(value), { headers: { 'Cache-Control': `max-age=${seconds}` } }))
+  return value
+}
+
 export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(dailyNotices(env.DB, env).catch((e) => console.error(e)))
@@ -899,7 +910,7 @@ export default {
         const ok = body && (await write(env.DB, body, request.headers.get('User-Agent') || '', request))
         return reply(ok ? 204 : 400)
       }
-      if (request.method === 'GET' && pathname === '/ratings') return reply(200, await ratings(env.DB), 'public, max-age=300')
+      if (request.method === 'GET' && pathname === '/ratings') return reply(200, await cached('ratings', 300, () => ratings(env.DB)), 'public, max-age=300')
       if (request.method === 'GET' && pathname === '/movie') {
         const info = await movieInfo(env.DB, searchParams.get('id') || '', searchParams.get('device'), env)
         return info ? reply(200, info) : reply(400, { error: 400 })
@@ -961,7 +972,7 @@ export default {
         await env.DB.prepare(`UPDATE accounts SET photo = NULL WHERE uid = ?1`).bind(body.uid).run()
         return reply(204)
       }
-      if (request.method === 'GET' && pathname === '/top') return reply(200, await top(env.DB), 'public, max-age=600')
+      if (request.method === 'GET' && pathname === '/top') return reply(200, await cached('top', 1800, () => top(env.DB)), 'public, max-age=600')
       if (pathname === '/sync' && request.method === 'POST') {
         const body = await readBody(request, MAX_SYNC_CHARS)
         if (!body) return reply(400)
@@ -992,8 +1003,15 @@ export default {
         if (from > to) from = to
         if (from < addDays(to, -(MAX_RANGE_DAYS - 1))) from = addDays(to, -(MAX_RANGE_DAYS - 1))
         // The older fields stay for installed apps whose admin panel still reads them.
-        const [legacy, range, comments] = await Promise.all([stats(env.DB), rangeStats(env.DB, from, to), commentsForAdmin(env.DB)])
-        return reply(200, { ...legacy, ...range, comments })
+        // The heavy totals are shared for a minute; comments stay live so moderation shows at once.
+        const [summary, comments] = await Promise.all([
+          cached(`stats-${from}-${to}`, 60, async () => {
+            const [legacy, range] = await Promise.all([stats(env.DB), rangeStats(env.DB, from, to)])
+            return { ...legacy, ...range }
+          }),
+          commentsForAdmin(env.DB),
+        ])
+        return reply(200, { ...summary, comments })
       }
       return reply(404, { error: 404 })
     } catch (e) {
