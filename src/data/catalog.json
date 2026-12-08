@@ -9577,6 +9577,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_484",
+      "title": "Código: Traje rojo",
+      "year": 2024,
+      "duration": 125,
+      "category": "navidad",
+      "rating": "+16",
+      "synopsis": "Cuando Santa Claus es secuestrado, el jefe de seguridad del Polo Norte se alía con el cazarrecompensas más famoso del mundo para rescatarlo y salvar la Navidad.",
+      "poster": "https://image.tmdb.org/t/p/w780/bF3Oees6NU0IEdz4F92F027SQMw.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/rOmUuQEZfPXglwFs5ELLLUDKodL.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_cbc0650971.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
