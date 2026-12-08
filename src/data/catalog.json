@@ -10397,6 +10397,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_513",
+      "title": "Charlie y la fábrica de chocolate",
+      "year": 2005,
+      "duration": 115,
+      "category": "fantasia",
+      "rating": "ATP",
+      "synopsis": "Charlie, un niño humilde, gana uno de los cinco boletos dorados para visitar la misteriosa fábrica de chocolates del excéntrico Willy Wonka.",
+      "poster": "https://image.tmdb.org/t/p/w780/voJEk0WNtrcawz2hN9AwdNbvhrp.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/atoIgfAk2Ig2HFJLD0VUnjiPWEz.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4492be9c39.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
