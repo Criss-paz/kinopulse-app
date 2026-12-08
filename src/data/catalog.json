@@ -10157,6 +10157,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_497",
+      "title": "Resident Evil 2: Apocalipsis",
+      "year": 2004,
+      "duration": 94,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "El virus T llegó a Raccoon City y la ciudad quedó en cuarentena. Alice se une a un grupo de sobrevivientes para rescatar a una niña antes de que Umbrella borre la ciudad del mapa.",
+      "poster": "https://image.tmdb.org/t/p/w780/8tNrm8TgAeSgH35rPs2WJD26Hnf.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/9ISeQW8JpObgBJi9m9jdmgIJrY8.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6aa2c30673.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
