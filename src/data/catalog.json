@@ -10067,6 +10067,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_491",
+      "title": "Inframundo (Underworld)",
+      "year": 2003,
+      "duration": 134,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "Selene, una guerrera vampira que caza licántropos, descubre que la guerra centenaria entre ambas razas esconde secretos, y se enamora del humano que los dos bandos persiguen.",
+      "poster": "https://image.tmdb.org/t/p/w780/rFiP1gKeNiu28fe12sZCoNjj2kd.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/pvVkWJZYsUoCgnvpkd62pgnet7r.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1b85c5ab7f.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
