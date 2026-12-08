@@ -10292,6 +10292,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_506",
+      "title": "Capitán América: Civil War",
+      "year": 2016,
+      "duration": 148,
+      "category": "superheroes",
+      "rating": "+16",
+      "synopsis": "Un acuerdo que obliga a los Vengadores a rendir cuentas al gobierno divide al equipo en dos bandos, liderados por el Capitán América e Iron Man.",
+      "poster": "https://image.tmdb.org/t/p/w780/jPPy7tCfglppQo6J9nGwU6UmJ8X.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/wdwcOBMkt3zmPQuEMxB3FUtMio2.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c8b765d94b.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
