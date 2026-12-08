@@ -10082,6 +10082,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_492",
+      "title": "Inframundo: La evolución",
+      "year": 2006,
+      "duration": 106,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "Selene y Michael, convertido en híbrido, huyen de vampiros y licántropos mientras buscan la verdad sobre el origen de ambas especies y enfrentan al más antiguo de los vampiros.",
+      "poster": "https://image.tmdb.org/t/p/w780/orrhp2IGI46lXuHK7NuKoNtXdfs.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/wBiSklv702D0KEnhPEZLgHxTm1w.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_e02671c446.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
