@@ -10457,6 +10457,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_517",
+      "title": "El abismo secreto",
+      "year": 2025,
+      "duration": 128,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "Dos francotiradores de élite son enviados a vigilar lados opuestos de un misterioso abismo, sin saber qué esconde en su interior.",
+      "poster": "https://image.tmdb.org/t/p/w780/3s0jkMh0YUhIeIeioH3kt2X4st4.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/9nhjGaFLKtddDPtPaX5EmKqsWdH.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_2827a94f94.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
