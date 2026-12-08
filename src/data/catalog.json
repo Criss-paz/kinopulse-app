@@ -10022,6 +10022,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_488",
+      "title": "Kingsman: El círculo dorado",
+      "year": 2017,
+      "duration": 141,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "Tras la destrucción de su sede, los agentes de Kingsman viajan a Estados Unidos y se alían con sus primos de Statesman para enfrentar a una narcotraficante que tiene al mundo como rehén.",
+      "poster": "https://image.tmdb.org/t/p/w780/51XRScF8mRUPFRZs4NIrm32iles.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/eVHVwP71el20fofkCHo78ebQv7Q.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4dfa27b319.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
