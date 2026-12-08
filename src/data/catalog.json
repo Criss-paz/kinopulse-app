@@ -10352,6 +10352,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_510",
+      "title": "Thunderbolts*",
+      "year": 2025,
+      "duration": 127,
+      "category": "superheroes",
+      "rating": "+16",
+      "synopsis": "Un grupo de antihéroes y exasesinos caídos en desgracia queda atrapado en una trampa mortal y, a regañadientes, debe trabajar en equipo para sobrevivir.",
+      "poster": "https://image.tmdb.org/t/p/w780/yDWU8YyFkPnlVY627QXPvct8bz9.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/rthMuZfFv4fqEU4JVbgSW9wQ8rs.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_7ef8009b86.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
