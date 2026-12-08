@@ -10127,6 +10127,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_495",
+      "title": "Inframundo: Guerras de sangre",
+      "year": 2016,
+      "duration": 92,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "Perseguida por ambos bandos, Selene debe enfrentar a un nuevo líder licántropo y a la traición dentro del clan de los vampiros para poner fin a la guerra eterna.",
+      "poster": "https://image.tmdb.org/t/p/w780/a6GaGaIktgTaqsLozRs9wimIR1y.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/b5QnSrjDRHUFg3hpjmwBwsJfzyP.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_cc566d301d.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
