@@ -65,6 +65,39 @@ const SAGAS: [name: string, ids: string[]][] = [
   ['X-Men', ['kp_026', 'kp_027', 'kp_028', 'kp_029', 'kp_030', 'kp_031', 'kp_032', 'kp_025', 'kp_033']],
 ]
 
+// Ruta para llegar al día a Avengers: Doomsday (diciembre de 2026), en el orden en que conviene verlas.
+// Las de X-Men van porque ese reparto vuelve en Doomsday. Lo que no está en el catálogo se salta solo.
+const DOOMSDAY = [
+  'kp_334', // Iron Man
+  'kp_504', // Capitán América: El primer vengador
+  'kp_335', // Los Vengadores
+  'kp_505', // Capitán América: El soldado del invierno
+  'kp_190', // Guardianes de la Galaxia
+  'kp_336', // Avengers: Era de Ultrón
+  'kp_506', // Capitán América: Civil War
+  'kp_305', // Thor: Ragnarok
+  'kp_301', // Pantera Negra
+  'kp_300', // Avengers: Infinity War
+  'kp_337', // Avengers: Endgame
+  'kp_294', // Spider-Man: Sin camino a casa
+  'kp_419', // Doctor Strange en el multiverso de la locura
+  'kp_509', // Shang-Chi y la leyenda de los diez anillos
+  'kp_338', // Pantera Negra: Wakanda por siempre
+  'kp_192', // Guardianes de la Galaxia Vol. 3
+  'kp_026', // X-Men
+  'kp_031', // X-Men: Días del futuro pasado
+  'kp_262', // Deadpool & Wolverine
+  'kp_507', // Capitán América: Un nuevo mundo
+  'thunderbolts', // Thunderbolts* (se busca por título: todavía se está subiendo)
+  'kp_508', // Los 4 Fantásticos: Primeros pasos
+]
+
+export function doomsdayPath(): Movie[] {
+  return DOOMSDAY.map((id) => (id.startsWith('kp_') ? movies.find((m) => m.id === id) : movies.find((m) => m.title.toLowerCase().startsWith(id)))).filter(
+    (m): m is Movie => !!m,
+  )
+}
+
 export function sagaOf(movieId: string): { name: string; movies: Movie[] } | null {
   const saga = SAGAS.find(([, ids]) => ids.includes(movieId))
   if (!saga) return null

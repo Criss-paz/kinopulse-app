@@ -4,7 +4,7 @@ import { categories, formatDuration, movies, moviesByCategory, refreshLiveCatalo
 import { DONATE_URL } from '../lib/config'
 import { getLibrary, hideSeen, setHideSeen } from '../lib/library'
 import { getAllProgress } from '../lib/progress'
-import { categoryOrder, nextInSaga, sagaOf, similarTo } from '../lib/sagas'
+import { categoryOrder, doomsdayPath, nextInSaga, sagaOf, similarTo } from '../lib/sagas'
 import { cachedRatings, ratingScore, refreshRatings } from '../lib/social'
 import { cachedProfile } from '../lib/account'
 import { focusFirst } from '../lib/spatial'
@@ -241,6 +241,7 @@ export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, on
   const myList = movies.filter((m) => library.list[m.id] > 0).sort((a, b) => library.list[b.id] - library.list[a.id])
   const recent = unseen([...movies].sort((a, b) => idNumber(b) - idNumber(a)).slice(0, RECENT_COUNT))
   const mostWatched = unseen(cachedTop().map((id) => movies.find((m) => m.id === id)).filter((m): m is Movie => !!m))
+  const doomsday = doomsdayPath()
   const rated = movies.filter((m) => ratings[m.id]?.n > 0)
   const bestRated = rated.length >= BEST_RATED_MIN ? unseen([...rated].sort((a, b) => ratingScore(ratings[b.id]) - ratingScore(ratings[a.id])).slice(0, 20)) : []
 
@@ -435,6 +436,14 @@ export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, on
               <section>
                 <h2 className="mb-3 px-4 text-xl font-bold text-white md:px-12 md:text-2xl">Recién agregadas</h2>
                 <Row group="recent">{recent.map((m) => renderCard(m))}</Row>
+              </section>
+            )}
+
+            {doomsday.length > 0 && (
+              <section>
+                <h2 className="mb-1 px-4 text-xl font-bold text-white md:px-12 md:text-2xl">🛡️ Rumbo a Avengers: Doomsday</h2>
+                <p className="mb-1 px-4 text-sm text-white/60 md:px-12">Las películas que conviene ver antes del estreno, en orden.</p>
+                <Row group="doomsday">{doomsday.map((m, i) => renderCard(m, `${i + 1} de ${doomsday.length} · ${m.year}`))}</Row>
               </section>
             )}
 
