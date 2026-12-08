@@ -9472,6 +9472,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_477",
+      "title": "Camino hacia el terror 4: Inicio sangriento",
+      "year": 2011,
+      "duration": 93,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Un grupo de universitarios perdidos en una tormenta de nieve se refugia en un sanatorio abandonado, el lugar donde empezó la historia de los caníbales.",
+      "poster": "https://image.tmdb.org/t/p/w780/3tTAlLrPJAfWz1E2841yEKRbBoM.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/8xyJcJnYbupkPPMvwTEJaUwjxDI.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_83cd55db4e.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
