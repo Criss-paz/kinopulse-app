@@ -10472,6 +10472,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_518",
+      "title": "Uncharted: Fuera del mapa",
+      "year": 2022,
+      "duration": 116,
+      "category": "epica",
+      "rating": "+16",
+      "synopsis": "Nathan Drake, un joven y astuto ladrón, se une al experimentado cazador de tesoros Victor Sullivan para encontrar la fortuna perdida de Fernando de Magallanes.",
+      "poster": "https://image.tmdb.org/t/p/w780/6hlI9Ea1O4IeJ2cj7OiNinqg8Qd.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/fwrqW8Lp5VQuppFrODd4iJ8LySE.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a3a38ad543.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
