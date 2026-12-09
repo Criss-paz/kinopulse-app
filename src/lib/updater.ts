@@ -9,7 +9,9 @@ export { APK_URL } from './config'
 // Raise "minNativeBuild" in public/app-config.json to a release's build number (the N in v1.0.N)
 // only when the Android part changes (AndroidManifest, Java, Capacitor plugins): older apps are
 // then forced to update, even mid-movie, within UPDATE_CHECK_MS.
-const APP_CONFIG_URL = 'https://kinopulse.net/app-config.json'
+// From the same server the interface came from (kinopulse.net, or Vercel for apps installed before the
+// move): another domain would need CORS headers, and without them the check failed in silence.
+const APP_CONFIG_URL = new URL('app-config.json', window.location.href).href
 export const UPDATE_CHECK_MS = 5 * 60 * 1000
 
 export const isNativeApp = () => Capacitor.isNativePlatform()
