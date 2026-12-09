@@ -10517,6 +10517,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_521",
+      "title": "Click: Perdiendo el control",
+      "year": 2006,
+      "duration": 108,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Un arquitecto adicto al trabajo recibe un control remoto universal que le permite adelantar, pausar y retroceder su propia vida, hasta que el control empieza a decidir por él.",
+      "poster": "https://image.tmdb.org/t/p/w780/fJADdrBkRB6QOhnSIPWCdmnLdLK.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/n6eIm882V7cj0In0xp8QXNItoTp.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_8c8fd975af.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
