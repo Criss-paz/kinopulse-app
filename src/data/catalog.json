@@ -10810,6 +10810,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_524",
+      "title": "Doctor Strange: Hechicero supremo",
+      "year": 2016,
+      "duration": 115,
+      "category": "superheroes",
+      "rating": "+16",
+      "synopsis": "Tras un accidente que arruina sus manos, un brillante y arrogante neurocirujano busca una cura en Nepal y descubre un mundo oculto de magia y dimensiones alternas.",
+      "poster": "https://image.tmdb.org/t/p/w780/sOsvKTJS0XwtfLsNMO3C0CVWJ4u.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/kkoiH8ZWxJ9WSAjOadGtuHUQxbm.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_89a2056ab1.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
