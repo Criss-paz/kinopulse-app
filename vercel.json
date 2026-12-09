@@ -6,5 +6,10 @@
       "destination": "/index.html"
     }
   ],
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)src/data/catalog.json' ':(exclude)subs'"
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)src/data/catalog.json' ':(exclude)subs'",
+  "git": {
+    "deploymentEnabled": {
+      "Criss-paz/kinopulse-streaming-platform-setup": false
+    }
+  }
 }
