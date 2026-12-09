@@ -62,6 +62,10 @@ const SAGAS: [name: string, ids: string[]][] = [
   ['Percy Jackson', ['kp_247', 'kp_248']],
   ['Halloween', ['kp_298', 'kp_193']],
   ['El Grinch', ['kp_145', 'kp_146']],
+  ['Kingsman', ['kp_487', 'kp_488', 'kp_489']],
+  ['Inframundo', ['kp_491', 'kp_492', 'kp_493', 'kp_494', 'kp_495']],
+  ['Resident Evil', ['kp_496', 'kp_497', 'kp_498', 'kp_499', 'kp_500', 'kp_501']],
+  ['Capitán América', ['kp_504', 'kp_505', 'kp_506', 'kp_507']],
   ['X-Men', ['kp_026', 'kp_027', 'kp_028', 'kp_029', 'kp_030', 'kp_031', 'kp_032', 'kp_025', 'kp_033']],
 ]
 
