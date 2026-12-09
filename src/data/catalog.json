@@ -10885,6 +10885,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_529",
+      "title": "Ant-Man y la Avispa: Quantumanía",
+      "year": 2023,
+      "duration": 125,
+      "category": "superheroes",
+      "rating": "+16",
+      "synopsis": "Scott Lang y su familia quedan atrapados en el reino cuántico, donde se enfrentan a Kang el Conquistador, un villano capaz de viajar por el tiempo.",
+      "poster": "https://image.tmdb.org/t/p/w780/lKHy0ntGPdQeFwvNq8gK1D0anEr.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/m8JTwHFwX7I7JY5fPe4SjqejWag.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_cb2585e0ee.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
