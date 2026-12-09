@@ -57,6 +57,18 @@ export interface Stats {
   suggestions?: { sid: number; text: string; created: number; notify?: number }[]
   /** Comment moderation; missing until the worker is redeployed with comments. */
   comments?: CommentsData
+  /** Emails that asked for a code: verified_at is null for the ones never confirmed; name is null once the profile was deleted. */
+  emails?: {
+    email: string
+    first_requested: number
+    verified_at: number | null
+    name: string | null
+    created: number | null
+    n_requests: number | null
+    n_weekly: number | null
+    n_new: number | null
+    sessions: number | null
+  }[]
 }
 
 export type DeviceKind = 'tv' | 'phone' | 'tablet' | 'pc'

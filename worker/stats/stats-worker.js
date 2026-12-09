@@ -406,6 +406,20 @@ async function moderate(db, body) {
   return true
 }
 
+// For the admin panel: every email that asked for a code, confirmed or not, with its profile today.
+async function emailsForAdmin(db) {
+  // Profiles made before this list existed enter it with their creation date.
+  await db.prepare(`INSERT OR IGNORE INTO email_log (email, first_requested, last_requested, verified_at) SELECT email, created, created, created FROM accounts`).run()
+  const { results } = await db
+    .prepare(
+      `SELECT l.email, l.first_requested, l.verified_at, a.name, a.created, a.n_requests, a.n_weekly, a.n_new,
+              (SELECT COUNT(*) FROM sessions s WHERE s.uid = a.uid) AS sessions
+       FROM email_log l LEFT JOIN accounts a ON a.email = l.email ORDER BY COALESCE(l.verified_at, l.first_requested) DESC LIMIT 500`,
+    )
+    .all()
+  return results
+}
+
 // For the admin panel: the hidden comments (with who hid them and why) and the latest visible ones.
 async function commentsForAdmin(db) {
   const cols = `cid, movie, name, text, original, created, edited, removed_by, reason, removed_at, uid`
@@ -452,6 +466,10 @@ const ACCOUNT_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS known_movies (id TEXT PRIMARY KEY, title TEXT NOT NULL, year INTEGER NOT NULL, poster TEXT,
      first_seen INTEGER NOT NULL, announced INTEGER NOT NULL DEFAULT 0)`,
   `CREATE TABLE IF NOT EXISTS mail_log (ts INTEGER NOT NULL, kind TEXT NOT NULL, n INTEGER NOT NULL, ok INTEGER NOT NULL)`,
+  // Every email that asked for a code, and when it was confirmed. It stays after signing out or turning
+  // the notices off; only deleting the profile removes it.
+  `CREATE TABLE IF NOT EXISTS email_log (email TEXT PRIMARY KEY, first_requested INTEGER NOT NULL, last_requested INTEGER NOT NULL,
+     verified_at INTEGER)`,
 ]
 const ACCOUNT_MIGRATIONS = [
   `ALTER TABLE comments ADD COLUMN uid TEXT`,
@@ -599,6 +617,9 @@ async function requestCode(db, env, body, ip) {
   await db.batch([
     db.prepare(`DELETE FROM email_codes WHERE created < ?1`).bind(ts - 86400),
     db.prepare(`INSERT INTO email_codes (email, ip, code_hash, expires, created) VALUES (?1, ?2, ?3, ?4, ?5)`).bind(email, ip, await sha256(`${email}:${code}`), ts + CODE_TTL_S, ts),
+    db
+      .prepare(`INSERT INTO email_log (email, first_requested, last_requested) VALUES (?1, ?2, ?2) ON CONFLICT (email) DO UPDATE SET last_requested = ?2`)
+      .bind(email, ts),
   ])
   const html = mailPage(
     env,
@@ -636,6 +657,12 @@ async function verifyCode(db, env, body) {
   await db.batch([
     db.prepare(`DELETE FROM email_codes WHERE email = ?1`).bind(email),
     db.prepare(`INSERT INTO sessions (token_hash, uid, created) VALUES (?1, ?2, ?3)`).bind(await sha256(token), account.uid, ts),
+    db
+      .prepare(
+        `INSERT INTO email_log (email, first_requested, last_requested, verified_at) VALUES (?1, ?2, ?2, ?2)
+         ON CONFLICT (email) DO UPDATE SET verified_at = COALESCE(verified_at, ?2)`,
+      )
+      .bind(email, ts),
   ])
   return { status: 200, token, profile: profileOf(account, env), created: account.created === ts }
 }
@@ -674,7 +701,10 @@ async function saveProfile(db, env, account, body) {
 }
 
 async function deleteAccount(db, uid) {
+  const a = await db.prepare(`SELECT email FROM accounts WHERE uid = ?1`).bind(uid).first()
   await db.batch([
+    // Deleting the profile also forgets the email, as the privacy note promises.
+    db.prepare(`DELETE FROM email_log WHERE email = ?1`).bind(a?.email ?? ''),
     db.prepare(`DELETE FROM sessions WHERE uid = ?1`).bind(uid),
     db.prepare(`UPDATE comments SET uid = NULL WHERE uid = ?1`).bind(uid),
     db.prepare(`UPDATE suggestions SET uid = NULL WHERE uid = ?1`).bind(uid),
@@ -1031,14 +1061,15 @@ export default {
         if (from < addDays(to, -(MAX_RANGE_DAYS - 1))) from = addDays(to, -(MAX_RANGE_DAYS - 1))
         // The older fields stay for installed apps whose admin panel still reads them.
         // The heavy totals are shared for a minute; comments stay live so moderation shows at once.
-        const [summary, comments] = await Promise.all([
+        const [summary, comments, emails] = await Promise.all([
           cached(`stats-${from}-${to}`, 60, async () => {
             const [legacy, range] = await Promise.all([stats(env.DB), rangeStats(env.DB, from, to)])
             return { ...legacy, ...range }
           }),
           commentsForAdmin(env.DB),
+          emailsForAdmin(env.DB),
         ])
-        return reply(200, { ...summary, comments })
+        return reply(200, { ...summary, comments, emails })
       }
       return reply(404, { error: 404 })
     } catch (e) {

@@ -8,6 +8,9 @@ import { kidsMode } from '../lib/profiles'
 import { sendSuggestion, statsEnabled, SUGGESTION_MAX } from '../lib/stats'
 import { createSync, formatCode, joinSync, leaveSync, syncCode, syncEnabled, syncNow } from '../lib/sync'
 
+// Where the creator is on social media (Instagram and TikTok use the same name).
+const CREATOR_USER = 'criss._.paz'
+
 export default function More({ onBack, onOpenProfile, onAddProfile }: { onBack: () => void; onOpenProfile: () => void; onAddProfile: () => void }) {
   const profile = cachedProfile()
   const [code, setCode] = useState(syncCode)
@@ -104,6 +107,24 @@ export default function More({ onBack, onOpenProfile, onAddProfile }: { onBack: 
               </a>
               <p className="text-sm text-white/50">
                 ¿Estás en la tele? Entra desde tu teléfono a <span className="break-all font-mono text-white/80">{DONATE_URL.replace(/^https?:\/\//, '')}</span>
+              </p>
+              <div className="mt-2 flex w-full flex-wrap items-center gap-4 border-t border-white/10 pt-4">
+                <img src="./creador.jpg" alt="Foto de Criss Paz, creador de KinoPulse" className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-pulse-cyan ring-offset-2 ring-offset-obsidian-900" />
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold text-white">¿No puedes donar? ¡Sígueme! 💙</p>
+                  <p className="text-sm text-white/60">También ayuda mucho: soy @{CREATOR_USER}, el creador de KinoPulse.</p>
+                </div>
+                <div data-nav-group="socials" className="flex flex-wrap gap-2">
+                  <a data-nav className="kp-btn kp-btn-sm" href={`https://www.instagram.com/${CREATOR_USER}/`} target="_blank" rel="noopener noreferrer">
+                    📸 Instagram
+                  </a>
+                  <a data-nav className="kp-btn kp-btn-sm" href={`https://www.tiktok.com/@${CREATOR_USER}`} target="_blank" rel="noopener noreferrer">
+                    🎵 TikTok
+                  </a>
+                </div>
+              </div>
+              <p className="text-sm text-white/50">
+                En la tele, búscame como <span className="font-mono text-white/80">@{CREATOR_USER}</span> en Instagram o TikTok desde tu teléfono.
               </p>
             </section>
           )}

@@ -474,6 +474,49 @@ export default function Admin({ onBack }: { onBack: () => void }) {
               </section>
             )}
 
+            {stats.emails && (
+              <section className="kp-panel mt-6">
+                <h2 className="kp-panel-title">
+                  📧 Correos registrados ({stats.emails.filter((e) => e.verified_at).length} verificados · {stats.emails.filter((e) => !e.verified_at).length} sin verificar)
+                </h2>
+                <p className="text-sm text-white/50">Se quedan aunque la persona cierre sesión o apague los avisos. Solo salen si borra su perfil.</p>
+                {stats.emails.length === 0 ? (
+                  <p className="text-white/50">Todavía nadie se ha registrado.</p>
+                ) : (
+                  <div className="w-full overflow-x-auto">
+                    <table className="w-full min-w-[640px] text-left text-sm">
+                      <thead className="text-white/50">
+                        <tr>
+                          <th className="py-2 pr-4 font-semibold">Correo</th>
+                          <th className="py-2 pr-4 font-semibold">Nombre</th>
+                          <th className="py-2 pr-4 font-semibold">Verificado</th>
+                          <th className="py-2 pr-4 font-semibold">Avisos</th>
+                          <th className="py-2 font-semibold">Sesión</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-white/5">
+                        {stats.emails.map((e) => (
+                          <tr key={e.email}>
+                            <td className="break-all py-2 pr-4 text-white/90">{e.email}</td>
+                            <td className="py-2 pr-4 text-white/70">{e.name ?? '—'}</td>
+                            <td className="py-2 pr-4 text-white/70">
+                              {e.verified_at ? new Date(e.verified_at * 1000).toLocaleDateString() : <span className="text-pulse-amber">No (pidió código)</span>}
+                            </td>
+                            <td className="py-2 pr-4 text-white/70">
+                              {e.name == null
+                                ? '—'
+                                : [e.n_requests ? 'pedidas' : '', e.n_new ? 'estrenos' : '', e.n_weekly ? 'semanal' : ''].filter(Boolean).join(', ') || 'ninguno'}
+                            </td>
+                            <td className="py-2 text-white/70">{e.sessions ? `abierta en ${e.sessions}` : e.name ? 'cerrada' : '—'}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </section>
+            )}
+
             {stats.comments && (
               <AdminComments password={password} data={stats.comments} onChange={(comments) => setStats((cur) => (cur ? { ...cur, comments } : cur))} />
             )}
