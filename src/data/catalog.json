@@ -10900,6 +10900,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_530",
+      "title": "The Marvels",
+      "year": 2023,
+      "duration": 105,
+      "category": "superheroes",
+      "rating": "+16",
+      "synopsis": "Carol Danvers, Monica Rambeau y Kamala Khan intercambian de lugar cada vez que usan sus poderes y deben unirse para salvar el universo.",
+      "poster": "https://image.tmdb.org/t/p/w780/vpuuFM032yiX8tox4L84Wl9MGjG.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/feSiISwgEpVzR1v3zv2n2AU4ANJ.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_83e3bc178a.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
