@@ -453,7 +453,12 @@ const ACCOUNT_SCHEMA = [
      first_seen INTEGER NOT NULL, announced INTEGER NOT NULL DEFAULT 0)`,
   `CREATE TABLE IF NOT EXISTS mail_log (ts INTEGER NOT NULL, kind TEXT NOT NULL, n INTEGER NOT NULL, ok INTEGER NOT NULL)`,
 ]
-const ACCOUNT_MIGRATIONS = [`ALTER TABLE comments ADD COLUMN uid TEXT`, `ALTER TABLE suggestions ADD COLUMN uid TEXT`]
+const ACCOUNT_MIGRATIONS = [
+  `ALTER TABLE comments ADD COLUMN uid TEXT`,
+  `ALTER TABLE suggestions ADD COLUMN uid TEXT`,
+  // Appearance and how the app opens: {accent, background, welcome, pin}. pin is the SHA-256 of uid:PIN.
+  `ALTER TABLE accounts ADD COLUMN prefs TEXT NOT NULL DEFAULT '{}'`,
+]
 
 const hex = (buf) => Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('')
 const sha256 = async (text) => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))
@@ -480,6 +485,24 @@ function profileOf(a, env) {
     genres: parseList(a.genres),
     favorites: parseList(a.favorites),
     notify: { requests: !!a.n_requests, weekly: !!a.n_weekly, new: !!a.n_new },
+    prefs: parsePrefs(a.prefs),
+  }
+}
+
+const PREF_ID = /^[a-z]{2,20}$/
+const WELCOME = ['splash', 'screen']
+function parsePrefs(raw) {
+  let p = {}
+  try {
+    p = typeof raw === 'string' ? JSON.parse(raw) : raw ?? {}
+  } catch {
+    p = {}
+  }
+  return {
+    accent: PREF_ID.test(p.accent ?? '') ? p.accent : 'cian',
+    background: PREF_ID.test(p.background ?? '') ? p.background : 'default',
+    welcome: WELCOME.includes(p.welcome) ? p.welcome : 'splash',
+    pin: /^[0-9a-f]{64}$/.test(p.pin ?? '') ? p.pin : null,
   }
 }
 
@@ -624,6 +647,7 @@ async function saveProfile(db, env, account, body) {
   const genres = Array.isArray(body.genres) ? [...new Set(body.genres.filter((g) => GENRE.test(g)))].slice(0, MAX_GENRES) : parseList(account.genres)
   const favorites = Array.isArray(body.favorites) ? [...new Set(body.favorites.filter((m) => MOVIE.test(m)))].slice(0, MAX_FAVORITES) : parseList(account.favorites)
   const n = body.notify ?? {}
+  const prefs = body.prefs && typeof body.prefs === 'object' ? parsePrefs(body.prefs) : parsePrefs(account.prefs)
   // photo: a new data URL replaces it, null removes it, missing keeps it.
   let photo = account.photo
   let photoV = account.photo_v
@@ -636,10 +660,10 @@ async function saveProfile(db, env, account, body) {
   await db
     .prepare(
       `UPDATE accounts SET name = ?2, avatar = ?3, photo = ?4, photo_v = ?5, genres = ?6, favorites = ?7,
-         n_requests = ?8, n_weekly = ?9, n_new = ?10 WHERE uid = ?1`,
+         n_requests = ?8, n_weekly = ?9, n_new = ?10, prefs = ?11 WHERE uid = ?1`,
     )
     .bind(account.uid, name, avatar, photo, photoV, JSON.stringify(genres), JSON.stringify(favorites),
-      n.requests === false ? 0 : 1, n.weekly === false ? 0 : 1, n.new === false ? 0 : 1)
+      n.requests === false ? 0 : 1, n.weekly === false ? 0 : 1, n.new === false ? 0 : 1, JSON.stringify(prefs))
     .run()
   // Comments show the current name.
   await db.prepare(`UPDATE comments SET name = ?2 WHERE uid = ?1`).bind(account.uid, name).run()

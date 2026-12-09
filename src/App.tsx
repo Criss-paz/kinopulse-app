@@ -6,6 +6,9 @@ import Downloads from './components/Downloads'
 import Admin from './components/Admin'
 import More from './components/More'
 import Profile from './components/Profile'
+import Welcome from './components/Welcome'
+import { applyAppearance, backgroundCss } from './lib/appearance'
+import { cachedProfile } from './lib/account'
 import UpdateModal from './components/UpdateModal'
 import DownloadButtons from './components/DownloadButtons'
 import TopBar, { ExitDialog, canExit } from './components/TopBar'
@@ -39,6 +42,29 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [updateRequired, setUpdateRequired] = useState(false)
   const [exitOpen, setExitOpen] = useState(false)
+  // The welcome shows once per launch, not again after the top bar's "Refrescar".
+  const [welcomed, setWelcomed] = useState(() => {
+    try {
+      return !cachedProfile() || sessionStorage.getItem('kp_welcomed') === '1'
+    } catch {
+      return !cachedProfile()
+    }
+  })
+  const finishWelcome = () => {
+    try {
+      sessionStorage.setItem('kp_welcomed', '1')
+    } catch {
+      // no storage: it shows again on the next reload, nothing worse
+    }
+    setWelcomed(true)
+  }
+  const [background, setBackground] = useState(backgroundCss)
+  useEffect(() => {
+    applyAppearance()
+    const update = () => setBackground(backgroundCss())
+    window.addEventListener('kp-appearance-updated', update)
+    return () => window.removeEventListener('kp-appearance-updated', update)
+  }, [])
 
   useEffect(() => {
     if (!isNativeApp()) return
@@ -125,7 +151,9 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-obsidian-950 text-white selection:bg-pulse-cyan selection:text-obsidian-950 font-sans">
+    <div className={`min-h-screen text-white selection:bg-pulse-cyan selection:text-obsidian-950 font-sans ${background ? '' : 'bg-obsidian-950'}`}>
+      {background && <div aria-hidden className="fixed inset-0 -z-10" style={{ background, backgroundColor: '#090A0F' }} />}
+      {!welcomed && <Welcome onDone={finishWelcome} />}
       {updateRequired && <UpdateModal />}
 
       {view === 'home' && !isNativeApp() && (

@@ -1,4 +1,5 @@
 import { endpoint, statsEnabled } from './stats'
+import { getAppearance, setAppearance } from './appearance'
 
 // The optional profile (worker/stats, /account). The session token lives on this device; the profile
 // is cached next to it so the app can show the name and avatar without waiting for the server.
@@ -13,6 +14,16 @@ export interface Profile {
   genres: string[]
   favorites: string[]
   notify: { requests: boolean; weekly: boolean; new: boolean }
+  prefs: Prefs
+}
+
+export interface Prefs {
+  accent: string
+  background: string
+  /** 'splash': a short "Bienvenido" on opening; 'screen': stays until they press Entrar. */
+  welcome: 'splash' | 'screen'
+  /** SHA-256 of "uid:PIN", or null without PIN. */
+  pin: string | null
 }
 
 const TOKEN_KEY = 'kp_account_token'
@@ -45,6 +56,14 @@ function store(token: string | null, profile: Profile | null) {
     else localStorage.removeItem(PROFILE_KEY)
   } catch {
     // no storage: the session lasts until the app closes
+  }
+  // The profile's colors follow it to every device where it signs in.
+  const p = profile?.prefs
+  if (p) {
+    const now = getAppearance()
+    if (p.accent !== now.accent || (p.background !== now.background && p.background !== 'foto')) {
+      setAppearance({ accent: p.accent, background: p.background === 'foto' ? now.background : p.background })
+    }
   }
   window.dispatchEvent(new Event('kp-account-updated'))
 }
@@ -111,7 +130,12 @@ export async function refreshProfile(): Promise<void> {
   }
 }
 
-export type ProfileChanges = Omit<Profile, 'uid' | 'email' | 'photo'> & { photo?: string | null }
+export type ProfileChanges = Omit<Profile, 'uid' | 'email' | 'photo' | 'prefs'> & { photo?: string | null; prefs?: Prefs }
+
+export const pinHash = async (uid: string, pin: string) =>
+  Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${uid}:${pin}`))), (b) =>
+    b.toString(16).padStart(2, '0'),
+  ).join('')
 
 export async function saveProfile(changes: ProfileChanges): Promise<{ ok: true } | { ok: false; blocked?: string[]; error?: string }> {
   try {

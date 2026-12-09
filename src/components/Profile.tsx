@@ -14,6 +14,17 @@ import {
 import { AVATAR_FAMILIES, avatarUrl } from '../lib/avatars'
 import { NAME_MAX } from '../lib/social'
 import { focusFirst } from '../lib/spatial'
+import {
+  ACCENTS,
+  BACKGROUNDS,
+  backgroundPhoto,
+  fitBackgroundPhoto,
+  getAppearance,
+  setAppearance,
+  setBackgroundPhoto,
+  wideScreen,
+} from '../lib/appearance'
+import { pinHash, type Prefs } from '../lib/account'
 
 export const profileImage = (p: { photo: string | null; avatar: string }) => p.photo ?? avatarUrl(p.avatar)
 
@@ -128,6 +139,43 @@ function Editor({ profile }: { profile: ProfileData }) {
   const [genres, setGenres] = useState(profile.genres)
   const [favorites, setFavorites] = useState(profile.favorites)
   const [notify, setNotify] = useState(profile.notify)
+  const [prefs, setPrefs] = useState<Prefs>(() => ({ ...profile.prefs, ...getAppearance() }))
+  const [newPin, setNewPin] = useState('')
+  const [pinMessage, setPinMessage] = useState('')
+  const bgFileRef = useRef<HTMLInputElement>(null)
+  const [hasBgPhoto, setHasBgPhoto] = useState(() => !!backgroundPhoto())
+
+  // Colors and background change at once, so they can be tried before saving.
+  const look = (change: Partial<Pick<Prefs, 'accent' | 'background'>>) => {
+    const next = { ...prefs, ...change }
+    setPrefs(next)
+    setAppearance({ accent: next.accent, background: next.background })
+  }
+
+  const pickBackground = async (file?: File) => {
+    if (!file) return
+    try {
+      const data = await fitBackgroundPhoto(file)
+      if (!setBackgroundPhoto(data)) {
+        setMessage('La foto es demasiado grande para este dispositivo. Prueba con otra.')
+        return
+      }
+      setHasBgPhoto(true)
+      look({ background: 'foto' })
+    } catch {
+      setMessage('No se pudo abrir esa imagen. Prueba con otra (JPG o PNG).')
+    }
+  }
+
+  const choosePin = async () => {
+    if (!/^\d{4}$/.test(newPin)) {
+      setPinMessage('El PIN son 4 números.')
+      return
+    }
+    setPrefs({ ...prefs, pin: await pinHash(profile.uid, newPin) })
+    setNewPin('')
+    setPinMessage('PIN listo. Pulsa «Guardar perfil» para que quede activo.')
+  }
   const [query, setQuery] = useState('')
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
@@ -151,7 +199,7 @@ function Editor({ profile }: { profile: ProfileData }) {
     if (busy) return
     setBusy(true)
     setMessage('')
-    const r = await saveProfile({ name: name.trim(), avatar, genres, favorites, notify, ...(photo !== undefined ? { photo } : {}) })
+    const r = await saveProfile({ name: name.trim(), avatar, genres, favorites, notify, prefs, ...(photo !== undefined ? { photo } : {}) })
     setBusy(false)
     if (r.ok) {
       setPhoto(undefined)
@@ -290,6 +338,124 @@ function Editor({ profile }: { profile: ProfileData }) {
             ))}
           </div>
         )}
+      </section>
+
+      <section className="kp-panel">
+        <h2 className="kp-panel-title">Apariencia</h2>
+        <p className="text-sm text-white/60">Los cambios se ven al momento. La letra se mantiene clara para que siempre se lea bien.</p>
+        <p className="text-sm font-semibold text-white/60">Color</p>
+        <div data-nav-group="look-accent" className="flex flex-wrap gap-3">
+          {ACCENTS.map(([id, label, rgb]) => (
+            <button
+              key={id}
+              data-nav
+              title={label}
+              aria-label={label}
+              aria-pressed={prefs.accent === id}
+              onClick={() => look({ accent: id })}
+              className={`h-11 w-11 rounded-full transition focus-visible:scale-110 focus-visible:ring-4 focus-visible:ring-white ${prefs.accent === id ? 'ring-4 ring-white' : ''}`}
+              style={{ background: `rgb(${rgb})` }}
+            />
+          ))}
+        </div>
+        <p className="text-sm font-semibold text-white/60">Fondo de la pantalla principal</p>
+        <div data-nav-group="look-background" className="flex flex-wrap gap-3">
+          {BACKGROUNDS.filter(([id]) => id !== 'foto').map(([id, label, css]) => (
+            <button
+              key={id}
+              data-nav
+              aria-pressed={prefs.background === id}
+              onClick={() => look({ background: id })}
+              className={`flex h-20 w-28 items-end overflow-hidden rounded-xl border border-white/15 p-1.5 text-left text-xs font-semibold text-white transition focus-visible:scale-105 focus-visible:ring-4 focus-visible:ring-pulse-cyan md:h-24 md:w-36 ${prefs.background === id ? 'ring-4 ring-pulse-cyan' : ''}`}
+              style={{ background: css }}
+            >
+              {prefs.background === id && '✓ '}
+              {label}
+            </button>
+          ))}
+          {hasBgPhoto && (
+            <button
+              data-nav
+              aria-pressed={prefs.background === 'foto'}
+              onClick={() => look({ background: 'foto' })}
+              className={`flex h-20 w-28 items-end overflow-hidden rounded-xl border border-white/15 p-1.5 text-left text-xs font-semibold text-white transition focus-visible:scale-105 focus-visible:ring-4 focus-visible:ring-pulse-cyan md:h-24 md:w-36 ${prefs.background === 'foto' ? 'ring-4 ring-pulse-cyan' : ''}`}
+              style={{ background: `url("${backgroundPhoto()}") center / cover` }}
+            >
+              {prefs.background === 'foto' && '✓ '}Mi foto
+            </button>
+          )}
+        </div>
+        <div data-nav-group="look-photo" className="flex flex-wrap items-center gap-3">
+          <input ref={bgFileRef} type="file" accept="image/*" className="hidden" onChange={(e) => pickBackground(e.target.files?.[0])} />
+          <button data-nav className="kp-btn kp-btn-sm" onClick={() => bgFileRef.current?.click()}>
+            🖼️ {hasBgPhoto ? 'Cambiar mi foto de fondo' : 'Usar una foto mía de fondo'}
+          </button>
+          {hasBgPhoto && (
+            <button
+              data-nav
+              className="kp-btn kp-btn-sm"
+              onClick={() => {
+                setBackgroundPhoto(null)
+                setHasBgPhoto(false)
+                if (prefs.background === 'foto') look({ background: 'default' })
+              }}
+            >
+              Quitar mi foto
+            </button>
+          )}
+        </div>
+        <p className="text-xs text-white/40">
+          {wideScreen()
+            ? 'En esta pantalla conviene una foto horizontal (acostada). Se recorta sola para llenar la pantalla.'
+            : 'En el teléfono conviene una foto vertical (parada). Se recorta sola para llenar la pantalla.'}{' '}
+          La foto se guarda solo en este dispositivo, así cada uno tiene la que le queda mejor.
+        </p>
+      </section>
+
+      <section className="kp-panel">
+        <h2 className="kp-panel-title">Al abrir la app</h2>
+        <div data-nav-group="welcome-mode" className="flex flex-col gap-2">
+          {(
+            [
+              ['splash', '✨ Bienvenida rápida: tu foto y tu nombre un segundo y entra solo'],
+              ['screen', '🚪 Pantalla de entrada: espera a que pulses «Entrar»'],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              data-nav
+              aria-pressed={prefs.welcome === id}
+              className={`kp-btn kp-btn-sm justify-start ${prefs.welcome === id ? 'kp-btn-active' : ''}`}
+              onClick={() => setPrefs({ ...prefs, welcome: id })}
+            >
+              {prefs.welcome === id ? '✓' : '○'} {label}
+            </button>
+          ))}
+        </div>
+        <p className="text-sm font-semibold text-white/60">PIN de 4 números {prefs.pin ? '(activado)' : '(sin PIN)'}</p>
+        <p className="text-xs text-white/40">Con PIN, la pantalla de entrada lo pide antes de dejar pasar. Si lo olvidas, te llega un código a tu correo para poner otro.</p>
+        <div data-nav-group="pin-set" className="flex flex-wrap items-center gap-3">
+          <input
+            data-nav
+            inputMode="numeric"
+            type="password"
+            maxLength={4}
+            value={newPin}
+            onChange={(e) => setNewPin(e.target.value.replace(/\D/g, ''))}
+            placeholder="••••"
+            aria-label="Nuevo PIN de 4 números"
+            className="w-32 rounded-full bg-white/10 px-5 py-3 text-center text-2xl tracking-[0.5em] text-white outline-none focus:ring-4 focus:ring-pulse-cyan"
+          />
+          <button data-nav className="kp-btn kp-btn-sm" onClick={choosePin} disabled={newPin.length !== 4}>
+            {prefs.pin ? 'Cambiar PIN' : 'Poner PIN'}
+          </button>
+          {prefs.pin && (
+            <button data-nav className="kp-btn kp-btn-sm" onClick={() => (setPrefs({ ...prefs, pin: null }), setPinMessage('Sin PIN. Pulsa «Guardar perfil».'))}>
+              Quitar PIN
+            </button>
+          )}
+        </div>
+        {pinMessage && <p className="text-sm font-medium text-pulse-cyan">{pinMessage}</p>}
       </section>
 
       <section className="kp-panel">
