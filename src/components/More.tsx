@@ -11,6 +11,23 @@ import { createSync, formatCode, joinSync, leaveSync, syncCode, syncEnabled, syn
 // Where the creator is on social media (Instagram and TikTok use the same name).
 const CREATOR_USER = 'criss._.paz'
 
+// The two networks' marks, as their buttons; drawn simply in SVG so they need no download.
+const InstagramLogo = () => (
+  <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none" />
+  </svg>
+)
+
+const TikTokLogo = () => (
+  <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden>
+    <path d="M14.5 3h2.6c.3 2 1.6 3.4 3.6 3.7v2.7c-1.4 0-2.7-.4-3.7-1.1v6.4a5.2 5.2 0 1 1-5.2-5.2c.3 0 .6 0 .9.1v2.8a2.5 2.5 0 1 0 1.8 2.4V3z" fill="#25F4EE" transform="translate(-0.8 0.6)" />
+    <path d="M14.5 3h2.6c.3 2 1.6 3.4 3.6 3.7v2.7c-1.4 0-2.7-.4-3.7-1.1v6.4a5.2 5.2 0 1 1-5.2-5.2c.3 0 .6 0 .9.1v2.8a2.5 2.5 0 1 0 1.8 2.4V3z" fill="#FE2C55" transform="translate(0.8 -0.6)" />
+    <path d="M14.5 3h2.6c.3 2 1.6 3.4 3.6 3.7v2.7c-1.4 0-2.7-.4-3.7-1.1v6.4a5.2 5.2 0 1 1-5.2-5.2c.3 0 .6 0 .9.1v2.8a2.5 2.5 0 1 0 1.8 2.4V3z" fill="#fff" />
+  </svg>
+)
+
 export default function More({ onBack, onOpenProfile, onAddProfile }: { onBack: () => void; onOpenProfile: () => void; onAddProfile: () => void }) {
   const profile = cachedProfile()
   const [code, setCode] = useState(syncCode)
@@ -115,16 +132,29 @@ export default function More({ onBack, onOpenProfile, onAddProfile }: { onBack: 
                   <p className="text-sm text-white/60">También ayuda mucho: soy @{CREATOR_USER}, el creador de KinoPulse.</p>
                 </div>
                 <div data-nav-group="socials" className="flex flex-wrap gap-2">
-                  <a data-nav className="kp-btn kp-btn-sm" href={`https://www.instagram.com/${CREATOR_USER}/`} target="_blank" rel="noopener noreferrer">
-                    📸 Instagram
+                  <a
+                    data-nav
+                    className="kp-btn kp-btn-sm text-white hover:brightness-110"
+                    style={{ background: 'linear-gradient(45deg, #feda75, #fa7e1e 25%, #d62976 50%, #962fbf 75%, #4f5bd5)' }}
+                    href={`https://www.instagram.com/${CREATOR_USER}/`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <InstagramLogo /> Instagram
                   </a>
-                  <a data-nav className="kp-btn kp-btn-sm" href={`https://www.tiktok.com/@${CREATOR_USER}`} target="_blank" rel="noopener noreferrer">
-                    🎵 TikTok
+                  <a
+                    data-nav
+                    className="kp-btn kp-btn-sm border border-white/20 bg-black text-white hover:bg-neutral-900"
+                    href={`https://www.tiktok.com/@${CREATOR_USER}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <TikTokLogo /> TikTok
                   </a>
                 </div>
               </div>
               <p className="text-sm text-white/50">
-                En la tele, búscame como <span className="font-mono text-white/80">@{CREATOR_USER}</span> en Instagram o TikTok desde tu teléfono.
+                Búscame como <span className="font-mono text-white/80">@{CREATOR_USER}</span> en Instagram o TikTok.
               </p>
             </section>
           )}
