@@ -10825,6 +10825,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_525",
+      "title": "Ant-Man y la Avispa",
+      "year": 2018,
+      "duration": 118,
+      "category": "superheroes",
+      "rating": "+16",
+      "synopsis": "Scott Lang, bajo arresto domiciliario, se une a Hope van Dyne y Hank Pym en una misión para rescatar a Janet van Dyne del reino cuántico.",
+      "poster": "https://image.tmdb.org/t/p/w780/bvYI6i9lQ3bsup9PgnMF3YYr8ZR.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/iYdgEUE2W2aJkgqfSjf1x3gFfuV.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_aed1098946.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
