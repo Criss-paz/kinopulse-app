@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { App as NativeApp } from '@capacitor/app'
 import { isNativeApp } from '../lib/updater'
 import { focusFirst } from '../lib/spatial'
-import { CloseIcon, MenuIcon, PowerIcon, RefreshIcon, SearchIcon } from './Icons'
+import { CloseIcon, MenuIcon, PowerIcon, RefreshIcon, SearchIcon, UsersIcon } from './Icons'
+import { statsEnabled } from '../lib/stats'
 import { activeProfile, deviceProfiles } from '../lib/profiles'
 import { deviceProfileImage } from './ProfilePicker'
 
@@ -14,6 +15,7 @@ interface Props {
   onOpenMore: () => void
   onOpenProfile: () => void
   onPickProfile: () => void
+  onJoinParty: () => void
 }
 
 const SECRET_HOLD_MS = 2000
@@ -28,7 +30,7 @@ export function exitApp() {
   else window.close()
 }
 
-export default function TopBar({ searchQuery, onSearch, onExit, onSecret, onOpenMore, onOpenProfile, onPickProfile }: Props) {
+export default function TopBar({ searchQuery, onSearch, onExit, onSecret, onOpenMore, onOpenProfile, onPickProfile, onJoinParty }: Props) {
   const [profile, setProfile] = useState(activeProfile)
   const several = deviceProfiles().length > 1
   useEffect(() => {
@@ -103,6 +105,12 @@ export default function TopBar({ searchQuery, onSearch, onExit, onSecret, onOpen
           {searchOpen ? <CloseIcon /> : <SearchIcon />}
           <span className="hidden md:inline">{searchOpen ? 'Cerrar' : 'Buscar'}</span>
         </button>
+        {statsEnabled() && (
+          <button data-nav className="kp-btn kp-icon-btn" onClick={onJoinParty} aria-label="Ver juntos: unirme a una sala con un código">
+            <UsersIcon />
+            <span className="hidden md:inline">Ver juntos</span>
+          </button>
+        )}
         <button data-nav className="kp-btn kp-icon-btn" onClick={() => window.location.reload()} aria-label="Refrescar">
           <RefreshIcon />
           <span className="hidden md:inline">Refrescar</span>

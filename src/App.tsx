@@ -9,6 +9,8 @@ import Profile from './components/Profile'
 import Welcome from './components/Welcome'
 import MoveNotice from './components/MoveNotice'
 import ProfilePicker from './components/ProfilePicker'
+import JoinParty from './components/JoinParty'
+import { codeFromLink } from './lib/party'
 import { deviceProfiles } from './lib/profiles'
 import { applyAppearance, backgroundCss } from './lib/appearance'
 import { cachedProfile } from './lib/account'
@@ -45,6 +47,12 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [updateRequired, setUpdateRequired] = useState(false)
   const [exitOpen, setExitOpen] = useState(false)
+  // Ver juntos: the room being watched in, the one this viewer was invited to (shown on its movie's
+  // page), and the "Unirme" dialog, which a shared link (#sala=CODE) opens by itself.
+  const [party, setParty] = useState<string | null>(null)
+  const [invite, setInvite] = useState<{ code: string; movie: string } | null>(null)
+  const [joinCode, setJoinCode] = useState(codeFromLink)
+  const [joinOpen, setJoinOpen] = useState(joinCode !== '')
   // The welcome shows once per launch, not again after the top bar's "Refrescar".
   // With more than one profile on the device, "¿Quién está viendo?" comes first (once per launch).
   const session = (k: string) => {
@@ -95,7 +103,15 @@ export default function App() {
   useEffect(() => startSync(), [])
 
   useEffect(() => {
-    const onHash = () => window.location.hash === ADMIN_HASH && setView('admin')
+    const onHash = () => {
+      if (window.location.hash === ADMIN_HASH) setView('admin')
+      // A shared room link opened while the app was already open in this tab.
+      const code = codeFromLink()
+      if (code) {
+        setJoinCode(code)
+        setJoinOpen(true)
+      }
+    }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
@@ -122,7 +138,8 @@ export default function App() {
     lastBack.current = now
     const inTopBar = !!document.activeElement?.closest('header')
     if (closeTopLayer()) return
-    if (exitOpen) setExitOpen(false)
+    if (joinOpen) setJoinOpen(false)
+    else if (exitOpen) setExitOpen(false)
     else if (view === 'player') setView('details')
     else if (view === 'admin') closeAdmin()
     else if (view === 'profile' || view === 'add-profile') setView('more')
@@ -148,9 +165,12 @@ export default function App() {
   }
 
   // Reproduce desde donde se quedó (si hay progreso guardado) o, con fromStart, desde el principio.
-  const playMovie = (m: Movie, fromStart = false) => {
+  const playMovie = (m: Movie, fromStart = false, room: string | null = null) => {
     if (fromStart) clearMovieProgress(m.id)
-    setStartAt(fromStart ? 0 : getMovieProgress(m.id)?.time ?? 0)
+    // In a room the room says where the movie is.
+    setStartAt(fromStart || room ? 0 : getMovieProgress(m.id)?.time ?? 0)
+    setParty(room)
+    if (room) setInvite(null)
     setSelectedMovie(m)
     setView('player')
   }
@@ -186,8 +206,21 @@ export default function App() {
 
       {exitOpen && <ExitDialog onCancel={() => setExitOpen(false)} />}
 
+      {joinOpen && !picking && welcomed && (
+        <JoinParty
+          key={joinCode}
+          initialCode={joinCode}
+          onClose={() => setJoinOpen(false)}
+          onJoin={(code, m) => {
+            setJoinOpen(false)
+            setInvite({ code, movie: m.id })
+            openDetails(m)
+          }}
+        />
+      )}
+
       {view === 'home' && (
-        <TopBar searchQuery={searchQuery} onSearch={setSearchQuery} onExit={() => setExitOpen(true)} onSecret={() => setView('admin')} onOpenMore={() => setView('more')} onOpenProfile={() => setView('profile')} onPickProfile={() => setPicking(true)} />
+        <TopBar searchQuery={searchQuery} onSearch={setSearchQuery} onExit={() => setExitOpen(true)} onSecret={() => setView('admin')} onOpenMore={() => setView('more')} onOpenProfile={() => setView('profile')} onPickProfile={() => setPicking(true)} onJoinParty={() => setJoinOpen(true)} />
       )}
 
       {view === 'home' && (
@@ -208,6 +241,8 @@ export default function App() {
           onBack={() => setView('home')}
           onOpen={openDetails}
           onPlay={(fromStart) => playMovie(selectedMovie, fromStart)}
+          invite={invite?.movie === selectedMovie.id ? invite.code : null}
+          onParty={(code) => playMovie(selectedMovie, false, code)}
         />
       )}
 
@@ -217,9 +252,10 @@ export default function App() {
           key={selectedMovie.id}
           movie={selectedMovie}
           startAt={startAt}
-          next={nextMovie}
+          next={party ? null : nextMovie}
           onNext={() => nextMovie && playMovie(nextMovie)}
           onExit={closePlayer}
+          party={party}
         />
       )}
     </div>

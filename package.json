@@ -10,7 +10,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "cap:sync": "cap sync android",
-    "deploy:web": "vite build && wrangler deploy -c worker/web/wrangler.jsonc"
+    "deploy:web": "vite build && npx wrangler deploy -c worker/web/wrangler.jsonc"
   },
   "dependencies": {
     "@capacitor/android": "^7.6.10",

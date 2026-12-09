@@ -22,6 +22,10 @@
 //   cron (wrangler.toml): daily, mails new releases to whoever asked; on Fridays, the weekly digest
 //   POST /sync   {id, code?, data}                   save a device's progress and list; without code, makes a new one
 //   GET  /sync?code=XXXXXXXX                         what was saved under that code
+//   POST /party/create {movie}  (Bearer <token>)    a "Ver juntos" room for that movie: its 6-character code
+//   GET  /party/info?code=XXXXXX                    the room's movie and how many are in it
+//   GET  /party/ws?code=XXXXXX[&kids=1&name=&avatar=]   the room's live connection (WebSocket, see party.js);
+//        the session token goes as the WebSocket subprotocol ['kp', token], never in the URL
 //   GET  /stats?from=YYYY-MM-DD&to=YYYY-MM-DD        everything the admin panel shows, for that range of days
 //        Authorization: Bearer <password>             (default: the last 7 days)
 //
@@ -36,6 +40,9 @@ const ONLINE_WINDOW_S = 150 // a device is "online" if it pinged within this man
 const MAX_FAILS = 10 // wrong passwords allowed per IP...
 const FAIL_WINDOW_S = 15 * 60 // ...in this window
 const DAY_S = 86400
+
+import { PartyRoom, ROOM_CODE } from './party.js'
+export { PartyRoom }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 const MOVIE = /^kp_\d{1,6}$/
@@ -529,8 +536,9 @@ function parsePrefs(raw) {
 const workerUrl = (env) => (env.WORKER_URL || 'https://kinopulse-stats.kinopulse.workers.dev').replace(/\/$/, '')
 const photoUrl = (env, uid, v) => `${workerUrl(env)}/photo?u=${uid}&v=${v}`
 
-async function accountFrom(request, db) {
-  const token = (request.headers.get('Authorization') || '').replace(/^Bearer /, '')
+const accountFrom = (request, db) => accountByToken(db, (request.headers.get('Authorization') || '').replace(/^Bearer /, ''))
+
+async function accountByToken(db, token) {
   if (!/^[0-9a-f]{48}$/.test(token)) return null
   return db
     .prepare(`SELECT a.* FROM sessions s JOIN accounts a ON a.uid = s.uid WHERE s.token_hash = ?1`)
@@ -930,6 +938,38 @@ async function authorize(request, env, db) {
   return 401
 }
 
+// ---- Ver juntos (party.js does the rooms themselves) ----
+
+const partyRoom = (env, code) => env.PARTY.get(env.PARTY.idFromName(code))
+
+async function createParty(env, account, body) {
+  if (!account) return { status: 401 }
+  if (!MOVIE.test(body?.movie ?? '')) return { status: 400 }
+  for (let i = 0; i < 5; i++) {
+    const code = Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => CODE_CHARS[b % CODE_CHARS.length]).join('')
+    const res = await partyRoom(env, code).fetch('https://party/init', { method: 'POST', body: JSON.stringify({ movie: body.movie, uid: account.uid }) })
+    if (res.status === 204) return { status: 200, code }
+  }
+  return { status: 503 }
+}
+
+async function joinParty(request, env, searchParams) {
+  if (request.headers.get('Upgrade') !== 'websocket') return null
+  const code = searchParams.get('code') || ''
+  const protocols = (request.headers.get('Sec-WebSocket-Protocol') || '').split(',').map((s) => s.trim())
+  const account = protocols[0] === 'kp' ? await accountByToken(env.DB, protocols[1] || '') : null
+  if (!ROOM_CODE.test(code) || !account) return null
+  // A kids profile has no account of its own: it comes in with the grown-up's session on that device,
+  // under its own name and drawing, and the room keeps it out of the chat.
+  const kids = searchParams.get('kids') === '1'
+  const user = kids
+    ? { uid: `${account.uid}:kids`, name: cleanText(searchParams.get('name'), MAX_NAME_CHARS) || 'Peque', avatar: AVATAR.test(searchParams.get('avatar') || '') ? searchParams.get('avatar') : 'panda', photo: null, kids: true }
+    : { uid: account.uid, name: account.name, avatar: account.avatar, photo: account.photo ? photoUrl(env, account.uid, account.photo_v) : null, kids: false }
+  const headers = new Headers(request.headers)
+  headers.set('X-Party-User', JSON.stringify(user))
+  return partyRoom(env, code).fetch(new Request('https://party/ws', { headers }))
+}
+
 // Answers that many clients ask for, kept at Cloudflare's edge for a while: the database has a daily
 // read limit, and the admin panel left open was spending it in a few hours.
 async function cached(key, seconds, compute) {
@@ -959,6 +999,18 @@ export default {
 
     const { pathname, searchParams } = new URL(request.url)
     try {
+      if (pathname === '/party/ws') return (await joinParty(request, env, searchParams)) ?? new Response('Bad request', { status: 400 })
+      if (request.method === 'GET' && pathname === '/party/info') {
+        const code = searchParams.get('code') || ''
+        if (!ROOM_CODE.test(code)) return reply(404, { error: 404 })
+        const res = await partyRoom(env, code).fetch('https://party/info')
+        return res.ok ? reply(200, await res.json()) : reply(404, { error: 404 })
+      }
+      if (request.method === 'POST' && pathname === '/party/create') {
+        const body = await readBody(request)
+        const r = await createParty(env, await accountFrom(request, env.DB), body)
+        return reply(r.status, r)
+      }
       await ensureSchema(env.DB)
       offsetS = (Number(env.TZ_OFFSET_MIN) || 0) * 60
       const write = request.method === 'POST' && new Map([['/ping', ping], ['/play', play], ['/report', report], ['/suggest', suggest], ['/rate', rate], ['/comment/delete', uncomment]]).get(pathname)

@@ -7,6 +7,8 @@ import { saveMovieProgress, clearMovieProgress } from '../lib/progress'
 import { PLAY_AFTER_MS, reportProblem, setWatching, trackPlay, type ReportKind } from '../lib/stats'
 import { dirOf, focusEl } from '../lib/spatial'
 import { Orientation } from '../lib/orientation'
+import { useParty } from '../lib/party'
+import PartyOverlay, { actNote } from './PartyOverlay'
 
 const HIDE_AFTER = 3000
 const SEEK_STEP = 10
@@ -21,6 +23,10 @@ const SPEEDS = [1, 1.25, 1.5, 2, 0.75]
 // Seconds the "next in the saga" card waits before playing it on its own.
 const NEXT_AFTER_S = 12
 const PROBE_TIMEOUT_MS = 8000
+// Ver juntos: how far from the room's position this player may drift before it jumps back in step,
+// and how long it must be stuck loading before the others wait for it.
+const PARTY_DRIFT_S = 2
+const PARTY_LOADING_MS = 1500
 
 // What actually went wrong, in words the viewer can act on. Only the first one is about their internet.
 const FAILURES: Record<'err_network' | 'err_decode' | 'err_format', string> = {
@@ -66,9 +72,14 @@ interface Props {
   next?: Movie | null
   onNext?: () => void
   onExit: () => void
+  /** Code of the "Ver juntos" room: play, pause and jumps are shared with everyone in it. */
+  party?: string | null
 }
 
-export default function Player({ movie, startAt = 0, next, onNext, onExit }: Props) {
+export default function Player({ movie, startAt = 0, next, onNext, onExit, party = null }: Props) {
+  const room = useParty(party)
+  const [panelOpen, setPanelOpen] = useState(false)
+  const [needTap, setNeedTap] = useState(false)
   const videoRef = useRef<HTMLVideoElement>(null)
   const rootRef = useRef<HTMLDivElement>(null)
   const barRef = useRef<HTMLDivElement>(null)
@@ -103,7 +114,7 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit }: Pro
   const lastTimeRef = useRef(0)
   // With the error or "next movie" card up, its buttons own the keys, not the player shortcuts.
   const overlayRef = useRef(false)
-  overlayRef.current = error !== '' || nextIn !== null
+  overlayRef.current = error !== '' || nextIn !== null || panelOpen || !!room.ended
   const subs = movie.subtitles ?? []
 
   const setScrub = (t: number | null) => {
@@ -137,7 +148,8 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit }: Pro
     } else {
       video.src = src
     }
-    video.play().catch(() => setPlaying(false))
+    // In a room, the room says when to play.
+    if (!party) video.play().catch(() => setPlaying(false))
     return () => {
       if (video.currentTime > 10 && video.duration > 0) {
         saveMovieProgress(movie.id, video.currentTime, video.duration)
@@ -202,6 +214,60 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit }: Pro
     v.defaultPlaybackRate = speed
     v.playbackRate = speed
   }, [speed])
+
+  // Ver juntos: keep this player where the room is. Checked on every change and every second, so a
+  // player that fell behind (or jumped ahead) catches up by itself.
+  const { syncRef: partySync, expected: partyExpected, loading: partyLoading } = room
+  const applyParty = useCallback(() => {
+    const v = videoRef.current
+    const s = partySync.current
+    const want = partyExpected()
+    if (!party || !v || !s || want === null || !(v.duration > 0)) return
+    const running = s.playing && !s.hold
+    const target = Math.min(want, v.duration - 0.5)
+    if (Math.abs(v.currentTime - target) > (running ? PARTY_DRIFT_S : 0.5)) v.currentTime = target
+    if (running && v.paused && !v.ended) v.play().then(() => setNeedTap(false)).catch(() => setNeedTap(true))
+    else if (!running && !v.paused) v.pause()
+  }, [party, partySync, partyExpected])
+
+  useEffect(() => {
+    if (!party || !room.sync) return
+    applyParty()
+    const s = room.sync
+    if (s.byId && s.byId !== room.me) {
+      const note = actNote(s.by, s.act)
+      if (note) {
+        setFlash(note)
+        window.setTimeout(() => setFlash(''), 1500)
+      }
+    }
+  }, [party, room.sync, room.me, applyParty])
+
+  useEffect(() => {
+    if (!party) return
+    let since = 0
+    let reported = false
+    const timer = window.setInterval(() => {
+      applyParty()
+      // Stuck loading while the room wants to play: after a moment, the others wait for this one.
+      const v = videoRef.current
+      const s = partySync.current
+      const stuck = !!v && !!s && s.playing && (v.readyState < 3 || v.seeking)
+      if (stuck) since ||= Date.now()
+      else since = 0
+      const loading = stuck && Date.now() - since >= PARTY_LOADING_MS
+      if (loading !== reported) {
+        reported = loading
+        partyLoading(loading)
+      }
+    }, 1000)
+    return () => window.clearInterval(timer)
+  }, [party, applyParty, partySync, partyLoading])
+
+  // Something this viewer did, for everyone in the room.
+  const share = (playing: boolean, pos: number) => party && room.control(playing, pos)
+  const shareRef = useRef(share)
+  shareRef.current = share
 
   // The "next movie" card counts down and then plays it; any of its buttons gets there first.
   useEffect(() => {
@@ -292,17 +358,21 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit }: Pro
 
   const toggle = useCallback(() => {
     const v = videoRef.current!
-    if (v.paused) v.play().catch(() => undefined)
+    // In a room, what counts is what the room is doing (it may be paused, waiting for someone).
+    const play = party ? !partySync.current?.playing : v.paused
+    if (play) v.play().catch(() => undefined)
     else v.pause()
-  }, [])
+    shareRef.current(play, v.currentTime)
+  }, [party, partySync])
 
   const seek = useCallback((delta: number) => {
     const v = videoRef.current!
     v.currentTime = Math.max(0, Math.min((v.duration || 0) - 1, v.currentTime + delta))
     if (v.duration > 0) saveMovieProgress(movie.id, v.currentTime, v.duration)
+    shareRef.current(partySync.current?.playing ?? !v.paused, v.currentTime)
     setFlash(delta > 0 ? `+${delta}s` : `${delta}s`)
     window.setTimeout(() => setFlash(''), 600)
-  }, [movie.id])
+  }, [movie.id, partySync])
 
   const restart = useCallback(() => {
     const v = videoRef.current!
@@ -310,6 +380,7 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit }: Pro
     setTime(0)
     clearMovieProgress(movie.id)
     v.play().catch(() => undefined)
+    shareRef.current(true, 0)
     setFlash('⏮ Desde el principio')
     window.setTimeout(() => setFlash(''), 900)
   }, [movie.id])
@@ -323,8 +394,9 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit }: Pro
     v.currentTime = t
     setTime(t)
     if (v.duration > 0) saveMovieProgress(movie.id, t, v.duration)
+    shareRef.current(partySync.current?.playing ?? !v.paused, t)
     setScrub(null)
-  }, [movie.id])
+  }, [movie.id, partySync])
 
   // Arrow keys on the seek bar: move a preview marker, accelerating while held, and jump once.
   const scrubBy = useCallback((dir: 1 | -1, repeat: boolean) => {
@@ -387,6 +459,9 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit }: Pro
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (overlayRef.current) return
+      // Typing in the room's chat: the keys are letters, not player shortcuts.
+      const t = e.target as HTMLElement | null
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return
       const dir = dirOf(e)
       const wasVisible = visibleRef.current
       poke()
@@ -506,7 +581,9 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit }: Pro
         onEnded={() => {
           clearMovieProgress(movie.id)
           setSeen(movie.id, true)
-          if (next && onNext) setNextIn(NEXT_AFTER_S)
+          // In a room everyone stays together at the end; each one leaves when they want.
+          if (party) setVisible(true)
+          else if (next && onNext) setNextIn(NEXT_AFTER_S)
           else onExit()
         }}
         onError={(e) => {
@@ -565,6 +642,23 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit }: Pro
               </button>
             </div>
           </div>
+        </div>
+      )}
+      {party && !error && (
+        <PartyOverlay room={room} code={party} title={movie.title} controls={visible} open={panelOpen} onOpen={setPanelOpen} onGo={() => room.control(true, partyExpected() ?? videoRef.current?.currentTime ?? 0, true)} onExit={onExit} />
+      )}
+      {party && needTap && !room.ended && (
+        <div data-overlay className="absolute inset-0 z-10 grid place-items-center bg-black/60">
+          <button
+            data-nav
+            className="kp-btn kp-btn-primary text-xl"
+            onClick={() => {
+              setNeedTap(false)
+              videoRef.current?.play().catch(() => setNeedTap(true))
+            }}
+          >
+            ▶ Toca para unirte a la película
+          </button>
         </div>
       )}
       {nextIn !== null && next && !error && (
@@ -662,6 +756,11 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit }: Pro
             >
               {speed}×<span className="hidden sm:inline">Velocidad</span>
             </button>
+            {party && (
+              <button data-nav className={`kp-btn ${panelOpen ? 'kp-btn-active' : ''}`} onClick={() => setPanelOpen(!panelOpen)} aria-label={room.isKids ? 'Sala y reacciones' : 'Sala, chat y reacciones'}>
+                👥<span className="hidden sm:inline">{room.isKids ? 'Reacciones' : 'Chat'}</span>
+              </button>
+            )}
             <div className="ml-auto flex flex-wrap gap-2">
               <button data-nav className={`kp-btn ${subIndex === -1 ? 'kp-btn-active' : ''}`} onClick={() => setSubIndex(-1)}>
                 CC Off

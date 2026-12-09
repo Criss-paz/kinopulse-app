@@ -149,3 +149,22 @@ video::cue {
 .kp-welcome-rise {
   animation: kp-welcome-rise 0.6s 0.15s ease-out both;
 }
+
+/* Ver juntos: las reacciones suben por el borde y se desvanecen. */
+@keyframes kp-react-float {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(-20px) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-260px) scale(1);
+  }
+}
+.kp-react-float {
+  animation: kp-react-float 3s ease-out forwards;
+}

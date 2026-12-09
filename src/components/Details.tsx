@@ -28,6 +28,7 @@ import { PinPad } from './Welcome'
 import { kidsMode } from '../lib/profiles'
 import { pinHash } from '../lib/account'
 import { MovieCard, Row } from './Row'
+import { canParty, createParty, showCode } from '../lib/party'
 
 const PROBLEMS: [kind: ReportKind, label: string][] = [
   ['no_carga', 'No carga o no se reproduce'],
@@ -45,6 +46,10 @@ interface Props {
   onPlay: (fromStart?: boolean) => void
   onOpen: (m: Movie) => void
   onBack: () => void
+  /** A room someone invited this viewer to, for this movie. */
+  invite?: string | null
+  /** Plays the movie in that "Ver juntos" room. */
+  onParty: (code: string) => void
 }
 
 function Trailer({ id, title, onClose }: { id: string; title: string; onClose: () => void }) {
@@ -91,7 +96,7 @@ function Stars({ value, size = 'h-4 w-4' }: { value: number; size?: string }) {
   )
 }
 
-export default function Details({ movie, onPlay, onOpen, onBack }: Props) {
+export default function Details({ movie, onPlay, onOpen, onBack, invite, onParty }: Props) {
   const [, setTick] = useState(0)
   // 'ask' muestra las opciones; 'sent' da las gracias.
   const [report, setReport] = useState<'' | 'ask' | 'sent'>('')
@@ -109,6 +114,8 @@ export default function Details({ movie, onPlay, onOpen, onBack }: Props) {
   const [pin, setPin] = useState('')
   const [pinError, setPinError] = useState('')
   const scrollRef = useRef<HTMLDivElement>(null)
+  const [partyBusy, setPartyBusy] = useState(false)
+  const [partyNote, setPartyNote] = useState('')
 
   useEffect(() => {
     // Abrir otra película desde las filas de abajo reutiliza esta ficha: vuelve arriba.
@@ -119,6 +126,7 @@ export default function Details({ movie, onPlay, onOpen, onBack }: Props) {
     setText('')
     setNotice('')
     setShowAll(false)
+    setPartyNote('')
     focusFirst()
     let alive = true
     fetchMovieInfo(movie.id).then((i) => alive && setInfo(i))
@@ -200,6 +208,21 @@ export default function Details({ movie, onPlay, onOpen, onBack }: Props) {
     }
   }
 
+  // "Ver juntos": a new room for this movie, and straight into it (the code is shown there to share).
+  const startParty = () => {
+    if (!canParty()) {
+      setPartyNote('Para ver juntos necesitas un perfil con correo. Créalo en Más → Mi perfil.')
+      return
+    }
+    setPartyBusy(true)
+    setPartyNote('')
+    createParty(movie.id).then((r) => {
+      setPartyBusy(false)
+      if ('code' in r) onParty(r.code)
+      else setPartyNote(r.error === 'auth' ? 'Tu sesión expiró: vuelve a entrar a tu perfil con tu correo.' : 'No se pudo crear la sala. Revisa tu conexión e inténtalo de nuevo.')
+    })
+  }
+
   const remove = (cid: number) =>
     deleteComment(cid).then((ok) => {
       if (ok) setInfo((cur) => (cur ? { ...cur, comments: cur.comments.filter((c) => c.cid !== cid) } : cur))
@@ -259,13 +282,29 @@ export default function Details({ movie, onPlay, onOpen, onBack }: Props) {
               </div>
             </div>
           )}
+          {invite && (
+            <div data-nav-group="details-invite" className="flex max-w-2xl flex-wrap items-center gap-3 rounded-2xl bg-pulse-cyan/15 p-4 ring-1 ring-pulse-cyan/40">
+              <span className="text-3xl">👥</span>
+              <p className="min-w-0 flex-1 text-white">
+                Te invitaron a ver esta película juntos · <span className="font-bold tracking-wider">Sala {showCode(invite)}</span>
+              </p>
+              <button data-nav data-nav-autofocus className="kp-btn kp-btn-primary" onClick={() => guard(() => onParty(invite))}>
+                ▶ Unirme
+              </button>
+            </div>
+          )}
           <div data-nav-group="details-play" className="flex flex-wrap gap-3 pt-2">
-            <button data-nav data-nav-autofocus className="kp-btn kp-btn-primary" onClick={() => guard(() => onPlay())}>
+            <button data-nav data-nav-autofocus={!invite || undefined} className="kp-btn kp-btn-primary" onClick={() => guard(() => onPlay())}>
               ▶ {saved ? `Continuar (${formatTimeMMSS(saved.time)})` : 'Reproducir'}
             </button>
             {saved && (
               <button data-nav className="kp-btn" onClick={() => guard(() => onPlay(true))}>
                 ⟲ Desde el principio
+              </button>
+            )}
+            {statsEnabled() && (
+              <button data-nav className="kp-btn" onClick={() => guard(startParty)} disabled={partyBusy}>
+                👥 {partyBusy ? 'Creando sala…' : 'Ver juntos'}
               </button>
             )}
             {movie.trailer && (
@@ -282,6 +321,7 @@ export default function Details({ movie, onPlay, onOpen, onBack }: Props) {
               ← Volver
             </button>
           </div>
+          {partyNote && <p className="text-sm font-medium text-pulse-amber">{partyNote}</p>}
           <div data-nav-group="details-more" className="flex flex-wrap gap-3">
             <button data-nav className={`kp-btn kp-btn-sm ${listed ? 'kp-btn-active' : ''}`} onClick={() => setInList(movie.id, !listed)} aria-pressed={listed}>
               {listed ? '★ En mi lista' : '☆ Mi lista'}

@@ -93,7 +93,8 @@ async function call(path: string, body?: object): Promise<{ status: number; data
   return { status: res.status, data }
 }
 
-export const accountsEnabled = statsEnabled
+// A function, not an alias: stats.ts and this module import each other, so statsEnabled may not exist yet here.
+export const accountsEnabled = () => statsEnabled()
 
 /** 'sent', or why not: 'email' (invalid), 'limit' (too many), 'mail' (mail not set up yet), 'network'. */
 export async function requestCode(email: string): Promise<'sent' | 'email' | 'limit' | 'mail' | 'network'> {
