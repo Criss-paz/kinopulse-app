@@ -509,7 +509,8 @@ function mailPage(env, title, body, unsubKind) {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f5f8"><tr><td align="center" style="padding:24px 12px">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;${MAIL_STYLE}">
   <tr><td style="background:#090a0f;border-radius:16px 16px 0 0;padding:18px 24px">
-    <a href="${app}" style="text-decoration:none;font-size:22px;font-weight:900;color:#ffffff">Kino<span style="color:#00f0ff">Pulse</span></a></td></tr>
+    <a href="${app}" style="text-decoration:none;font-size:22px;font-weight:900;color:#ffffff">
+      <img src="${app}/pwa-192x192.png" width="36" height="36" alt="" style="vertical-align:middle;border-radius:8px;margin-right:10px;border:0">Kino<span style="color:#00f0ff">Pulse</span></a></td></tr>
   <tr><td style="padding:24px">
     <h1 style="font-size:22px;margin:0 0 12px">${title}</h1>
     ${body}
