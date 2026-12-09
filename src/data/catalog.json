@@ -11039,7 +11039,8 @@
         {
           "lang": "es",
           "label": "Español (completos)",
-          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_532.es.vtt"
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_532.es.vtt",
+          "default": true
         }
       ],
       "trailer": "mFCwtA6L1YE"
