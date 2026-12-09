@@ -54,7 +54,14 @@ export interface Stats {
     problems: { movie: string; kind: ReportKind; platform: Platform; n: number }[]
   }
   /** Movies viewers asked for, newest first, still not marked as handled. */
-  suggestions?: { sid: number; text: string; created: number; notify?: number }[]
+  /** email and name only when it was sent from a signed-in profile. */
+  suggestions?: { sid: number; text: string; created: number; notify?: number; email?: string | null; name?: string | null }[]
+  /** Ver juntos: rooms in use now, per day of the range, and the latest ones. Missing on older workers. */
+  parties?: {
+    live: { code: string; movie: string; members: number; peak: number; created: number; host: string | null }[]
+    perDay: { day: string; rooms: number; together: number; people: number }[]
+    recent: { code: string; movie: string; peak: number; created: number; seconds: number; live: number; host: string | null }[]
+  } | null
   /** Comment moderation; missing until the worker is redeployed with comments. */
   comments?: CommentsData
   /** Emails that asked for a code: verified_at is null for the ones never confirmed; name is null once the profile was deleted. */

@@ -42,6 +42,19 @@ export class PartyRoom extends DurableObject {
     return this.ctx.storage.get('room')
   }
 
+  // For the admin panel (the parties table in D1). Never in the way of the room itself.
+  log(sql, ...args) {
+    const code = this.ctx.storage.get('code')
+    return code
+      .then((c) => c && this.env.DB?.prepare(sql).bind(c, ...args).run())
+      .catch((e) => console.error(e))
+  }
+
+  logMembers(except) {
+    const n = this.sockets(except).length
+    return this.log(`UPDATE parties SET members = ?2, peak = MAX(peak, ?2), last = ?3 WHERE code = ?1`, n, Math.floor(Date.now() / 1000))
+  }
+
   sockets(except) {
     return this.ctx.getWebSockets().filter((w) => w !== except && w.readyState === WebSocket.OPEN)
   }
@@ -50,9 +63,9 @@ export class PartyRoom extends DurableObject {
     const { pathname } = new URL(request.url)
     if (pathname === '/init') {
       if (await this.room()) return new Response(null, { status: 409 })
-      const { movie, uid } = await request.json()
+      const { movie, uid, code } = await request.json()
       const now = Date.now()
-      await this.ctx.storage.put({ room: { movie, host: uid, created: now, playing: false, pos: 0, at: now, hold: false, noHoldUntil: 0, banned: [] }, chat: [] })
+      await this.ctx.storage.put({ code, room: { movie, host: uid, created: now, playing: false, pos: 0, at: now, hold: false, noHoldUntil: 0, banned: [] }, chat: [] })
       await this.ctx.storage.setAlarm(now + EMPTY_TTL_MS)
       return new Response(null, { status: 204 })
     }
@@ -87,6 +100,7 @@ export class PartyRoom extends DurableObject {
     server.send(JSON.stringify({ ...this.syncOf(room), t: 'welcome', you: me.id, movie: room.movie, max: PARTY_MAX, chat }))
     this.broadcastMembers(room)
     this.broadcast({ t: 'joined', name: me.name }, server)
+    await this.logMembers()
     return new Response(null, { status: 101, webSocket: client, headers })
   }
 
@@ -213,6 +227,7 @@ export class PartyRoom extends DurableObject {
     if (!room) return
     const me = ws.deserializeAttachment()
     const left = this.sockets(ws)
+    await this.logMembers(ws)
     if (!left.length) {
       // Empty: the code stays valid a little while, in case they were only reconnecting.
       await this.ctx.storage.setAlarm(Date.now() + EMPTY_TTL_MS)
@@ -244,6 +259,7 @@ export class PartyRoom extends DurableObject {
         // gone
       }
     }
+    await this.log(`UPDATE parties SET members = 0, ended = ?2 WHERE code = ?1`, Math.floor(Date.now() / 1000))
     await this.ctx.storage.deleteAll()
   }
 }

@@ -83,6 +83,10 @@ const SCHEMA = [
      removed INTEGER NOT NULL DEFAULT 0, removed_by TEXT, reason TEXT, removed_at INTEGER)`,
   `CREATE INDEX IF NOT EXISTS comments_movie ON comments (movie, removed, created)`,
   `CREATE INDEX IF NOT EXISTS comments_id ON comments (id, created)`,
+  // Ver juntos: one row per room, for the admin panel. `members` is who is in it now, `peak` the most at once.
+  `CREATE TABLE IF NOT EXISTS parties (code TEXT PRIMARY KEY, movie TEXT NOT NULL, day TEXT NOT NULL, host TEXT NOT NULL,
+     created INTEGER NOT NULL, members INTEGER NOT NULL DEFAULT 0, peak INTEGER NOT NULL DEFAULT 0, last INTEGER NOT NULL, ended INTEGER)`,
+  `CREATE INDEX IF NOT EXISTS parties_day ON parties (day)`,
 ]
 // Columns added after the first deploy. ALTER fails once the column exists, and that is fine.
 const MIGRATIONS = [`ALTER TABLE devices ADD COLUMN kind TEXT`, `ALTER TABLE devices ADD COLUMN browser TEXT`]
@@ -899,7 +903,7 @@ async function rangeStats(db, from, to) {
       .bind(from, to),
     db.prepare(`SELECT MIN(day) AS daily, (SELECT MIN(day) FROM visits) AS visits FROM daily`),
     db.prepare(
-      `SELECT s.sid, s.text, s.created, a.uid IS NOT NULL AND a.n_requests = 1 AS notify FROM suggestions s
+      `SELECT s.sid, s.text, s.created, a.uid IS NOT NULL AND a.n_requests = 1 AS notify, a.email, a.name FROM suggestions s
        LEFT JOIN accounts a ON a.uid = s.uid WHERE s.done = 0 ORDER BY s.created DESC LIMIT 100`,
     ),
   ])
@@ -947,8 +951,15 @@ async function createParty(env, account, body) {
   if (!MOVIE.test(body?.movie ?? '')) return { status: 400 }
   for (let i = 0; i < 5; i++) {
     const code = Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => CODE_CHARS[b % CODE_CHARS.length]).join('')
-    const res = await partyRoom(env, code).fetch('https://party/init', { method: 'POST', body: JSON.stringify({ movie: body.movie, uid: account.uid }) })
-    if (res.status === 204) return { status: 200, code }
+    const res = await partyRoom(env, code).fetch('https://party/init', { method: 'POST', body: JSON.stringify({ movie: body.movie, uid: account.uid, code }) })
+    if (res.status === 204) {
+      const ts = now()
+      await env.DB.prepare(`INSERT OR REPLACE INTO parties (code, movie, day, host, created, last) VALUES (?1, ?2, ?3, ?4, ?5, ?5)`)
+        .bind(code, body.movie, dayOf(ts), account.uid, ts)
+        .run()
+        .catch((e) => console.error(e))
+      return { status: 200, code }
+    }
   }
   return { status: 503 }
 }
@@ -968,6 +979,24 @@ async function joinParty(request, env, searchParams) {
   const headers = new Headers(request.headers)
   headers.set('X-Party-User', JSON.stringify(user))
   return partyRoom(env, code).fetch(new Request('https://party/ws', { headers }))
+}
+
+// The admin panel's "Ver juntos": rooms with people in them now, rooms per day of the range, the latest.
+async function partiesForAdmin(db, from, to) {
+  const ts = now()
+  const [live, perDay, recent] = await db.batch([
+    // A room whose last news is over 12 h old was left behind by a crash: not counted as live.
+    db.prepare(
+      `SELECT p.code, p.movie, p.members, p.peak, p.created, a.name AS host FROM parties p LEFT JOIN accounts a ON a.uid = p.host
+       WHERE p.ended IS NULL AND p.members > 0 AND p.last > ?1 ORDER BY p.created DESC`,
+    ).bind(ts - 12 * 3600),
+    db.prepare(`SELECT day, COUNT(*) AS rooms, SUM(peak >= 2) AS together, SUM(peak) AS people FROM parties WHERE day BETWEEN ?1 AND ?2 GROUP BY day ORDER BY day`).bind(from, to),
+    db.prepare(
+      `SELECT p.code, p.movie, p.peak, p.created, p.last - p.created AS seconds, p.ended IS NULL AND p.members > 0 AS live, a.name AS host
+       FROM parties p LEFT JOIN accounts a ON a.uid = p.host WHERE p.day BETWEEN ?1 AND ?2 ORDER BY p.created DESC LIMIT 30`,
+    ).bind(from, to),
+  ])
+  return { live: live.results, perDay: perDay.results, recent: recent.results }
 }
 
 // Answers that many clients ask for, kept at Cloudflare's edge for a while: the database has a daily
@@ -1113,15 +1142,16 @@ export default {
         if (from < addDays(to, -(MAX_RANGE_DAYS - 1))) from = addDays(to, -(MAX_RANGE_DAYS - 1))
         // The older fields stay for installed apps whose admin panel still reads them.
         // The heavy totals are shared for a minute; comments stay live so moderation shows at once.
-        const [summary, comments, emails] = await Promise.all([
+        const [summary, comments, emails, parties] = await Promise.all([
           cached(`stats-${from}-${to}`, 60, async () => {
             const [legacy, range] = await Promise.all([stats(env.DB), rangeStats(env.DB, from, to)])
             return { ...legacy, ...range }
           }),
           commentsForAdmin(env.DB),
           emailsForAdmin(env.DB),
+          partiesForAdmin(env.DB, from, to).catch(() => null),
         ])
-        return reply(200, { ...summary, comments, emails })
+        return reply(200, { ...summary, comments, emails, parties })
       }
       return reply(404, { error: 404 })
     } catch (e) {

@@ -107,6 +107,86 @@ function Table({ title, rows, empty, wide }: { title: string; rows: [string, num
 }
 
 // Shares of a whole (devices by kind, users by browser): one bar per row, longest first.
+const minutes = (s: number) => (s >= 3600 ? `${Math.floor(s / 3600)} h ${Math.round((s % 3600) / 60)} min` : `${Math.max(1, Math.round(s / 60))} min`)
+
+// Ver juntos: rooms with people in them right now, and how much the feature was used in the range.
+function PartiesPanel({ parties }: { parties: NonNullable<Stats['parties']> }) {
+  const created = parties.perDay.reduce((s, d) => s + d.rooms, 0)
+  const together = parties.perDay.reduce((s, d) => s + (d.together ?? 0), 0)
+  const people = parties.perDay.reduce((s, d) => s + (d.people ?? 0), 0)
+  const inRooms = parties.live.reduce((s, r) => s + r.members, 0)
+  return (
+    <section className="kp-panel mt-6">
+      <h2 className="kp-panel-title">👥 Ver juntos</h2>
+      <div className="grid w-full grid-cols-2 gap-4 md:grid-cols-4">
+        <Tile accent label="Salas activas ahora" value={parties.live.length} />
+        <Tile accent label="Personas en salas ahora" value={inRooms} />
+        <Tile label="Salas creadas en el período" value={created} />
+        <Tile label="Salas donde se juntaron 2 o más" value={together} hint={`${people} personas en total`} />
+      </div>
+      {parties.live.length > 0 && (
+        <div className="w-full overflow-x-auto">
+          <p className="mb-2 font-semibold text-white">Ahora mismo</p>
+          <table className="w-full min-w-[520px] text-left text-sm">
+            <thead className="text-white/50">
+              <tr>
+                <th className="py-2 pr-4 font-semibold">Película</th>
+                <th className="py-2 pr-4 font-semibold">Anfitrión</th>
+                <th className="py-2 pr-4 font-semibold">Personas</th>
+                <th className="py-2 font-semibold">Desde hace</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/5">
+              {parties.live.map((r) => (
+                <tr key={r.code}>
+                  <td className="py-2 pr-4 text-white/90">{titleOf(r.movie)}</td>
+                  <td className="py-2 pr-4 text-white/70">{r.host ?? '—'}</td>
+                  <td className="py-2 pr-4 tabular-nums text-white">
+                    {r.members} / 4
+                  </td>
+                  <td className="py-2 text-white/60">{minutes(Date.now() / 1000 - r.created)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {parties.perDay.length > 0 && (
+        <Table title="Salas por día" empty="" rows={parties.perDay.map((d) => [d.day, `${d.rooms} ${d.rooms === 1 ? 'sala' : 'salas'} · ${d.people ?? 0} personas`])} />
+      )}
+      {parties.recent.length === 0 ? (
+        <p className="text-white/50">Nadie ha usado Ver juntos en este período.</p>
+      ) : (
+        <div className="w-full overflow-x-auto">
+          <p className="mb-2 font-semibold text-white">Últimas salas</p>
+          <table className="w-full min-w-[560px] text-left text-sm">
+            <thead className="text-white/50">
+              <tr>
+                <th className="py-2 pr-4 font-semibold">Película</th>
+                <th className="py-2 pr-4 font-semibold">Anfitrión</th>
+                <th className="py-2 pr-4 font-semibold">Máx. personas</th>
+                <th className="py-2 pr-4 font-semibold">Duró</th>
+                <th className="py-2 font-semibold">Fecha</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/5">
+              {parties.recent.map((r) => (
+                <tr key={r.code}>
+                  <td className="py-2 pr-4 text-white/90">{titleOf(r.movie)}</td>
+                  <td className="py-2 pr-4 text-white/70">{r.host ?? '—'}</td>
+                  <td className="py-2 pr-4 tabular-nums text-white">{r.peak}</td>
+                  <td className="py-2 pr-4 text-white/60">{r.live ? 'en curso' : r.peak ? minutes(r.seconds) : 'nadie entró'}</td>
+                  <td className="py-2 text-white/60">{new Date(r.created * 1000).toLocaleString()}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  )
+}
+
 function Shares({ title, rows, empty }: { title: string; rows: [string, number][]; empty: string }) {
   const total = rows.reduce((s, [, n]) => s + n, 0)
   return (
@@ -451,9 +531,16 @@ export default function Admin({ onBack }: { onBack: () => void }) {
                   <ul className="w-full divide-y divide-white/5">
                     {stats.suggestions.map((s) => (
                       <li key={s.sid} className="flex items-center gap-4 py-2">
-                        <span className="flex-1 break-words text-white/90">
+                        <span className="min-w-0 flex-1 break-words text-white/90">
                           {s.text}
                           {s.notify ? <span className="ml-2 text-xs text-pulse-cyan">✉ se le avisará por correo</span> : null}
+                          {/* Only from a signed-in profile; anonymous requests have nobody to show. */}
+                          {s.email && (
+                            <span className="block break-all text-xs text-white/50">
+                              Pedida por {s.name ? `${s.name} · ` : ''}
+                              {s.email}
+                            </span>
+                          )}
                         </span>
                         <span className="shrink-0 text-sm text-white/40">{new Date(s.created * 1000).toLocaleDateString()}</span>
                         <button
@@ -473,6 +560,8 @@ export default function Admin({ onBack }: { onBack: () => void }) {
                 )}
               </section>
             )}
+
+            {stats.parties && <PartiesPanel parties={stats.parties} />}
 
             {stats.emails && (
               <section className="kp-panel mt-6">
