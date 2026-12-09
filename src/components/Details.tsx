@@ -24,6 +24,9 @@ import { CloseIcon, FilmIcon, StarIcon } from './Icons'
 import { cachedProfile } from '../lib/account'
 import { avatarUrl } from '../lib/avatars'
 import { profileImage } from './Profile'
+import { PinPad } from './Welcome'
+import { kidsMode } from '../lib/profiles'
+import { pinHash } from '../lib/account'
 import { MovieCard, Row } from './Row'
 
 const PROBLEMS: [kind: ReportKind, label: string][] = [
@@ -101,6 +104,10 @@ export default function Details({ movie, onPlay, onOpen, onBack }: Props) {
   const [sending, setSending] = useState(false)
   const [notice, setNotice] = useState('')
   const [showAll, setShowAll] = useState(false)
+  // A +18 movie with the lock on: the PIN pad, and what to do once it is right.
+  const [askPin, setAskPin] = useState<null | (() => void)>(null)
+  const [pin, setPin] = useState('')
+  const [pinError, setPinError] = useState('')
   const scrollRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -142,7 +149,8 @@ export default function Details({ movie, onPlay, onOpen, onBack }: Props) {
   const similar = similarTo(movie)
   // "Siguiente de la saga" solo cuando esta ya se vio (o casi): antes, lo que toca es esta.
   const next = seen || (saved && saved.time / saved.duration > 0.9) ? nextInSaga(movie.id) : null
-  const social = statsEnabled()
+  const social = statsEnabled() && !kidsMode()
+  const adultLocked = movie.rating === '+18' && !!profile?.prefs?.adultLock && !!profile.prefs.pin
 
   const rate = (stars: number) => {
     const mine = info?.mine === stars ? 0 : stars // pulsar la misma la quita
@@ -173,6 +181,25 @@ export default function Details({ movie, onPlay, onOpen, onBack }: Props) {
     })
   }
 
+  // Locked +18: ask for the profile's PIN, then go on with what was pressed.
+  const guard = (go: () => void) => {
+    if (!adultLocked) return go()
+    setPin('')
+    setPinError('')
+    setAskPin(() => go)
+  }
+  const checkPin = async () => {
+    if (!askPin || !profile || pin.length !== 4) return
+    if ((await pinHash(profile.uid, pin)) === profile.prefs.pin) {
+      const go = askPin
+      setAskPin(null)
+      go()
+    } else {
+      setPin('')
+      setPinError('PIN incorrecto.')
+    }
+  }
+
   const remove = (cid: number) =>
     deleteComment(cid).then((ok) => {
       if (ok) setInfo((cur) => (cur ? { ...cur, comments: cur.comments.filter((c) => c.cid !== cid) } : cur))
@@ -189,6 +216,19 @@ export default function Details({ movie, onPlay, onOpen, onBack }: Props) {
   return (
     <div ref={scrollRef} data-nav-scope className="fixed inset-0 z-40 overflow-y-auto bg-obsidian-950">
       {trailerOpen && movie.trailer && <Trailer id={movie.trailer} title={movie.title} onClose={closeTrailer} />}
+      {askPin && (
+        <div data-nav-scope className="fixed inset-0 z-[60] flex flex-col items-center justify-center gap-5 bg-black/95 p-6 text-center" role="dialog" aria-modal="true">
+          <p className="text-2xl font-bold text-white">🔞 Película para mayores de 18</p>
+          <p className="text-white/70">Escribe tu PIN para verla.</p>
+          <PinPad value={pin} onChange={(v) => (setPin(v), setPinError(''))} onSubmit={checkPin} />
+          {pinError && <p className="font-medium text-pulse-amber">{pinError}</p>}
+          <div data-nav-group="pin-cancel">
+            <button data-nav className="kp-btn kp-btn-sm" onClick={() => (setAskPin(null), requestAnimationFrame(focusFirst))}>
+              Cancelar
+            </button>
+          </div>
+        </div>
+      )}
       <img src={movie.backdrop} alt="" className="fixed inset-0 h-full w-full scale-110 object-cover opacity-30 blur-md" />
       <div className="fixed inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/60 to-obsidian-950/30" />
       <div className="relative mx-auto flex min-h-[78vh] max-w-6xl flex-col gap-8 px-4 py-10 md:flex-row md:items-center md:px-12">
@@ -220,11 +260,11 @@ export default function Details({ movie, onPlay, onOpen, onBack }: Props) {
             </div>
           )}
           <div data-nav-group="details-play" className="flex flex-wrap gap-3 pt-2">
-            <button data-nav data-nav-autofocus className="kp-btn kp-btn-primary" onClick={() => onPlay()}>
+            <button data-nav data-nav-autofocus className="kp-btn kp-btn-primary" onClick={() => guard(() => onPlay())}>
               ▶ {saved ? `Continuar (${formatTimeMMSS(saved.time)})` : 'Reproducir'}
             </button>
             {saved && (
-              <button data-nav className="kp-btn" onClick={() => onPlay(true)}>
+              <button data-nav className="kp-btn" onClick={() => guard(() => onPlay(true))}>
                 ⟲ Desde el principio
               </button>
             )}

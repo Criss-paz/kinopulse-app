@@ -8,7 +8,7 @@ const PIN_LENGTH = 4
 const MAX_TRIES = 5
 const LOCKOUT_MS = 30 * 1000
 
-function PinPad({ value, onChange, onSubmit, disabled }: { value: string; onChange: (v: string) => void; onSubmit: () => void; disabled?: boolean }) {
+export function PinPad({ value, onChange, onSubmit, disabled }: { value: string; onChange: (v: string) => void; onSubmit: () => void; disabled?: boolean }) {
   // The number keys also work from a keyboard or a remote with digits.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -149,7 +149,7 @@ function ResetPin({ profile, onDone, onCancel }: { profile: Profile; onDone: () 
  * What shows when the app opens with a profile: a short "Bienvenido" that goes away on its own, or
  * (if they chose it, or set a PIN) a screen that waits for Entrar or the PIN.
  */
-export default function Welcome({ onDone }: { onDone: () => void }) {
+export default function Welcome({ onDone, skipSplash }: { onDone: () => void; skipSplash?: boolean }) {
   const profile = useRef(cachedProfile()).current
   const locked = !!profile && (profile.prefs?.welcome === 'screen' || !!profile.prefs?.pin)
   const [pin, setPin] = useState('')
@@ -162,6 +162,8 @@ export default function Welcome({ onDone }: { onDone: () => void }) {
   useEffect(() => {
     if (!profile) return onDone()
     if (!locked) {
+      // Just picked in "¿Quién está viendo?": that was the welcome.
+      if (skipSplash) return onDone()
       const t = window.setTimeout(onDone, SPLASH_MS)
       return () => window.clearTimeout(t)
     }

@@ -1,6 +1,7 @@
 import raw from '../data/catalog.json'
 import type { Catalog, Category, Movie } from '../types'
 import { REPO } from './config'
+import { kidsMode } from './profiles'
 
 const CACHE_KEY = 'kp_live_catalog_cache_v2'
 const LIVE_CATALOG_URL = `https://raw.githubusercontent.com/${REPO}/main/src/data/catalog.json`
@@ -24,7 +25,7 @@ let currentCatalog: Catalog = loadInitialCatalog()
 
 // legacyNotice entries are an "update your app" banner aimed at old installs, which don't know to hide them.
 const visibleCategories = (c: Catalog) => c.categories.filter((cat) => !cat.legacyNotice)
-const visibleMovies = (c: Catalog) => c.movies.filter((m) => !m.draft && !m.legacyNotice && m.stream)
+const visibleMovies = (c: Catalog) => c.movies.filter((m) => !m.draft && !m.legacyNotice && m.stream && (!kidsMode() || m.rating === 'ATP'))
 
 export let categories: Category[] = visibleCategories(currentCatalog)
 export let movies: Movie[] = visibleMovies(currentCatalog)

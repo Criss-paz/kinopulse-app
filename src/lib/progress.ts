@@ -1,4 +1,5 @@
-﻿import { setSeen } from './library'
+import { setSeen } from './library'
+import { dataKey } from './profiles'
 
 // An entry with time 0 means "no progress, on purpose" (finished or restarted). It is kept instead
 // of deleted so a synced device doesn't bring the old position back.
@@ -8,12 +9,12 @@ export interface WatchProgress {
   updatedAt: number
 }
 
-const STORAGE_KEY = 'kp_watch_progress_v1'
+const PROGRESS_KEY = 'kp_watch_progress_v1'
 const FINISHED = 0.95
 
 export function getAllProgress(): Record<string, WatchProgress> {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
+    const raw = localStorage.getItem(dataKey(PROGRESS_KEY))
     return raw ? JSON.parse(raw) : {}
   } catch {
     return {}
@@ -22,7 +23,7 @@ export function getAllProgress(): Record<string, WatchProgress> {
 
 export function replaceAllProgress(all: Record<string, WatchProgress>): void {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(all))
+    localStorage.setItem(dataKey(PROGRESS_KEY), JSON.stringify(all))
     window.dispatchEvent(new Event('kp-progress-updated'))
   } catch {
     // ignore storage errors
@@ -47,7 +48,7 @@ export function saveMovieProgress(movieId: string, time: number, duration: numbe
     } else if (time >= 10) {
       all[movieId] = { time: Math.floor(time), duration: Math.floor(duration), updatedAt: Date.now() }
     }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(all))
+    localStorage.setItem(dataKey(PROGRESS_KEY), JSON.stringify(all))
     window.dispatchEvent(new Event('kp-progress-updated'))
   } catch {
     // ignore storage errors
@@ -59,7 +60,7 @@ export function clearMovieProgress(movieId: string): void {
     const all = getAllProgress()
     if (!all[movieId]) return
     all[movieId] = { ...all[movieId], time: 0, updatedAt: Date.now() }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(all))
+    localStorage.setItem(dataKey(PROGRESS_KEY), JSON.stringify(all))
     window.dispatchEvent(new Event('kp-progress-updated'))
   } catch {
     // ignore

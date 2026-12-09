@@ -44,7 +44,7 @@ const SEND_ERRORS: Record<string, string> = {
   network: 'No se pudo conectar. Revisa tu internet e inténtalo otra vez.',
 }
 
-function SignIn() {
+function SignIn({ adding }: { adding?: boolean }) {
   const [email, setEmail] = useState('')
   const [code, setCode] = useState('')
   const [step, setStep] = useState<'email' | 'code'>('email')
@@ -69,6 +69,17 @@ function SignIn() {
     setBusy(true)
     const r = await verifyCode(email.trim(), code)
     setBusy(false)
+    if (!('error' in r) && adding) {
+      // The new profile is now the active one: restart so its own list and progress load.
+      try {
+        sessionStorage.setItem('kp_picked', '1')
+        sessionStorage.removeItem('kp_welcomed')
+      } catch {
+        // no storage: the picker shows once more
+      }
+      window.location.reload()
+      return
+    }
     if ('error' in r) setMessage(`${CODE_ERRORS[r.error] ?? CODE_ERRORS.code}${r.left != null && r.error === 'code' ? ` Te quedan ${r.left} intentos.` : ''}`)
   }
 
@@ -456,6 +467,18 @@ function Editor({ profile }: { profile: ProfileData }) {
           )}
         </div>
         {pinMessage && <p className="text-sm font-medium text-pulse-cyan">{pinMessage}</p>}
+        <div data-nav-group="adult-lock">
+          <button
+            data-nav
+            aria-pressed={!!prefs.adultLock}
+            disabled={!prefs.pin}
+            className={`kp-btn kp-btn-sm justify-start ${prefs.adultLock && prefs.pin ? 'kp-btn-active' : ''}`}
+            onClick={() => setPrefs({ ...prefs, adultLock: !prefs.adultLock })}
+          >
+            {prefs.adultLock && prefs.pin ? '✓' : '○'} 🔞 Pedir el PIN para ver películas +18
+          </button>
+        </div>
+        {!prefs.pin && <p className="text-xs text-white/40">Para bloquear las +18 primero pon un PIN.</p>}
       </section>
 
       <section className="kp-panel">
@@ -509,7 +532,7 @@ function Editor({ profile }: { profile: ProfileData }) {
   )
 }
 
-export default function Profile({ onBack }: { onBack: () => void }) {
+export default function Profile({ onBack, adding }: { onBack: () => void; adding?: boolean }) {
   const [profile, setProfile] = useState(cachedProfile)
 
   useEffect(() => {
@@ -532,7 +555,7 @@ export default function Profile({ onBack }: { onBack: () => void }) {
           </button>
           <h1 className="text-3xl font-black text-white md:text-4xl">Mi perfil</h1>
         </div>
-        {profile ? <Editor key={profile.uid} profile={profile} /> : <SignIn />}
+        {profile && !adding ? <Editor key={profile.uid} profile={profile} /> : <SignIn adding={adding} />}
       </div>
     </div>
   )

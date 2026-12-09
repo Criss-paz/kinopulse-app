@@ -3,7 +3,9 @@
 // Each entry is a timestamp: positive = switched on at that moment, negative = switched off. Keeping
 // the "off" is what lets two synced devices agree on a removal instead of bringing the movie back.
 
-const STORAGE_KEY = 'kp_library_v1'
+import { dataKey } from './profiles'
+
+const LIBRARY_KEY = 'kp_library_v1'
 const HIDE_SEEN_KEY = 'kp_hide_seen'
 
 export interface Library {
@@ -13,7 +15,7 @@ export interface Library {
 
 export function getLibrary(): Library {
   try {
-    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') as Partial<Library>
+    const raw = JSON.parse(localStorage.getItem(dataKey(LIBRARY_KEY)) || '{}') as Partial<Library>
     return { list: raw.list ?? {}, seen: raw.seen ?? {} }
   } catch {
     return { list: {}, seen: {} }
@@ -22,7 +24,7 @@ export function getLibrary(): Library {
 
 export function saveLibrary(lib: Library): void {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(lib))
+    localStorage.setItem(dataKey(LIBRARY_KEY), JSON.stringify(lib))
     window.dispatchEvent(new Event('kp-library-updated'))
   } catch {
     // ignore storage errors

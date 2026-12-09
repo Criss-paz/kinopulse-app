@@ -1,5 +1,6 @@
 import { endpoint, statsEnabled } from './stats'
 import { getAppearance, setAppearance } from './appearance'
+import { onAccountStored } from './profiles'
 
 // The optional profile (worker/stats, /account). The session token lives on this device; the profile
 // is cached next to it so the app can show the name and avatar without waiting for the server.
@@ -24,6 +25,8 @@ export interface Prefs {
   welcome: 'splash' | 'screen'
   /** SHA-256 of "uid:PIN", or null without PIN. */
   pin: string | null
+  /** +18 movies ask for the PIN before playing. */
+  adultLock?: boolean
 }
 
 const TOKEN_KEY = 'kp_account_token'
@@ -57,6 +60,7 @@ function store(token: string | null, profile: Profile | null) {
   } catch {
     // no storage: the session lasts until the app closes
   }
+  onAccountStored(token, profile ? JSON.stringify(profile) : null)
   // The profile's colors follow it to every device where it signs in.
   const p = profile?.prefs
   if (p) {

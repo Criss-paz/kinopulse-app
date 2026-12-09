@@ -7,6 +7,8 @@ import Admin from './components/Admin'
 import More from './components/More'
 import Profile from './components/Profile'
 import Welcome from './components/Welcome'
+import ProfilePicker from './components/ProfilePicker'
+import { deviceProfiles } from './lib/profiles'
 import { applyAppearance, backgroundCss } from './lib/appearance'
 import { cachedProfile } from './lib/account'
 import UpdateModal from './components/UpdateModal'
@@ -33,7 +35,7 @@ const ADMIN_HASH = '#/admin'
 const ADMIN_SEARCH = '/admin'
 
 export default function App() {
-  const [view, setView] = useState<'home' | 'details' | 'player' | 'downloads' | 'admin' | 'more' | 'profile'>(() =>
+  const [view, setView] = useState<'home' | 'details' | 'player' | 'downloads' | 'admin' | 'more' | 'profile' | 'add-profile'>(() =>
     window.location.hash === ADMIN_HASH ? 'admin' : 'home',
   )
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null)
@@ -43,6 +45,15 @@ export default function App() {
   const [updateRequired, setUpdateRequired] = useState(false)
   const [exitOpen, setExitOpen] = useState(false)
   // The welcome shows once per launch, not again after the top bar's "Refrescar".
+  // With more than one profile on the device, "¿Quién está viendo?" comes first (once per launch).
+  const session = (k: string) => {
+    try {
+      return sessionStorage.getItem(k) === '1'
+    } catch {
+      return false
+    }
+  }
+  const [picking, setPicking] = useState(() => deviceProfiles().length > 1 && !session('kp_picked'))
   const [welcomed, setWelcomed] = useState(() => {
     try {
       return !cachedProfile() || sessionStorage.getItem('kp_welcomed') === '1'
@@ -113,7 +124,7 @@ export default function App() {
     if (exitOpen) setExitOpen(false)
     else if (view === 'player') setView('details')
     else if (view === 'admin') closeAdmin()
-    else if (view === 'profile') setView('more')
+    else if (view === 'profile' || view === 'add-profile') setView('more')
     else if (view !== 'home') setView('home')
     else if (searchQuery) setSearchQuery('')
     else if (!inTopBar) focusTopBar()
@@ -153,7 +164,8 @@ export default function App() {
   return (
     <div className={`min-h-screen text-white selection:bg-pulse-cyan selection:text-obsidian-950 font-sans ${background ? '' : 'bg-obsidian-950'}`}>
       {background && <div aria-hidden className="fixed inset-0 -z-10" style={{ background, backgroundColor: '#090A0F' }} />}
-      {!welcomed && <Welcome onDone={finishWelcome} />}
+      {picking && <ProfilePicker onDone={() => setPicking(false)} />}
+      {!picking && !welcomed && <Welcome onDone={finishWelcome} skipSplash={session('kp_picked')} />}
       {updateRequired && <UpdateModal />}
 
       {view === 'home' && !isNativeApp() && (
@@ -164,14 +176,16 @@ export default function App() {
 
       {view === 'admin' && <Admin onBack={closeAdmin} />}
 
-      {view === 'more' && <More onBack={() => setView('home')} onOpenProfile={() => setView('profile')} />}
+      {view === 'more' && <More onBack={() => setView('home')} onOpenProfile={() => setView('profile')} onAddProfile={() => setView('add-profile')} />}
 
       {view === 'profile' && <Profile onBack={() => setView('more')} />}
+
+      {view === 'add-profile' && <Profile adding onBack={() => setView('more')} />}
 
       {exitOpen && <ExitDialog onCancel={() => setExitOpen(false)} />}
 
       {view === 'home' && (
-        <TopBar searchQuery={searchQuery} onSearch={setSearchQuery} onExit={() => setExitOpen(true)} onSecret={() => setView('admin')} onOpenMore={() => setView('more')} onOpenProfile={() => setView('profile')} />
+        <TopBar searchQuery={searchQuery} onSearch={setSearchQuery} onExit={() => setExitOpen(true)} onSecret={() => setView('admin')} onOpenMore={() => setView('more')} onOpenProfile={() => setView('profile')} onPickProfile={() => setPicking(true)} />
       )}
 
       {view === 'home' && (

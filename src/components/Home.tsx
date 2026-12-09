@@ -299,7 +299,13 @@ export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, on
           </p>
           <p className="line-clamp-2 text-sm text-white/85 md:text-base">{hero.synopsis}</p>
           <div className="flex gap-3 pt-1" data-nav-group="hero">
-            <button data-nav data-nav-autofocus className="kp-btn kp-btn-primary" onClick={() => onPlay(hero)}>
+            <button
+              data-nav
+              data-nav-autofocus
+              className="kp-btn kp-btn-primary"
+              // A +18 with the PIN lock on goes through its page, where the PIN is asked.
+              onClick={() => (hero.rating === '+18' && cachedProfile()?.prefs?.adultLock ? onOpen(hero) : onPlay(hero))}
+            >
               ▶ Reproducir
             </button>
             <button data-nav className="kp-btn" onClick={() => onOpen(hero)}>

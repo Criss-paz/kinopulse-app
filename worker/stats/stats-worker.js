@@ -503,6 +503,8 @@ function parsePrefs(raw) {
     background: PREF_ID.test(p.background ?? '') ? p.background : 'default',
     welcome: WELCOME.includes(p.welcome) ? p.welcome : 'splash',
     pin: /^[0-9a-f]{64}$/.test(p.pin ?? '') ? p.pin : null,
+    // +18 movies ask for the PIN before playing (only meaningful with a PIN).
+    adultLock: !!p.adultLock && /^[0-9a-f]{64}$/.test(p.pin ?? ''),
   }
 }
 

@@ -1,6 +1,7 @@
 import { getLibrary, saveLibrary, type Library } from './library'
 import { getAllProgress, replaceAllProgress, type WatchProgress } from './progress'
 import { deviceId, endpoint, statsEnabled } from './stats'
+import { dataKey } from './profiles'
 
 // Sync between devices without accounts: one device makes a short code, the others type it in.
 // Every device holding the code merges its progress and list with what is saved under it
@@ -19,7 +20,7 @@ export const syncEnabled = statsEnabled
 
 export function syncCode(): string {
   try {
-    return localStorage.getItem(CODE_KEY) ?? ''
+    return localStorage.getItem(dataKey(CODE_KEY)) ?? ''
   } catch {
     return ''
   }
@@ -83,8 +84,8 @@ async function save(data: Snapshot, code?: string): Promise<string | null> {
 
 function remember(code: string) {
   try {
-    if (code) localStorage.setItem(CODE_KEY, code)
-    else localStorage.removeItem(CODE_KEY)
+    if (code) localStorage.setItem(dataKey(CODE_KEY), code)
+    else localStorage.removeItem(dataKey(CODE_KEY))
   } catch {
     // ignore storage errors
   }
