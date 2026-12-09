@@ -10870,6 +10870,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_528",
+      "title": "Eternos",
+      "year": 2021,
+      "duration": 156,
+      "category": "superheroes",
+      "rating": "+16",
+      "synopsis": "Un grupo de seres inmortales que ha vivido en secreto en la Tierra durante miles de años se reúne para proteger a la humanidad de sus enemigos más antiguos.",
+      "poster": "https://image.tmdb.org/t/p/w780/wPZ5n5LlzFFdO5lFJbi2qmaE6w7.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/c6H7Z4u73ir3cIoCteuhJh7UCAR.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4767178d73.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
