@@ -10502,6 +10502,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_520",
+      "title": "Zombieland: Tiro de gracia",
+      "year": 2019,
+      "duration": 99,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Diez años después, Columbus, Tallahassee, Wichita y Little Rock viajan por un Estados Unidos lleno de zombis más evolucionados y se cruzan con nuevos sobrevivientes.",
+      "poster": "https://image.tmdb.org/t/p/w780/aoFLsFg9qM3QhRQpVydZFXgh0SQ.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/e7tMI0zVKJB2TS74TaBifIZIkCp.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_3fc43b2ecf.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
