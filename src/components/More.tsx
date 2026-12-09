@@ -131,6 +131,7 @@ export default function More({ onBack, onOpenProfile, onAddProfile }: { onBack: 
                   <p className="font-semibold text-white">¿No puedes donar? ¡Sígueme! 💙</p>
                   <p className="text-sm text-white/60">También ayuda mucho: soy @{CREATOR_USER}, el creador de KinoPulse.</p>
                 </div>
+                <div className="flex flex-col gap-1.5">
                 <div data-nav-group="socials" className="flex flex-wrap gap-2">
                   <a
                     data-nav
@@ -140,7 +141,7 @@ export default function More({ onBack, onOpenProfile, onAddProfile }: { onBack: 
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <InstagramLogo /> Instagram
+                    <InstagramLogo /> Instagram <span aria-hidden>↗</span>
                   </a>
                   <a
                     data-nav
@@ -149,8 +150,10 @@ export default function More({ onBack, onOpenProfile, onAddProfile }: { onBack: 
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <TikTokLogo /> TikTok
+                    <TikTokLogo /> TikTok <span aria-hidden>↗</span>
                   </a>
+                </div>
+                <p className="text-xs font-semibold text-white/60">☝️ Enlaces: toca para abrir mi perfil</p>
                 </div>
               </div>
               <p className="text-sm text-white/50">
