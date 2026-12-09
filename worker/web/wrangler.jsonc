@@ -1,0 +1,15 @@
+// La app web servida por Cloudflare (los mismos archivos de dist/ que GitHub Pages y Vercel), en
+// kinopulse.net. Se publica con:  npx vite build && npx wrangler deploy -c worker/web/wrangler.jsonc
+{
+  "name": "kinopulse-web",
+  "compatibility_date": "2025-01-01",
+  "assets": {
+    "directory": "../../dist",
+    // Cualquier ruta que no sea un archivo abre la app (como el rewrite de vercel.json).
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    { "pattern": "kinopulse.net", "custom_domain": true },
+    { "pattern": "www.kinopulse.net", "custom_domain": true }
+  ]
+}

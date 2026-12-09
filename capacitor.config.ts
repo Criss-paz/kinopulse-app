@@ -6,10 +6,11 @@ const config: CapacitorConfig = {
   webDir: 'dist',
   backgroundColor: '#090A0F',
   android: { allowMixedContent: false },
-  // The app loads its interface from the live site, so every web deploy reaches installed apps instantly.
+  // The app loads its interface from the live site (kinopulse.net, served by Cloudflare: worker/web), so every
+  // web deploy reaches installed apps instantly.
   // offline.html (bundled) is shown when there is no connection.
   server: {
-    url: 'https://kinopulse.vercel.app',
+    url: 'https://kinopulse.net',
     errorPath: 'offline.html',
   },
 }

@@ -17,7 +17,7 @@ ALLOWED_ORIGINS = "https://kinopulse.vercel.app,https://criss-paz.github.io,http
 MAIL_FROM = "no-reply@kinopulse.net"
 MAIL_REPLY_TO = "kinopulse.net@gmail.com"
 # Where the links in the mails go.
-APP_URL = "https://kinopulse.vercel.app"
+APP_URL = "https://kinopulse.net"
 
 # Every day at 00:00 UTC (18:00 in Central America): release notices, and the weekly digest on Fridays.
 [triggers]
