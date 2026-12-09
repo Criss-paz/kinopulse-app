@@ -11020,6 +11020,28 @@
         }
       ],
       "trailer": "mHDz_kgQOuI"
+    },
+    {
+      "id": "kp_532",
+      "title": "Buddy",
+      "year": 2026,
+      "duration": 96,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Buddy, el alegre unicornio que conduce un programa infantil de televisión, parece el mejor amigo de los niños, hasta que una pequeña descubre lo que de verdad se esconde detrás del show. En inglés con subtítulos en español.",
+      "poster": "https://image.tmdb.org/t/p/w780/1BdZbNvl1SfrrX8J9X5tQzN6Ivu.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/ytoLEl5yDaxB8AtZ52uKWjaQ9ql.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_cbd28bd664.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_532.es.vtt"
+        }
+      ]
     }
   ]
 }
