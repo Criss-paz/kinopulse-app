@@ -7,6 +7,7 @@ import Admin from './components/Admin'
 import More from './components/More'
 import Profile from './components/Profile'
 import Welcome from './components/Welcome'
+import MoveNotice from './components/MoveNotice'
 import ProfilePicker from './components/ProfilePicker'
 import { deviceProfiles } from './lib/profiles'
 import { applyAppearance, backgroundCss } from './lib/appearance'
@@ -164,6 +165,7 @@ export default function App() {
   return (
     <div className={`min-h-screen text-white selection:bg-pulse-cyan selection:text-obsidian-950 font-sans ${background ? '' : 'bg-obsidian-950'}`}>
       {background && <div aria-hidden className="fixed inset-0 -z-10" style={{ background, backgroundColor: '#090A0F' }} />}
+      <MoveNotice />
       {picking && <ProfilePicker onDone={() => setPicking(false)} />}
       {!picking && !welcomed && <Welcome onDone={finishWelcome} skipSplash={session('kp_picked')} />}
       {updateRequired && <UpdateModal />}

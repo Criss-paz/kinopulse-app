@@ -57,13 +57,19 @@ export default function DeviceProfiles({ onAddProfile }: { onAddProfile: () => v
       <p className="text-white/70">Cada perfil tiene su propia lista, su progreso y su fondo. Al abrir la app se elige «¿Quién está viendo?».</p>
       <ul className="w-full divide-y divide-white/5">
         {list.map((p) => (
-          <li key={p.key} data-nav-group={`devprof-${p.key}`} className="flex flex-wrap items-center gap-3 py-3">
-            <img src={deviceProfileImage(p)} alt="" className="h-12 w-12 rounded-xl object-cover" />
-            <span className="min-w-0 flex-1 font-semibold text-white">
-              {p.name}
-              {p.kind === 'kids' && <span className="ml-2 rounded-full bg-pulse-cyan/20 px-2 py-0.5 text-xs text-pulse-cyan">Infantil</span>}
-              {p.key === active?.key && <span className="ml-2 text-xs font-normal text-white/50">(en uso)</span>}
-            </span>
+          // On a phone the buttons go under the name; side by side only where there is room.
+          <li key={p.key} data-nav-group={`devprof-${p.key}`} className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center">
+            <div className="flex min-w-0 flex-1 items-center gap-3">
+              <img src={deviceProfileImage(p)} alt="" className="h-12 w-12 shrink-0 rounded-xl object-cover" />
+              <div className="min-w-0">
+                <p className="break-words font-semibold text-white">{p.name}</p>
+                <div className="flex flex-wrap gap-2 text-xs">
+                  {p.kind === 'kids' && <span className="rounded-full bg-pulse-cyan/20 px-2 py-0.5 text-pulse-cyan">Infantil</span>}
+                  {p.key === active?.key && <span className="text-white/50">En uso</span>}
+                </div>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2">
             {p.key !== active?.key && (
               <button data-nav className="kp-btn kp-btn-sm" onClick={() => switchProfile(p.key)}>
                 Usar este
@@ -83,6 +89,7 @@ export default function DeviceProfiles({ onAddProfile }: { onAddProfile: () => v
                 Quitar de este dispositivo
               </button>
             )}
+            </div>
           </li>
         ))}
       </ul>
