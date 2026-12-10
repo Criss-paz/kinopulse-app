@@ -11044,6 +11044,21 @@
         }
       ],
       "trailer": "mFCwtA6L1YE"
+    },
+    {
+      "id": "kp_533",
+      "title": "Soy leyenda",
+      "year": 2007,
+      "duration": 100,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "Robert Neville, un científico militar, parece ser el último hombre vivo en Nueva York tras un virus que convirtió a la humanidad en criaturas nocturnas, y busca sin descanso una cura.",
+      "poster": "https://image.tmdb.org/t/p/w780/gTixr9G9qFllyCpcON4gOV2aC2.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/ePgD1cwmklyrFBjl6z96IuixuSY.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1ff3208177.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
