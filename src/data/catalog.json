@@ -11319,6 +11319,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_548",
+      "title": "El robo perfecto",
+      "year": 2018,
+      "duration": 140,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "Un grupo de élite de la policía de Los Ángeles persigue a la banda de ladrones más exitosa de la ciudad, que planea asaltar la Reserva Federal, el banco que nadie ha podido robar.",
+      "poster": "https://image.tmdb.org/t/p/w780/jt2R8J2ZRmVLND5TceMOGdZWjPn.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/gQEfeFzEDhvz1YB3JXU2yUZspmH.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_eac23a9df5.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
