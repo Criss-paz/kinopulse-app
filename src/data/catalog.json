@@ -11059,6 +11059,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_534",
+      "title": "Tarzán",
+      "year": 1999,
+      "duration": 89,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Criado por una familia de gorilas en la selva africana, Tarzán descubre quién es cuando conoce a Jane y a un grupo de exploradores, y debe elegir entre dos mundos.",
+      "poster": "https://image.tmdb.org/t/p/w780/1Gk8iihu4Q4BGh2n1IwNLB3zM8E.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/a0E1mbejev56Ii51hCnYUDj4tZS.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_90b5e8886e.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
