@@ -11229,6 +11229,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_542",
+      "title": "La Cenicienta",
+      "year": 2015,
+      "duration": 106,
+      "category": "fantasia",
+      "rating": "ATP",
+      "synopsis": "Tras la muerte de su padre, Ella queda a merced de su cruel madrastra y sus hermanastras, hasta que la magia de un hada madrina le permite asistir al baile real y conocer al príncipe.",
+      "poster": "https://image.tmdb.org/t/p/w780/wAeyn6ENeKRErvbr4QzxLa7Tl7n.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/q7vmCCmyiHnuKGMzHZlr0fD44b9.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_fad582f9fb.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
