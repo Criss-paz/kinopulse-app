@@ -11199,6 +11199,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_540",
+      "title": "La granja",
+      "year": 2006,
+      "duration": 90,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Otis, una vaca despreocupada que solo quiere divertirse, debe asumir la responsabilidad de proteger a los animales de la granja cuando su padre ya no está para hacerlo.",
+      "poster": "https://image.tmdb.org/t/p/w780/71ck2GMBJAwrnjUmUxpPyUAp7Yp.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/gwX3SeLU9vX3NYJPDW79Vn8bEJN.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_007d49a6c3.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
