@@ -11289,6 +11289,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_546",
+      "title": "Gran Torino",
+      "year": 2008,
+      "duration": 117,
+      "category": "drama",
+      "rating": "+16",
+      "synopsis": "Walt Kowalski, un veterano de guerra viudo y gruñón, forma un vínculo inesperado con sus jóvenes vecinos hmong y decide protegerlos de una pandilla que aterroriza el barrio.",
+      "poster": "https://image.tmdb.org/t/p/w780/7w54KRHdRokgXqxL59GKVau8e6l.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/sO2coXOiWWZL0sr6RsWTS3tu0J9.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_df23096405.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
