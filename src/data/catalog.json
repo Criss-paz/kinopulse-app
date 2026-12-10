@@ -11154,6 +11154,21 @@
         }
       ],
       "trailer": "h9L6Q4dcpjw"
+    },
+    {
+      "id": "kp_537",
+      "title": "Amigos salvajes",
+      "year": 2006,
+      "duration": 86,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Boog, un oso domesticado que vive cómodamente en un pueblo, termina perdido en el bosque justo antes de la temporada de caza y tiene que aprender a sobrevivir con la ayuda de Elliot, un ciervo parlanchín.",
+      "poster": "https://image.tmdb.org/t/p/w780/mGUb3iS3jjpWFBpPM6MgJjAAGMB.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/wttDKH1WRXGpebDVzrqnVSdh15u.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_fc69d3c8b1.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
