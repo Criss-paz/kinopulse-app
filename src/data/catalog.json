@@ -11274,6 +11274,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_545",
+      "title": "Amor fuera de tiempo",
+      "year": 2025,
+      "duration": 99,
+      "category": "drama",
+      "rating": "+16",
+      "synopsis": "Dallas, una bailarina que sueña con entrar a una prestigiosa escuela de danza, ve sus planes complicarse cuando se enamora de Drayton, el arrogante mariscal de campo del equipo de su escuela.",
+      "poster": "https://image.tmdb.org/t/p/w780/sjGlKaK5jqd23ZOsBqbV2YDiIbP.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/wbDkvShcrveXNFsgyujY4kdurVa.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_56e2da848d.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
