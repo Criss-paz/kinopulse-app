@@ -11244,6 +11244,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_543",
+      "title": "Juntos hasta la muerte",
+      "year": 2025,
+      "duration": 102,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Una pareja se muda al campo para empezar de nuevo, pero un extraño encuentro en el bosque desata una fuerza sobrenatural que empieza a fusionar sus cuerpos de forma literal.",
+      "poster": "https://image.tmdb.org/t/p/w780/pp2ho64ah9W9jCCIHavXUCuqISr.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/39Niij05MXfibXBsHiUU0Ml0POX.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_cef528ec4b.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
