@@ -11169,6 +11169,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_538",
+      "title": "Amigos salvajes 2",
+      "year": 2008,
+      "duration": 76,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Cuando Elliot está a punto de casarse, su perro salchicha favorito, el señor Weenie, es raptado por mascotas domésticas, y Boog y la pandilla del bosque salen a rescatarlo.",
+      "poster": "https://image.tmdb.org/t/p/w780/62RsgxoMAqYbDKqa0h3z6W9Hfb4.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/dnZdaGpQ36DlPkyr2bvaxPvc2OA.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c81990a832.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
