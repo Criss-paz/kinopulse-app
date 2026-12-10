@@ -11214,6 +11214,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_541",
+      "title": "Grandes héroes",
+      "year": 2014,
+      "duration": 102,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Hiro, un genio de la robótica de 14 años, forma un equipo de héroes junto a Baymax, un robot inflable de cuidados médicos, para descubrir quién está detrás de una conspiración en San Fransokyo.",
+      "poster": "https://image.tmdb.org/t/p/w780/h3EyFrAQQbwccSDOzZvdgUBt1wM.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/4s2d3xdyqotiVNHTlTlJjrr3q0H.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6de3264c05.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
