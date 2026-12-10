@@ -11184,6 +11184,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_539",
+      "title": "Amigos salvajes 3",
+      "year": 2010,
+      "duration": 75,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Boog se siente abandonado por sus amigos y se une a un circo ruso, donde conoce a Doug, un oso idéntico a él con el que intercambia de lugar.",
+      "poster": "https://image.tmdb.org/t/p/w780/mA9nr0XwEX2P27qyZ2oQXG7wuXa.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/jDO0O3mowmz5tl7S2MGGxJGn71R.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_42f0c1802c.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
