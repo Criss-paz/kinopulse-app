@@ -11259,6 +11259,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_544",
+      "title": "Espejos siniestros",
+      "year": 2008,
+      "duration": 111,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Un expolicía que trabaja como vigilante nocturno en unos grandes almacenes incendiados descubre que los espejos del edificio esconden una fuerza maligna que amenaza a su familia.",
+      "poster": "https://image.tmdb.org/t/p/w780/4wByKfeFc9R8uSQXSThF83UiRjZ.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/pDjZE6hTt4YN2cC1Z1bYZfmH9bs.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b8b77c8d1a.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
