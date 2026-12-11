@@ -11424,6 +11424,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_555",
+      "title": "Boyka: Invicto 4",
+      "year": 2016,
+      "duration": 90,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "Yuri Boyka, ahora un hombre libre, compite en torneos clandestinos en Europa del Este, hasta que un combate termina con la muerte de su rival y busca redimirse ayudando a la viuda.",
+      "poster": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800&q=80",
+      "backdrop": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800&q=80",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c47c036ba7.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
