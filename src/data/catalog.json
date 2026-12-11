@@ -11788,6 +11788,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_567",
+      "title": "El club de las madres rebeldes 2",
+      "year": 2017,
+      "duration": 105,
+      "category": "navidad",
+      "rating": "+16",
+      "synopsis": "Amy, Kiki y Carla ya tienen suficiente con la presión de organizar una Navidad perfecta, y todo empeora cuando sus propias madres llegan de visita para las fiestas.",
+      "poster": "https://image.tmdb.org/t/p/w780/wuzhwNxWQ2rxngEXmTkksVEDcaR.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/aIF2xRhE7iGxQd6ITGNrwYdGB9e.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_61b3a3d29f.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
