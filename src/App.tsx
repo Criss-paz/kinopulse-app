@@ -42,6 +42,9 @@ export default function App() {
     window.location.hash === ADMIN_HASH ? 'admin' : 'home',
   )
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null)
+  // The movie in the player, which keeps going in a small window (mini) while browsing the catalog.
+  const [playingMovie, setPlayingMovie] = useState<Movie | null>(null)
+  const [mini, setMini] = useState(false)
   const [startAt, setStartAt] = useState(0)
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('all')
@@ -166,6 +169,13 @@ export default function App() {
 
   // Reproduce desde donde se quedó (si hay progreso guardado) o, con fromStart, desde el principio.
   const playMovie = (m: Movie, fromStart = false, room: string | null = null) => {
+    // The same movie in the small window: it just grows back, where it was.
+    if (mini && playingMovie?.id === m.id && !fromStart && !room) {
+      expandPlayer()
+      return
+    }
+    setMini(false)
+    setPlayingMovie(m)
     if (fromStart) clearMovieProgress(m.id)
     // In a room the room says where the movie is.
     setStartAt(fromStart || room ? 0 : getMovieProgress(m.id)?.time ?? 0)
@@ -175,11 +185,31 @@ export default function App() {
     setView('player')
   }
 
-  const nextMovie = selectedMovie ? nextInSaga(selectedMovie.id) : null
+  const nextMovie = playingMovie ? nextInSaga(playingMovie.id) : null
 
   // Al salir del reproductor se vuelve a la ficha (Continuar / Desde el principio), no al inicio.
   const closePlayer = () => {
+    if (playingMovie) setSelectedMovie(playingMovie)
+    setPlayingMovie(null)
+    setMini(false)
     setView('details')
+  }
+
+  // "Inicio" in the player: the movie keeps playing in a small window over the catalog.
+  const minimizePlayer = () => {
+    setMini(true)
+    setView('home')
+  }
+
+  const expandPlayer = () => {
+    if (playingMovie) setSelectedMovie(playingMovie)
+    setMini(false)
+    setView('player')
+  }
+
+  const closeMini = () => {
+    setMini(false)
+    setPlayingMovie(null)
   }
 
   return (
@@ -246,16 +276,19 @@ export default function App() {
         />
       )}
 
-      {view === 'player' && selectedMovie && (
+      {playingMovie && (view === 'player' || mini) && (
         <Player
           // Otra película = otro reproductor: nada del anterior (errores, avisos, velocidad) se arrastra.
-          key={selectedMovie.id}
-          movie={selectedMovie}
+          key={playingMovie.id}
+          movie={playingMovie}
           startAt={startAt}
           next={party ? null : nextMovie}
           onNext={() => nextMovie && playMovie(nextMovie)}
-          onExit={closePlayer}
+          onExit={mini ? closeMini : closePlayer}
           party={party}
+          mini={mini}
+          onMinimize={minimizePlayer}
+          onExpand={expandPlayer}
         />
       )}
     </div>

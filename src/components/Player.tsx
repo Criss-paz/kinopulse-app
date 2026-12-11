@@ -7,6 +7,7 @@ import { saveMovieProgress, clearMovieProgress } from '../lib/progress'
 import { PLAY_AFTER_MS, reportProblem, setWatching, trackPlay, type ReportKind } from '../lib/stats'
 import { dirOf, focusEl } from '../lib/spatial'
 import { Orientation } from '../lib/orientation'
+import { Pip } from '../lib/pip'
 import { useParty } from '../lib/party'
 import PartyOverlay, { actNote } from './PartyOverlay'
 
@@ -74,9 +75,13 @@ interface Props {
   onExit: () => void
   /** Code of the "Ver juntos" room: play, pause and jumps are shared with everyone in it. */
   party?: string | null
+  /** Small window in a corner while browsing the catalog; the movie keeps playing. */
+  mini?: boolean
+  onMinimize?: () => void
+  onExpand?: () => void
 }
 
-export default function Player({ movie, startAt = 0, next, onNext, onExit, party = null }: Props) {
+export default function Player({ movie, startAt = 0, next, onNext, onExit, party = null, mini = false, onMinimize, onExpand }: Props) {
   const room = useParty(party)
   const [panelOpen, setPanelOpen] = useState(false)
   const [needTap, setNeedTap] = useState(false)
@@ -111,6 +116,8 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit, party
   const [audioWarning, setAudioWarning] = useState(false)
   const [speed, setSpeed] = useState(1)
   const [nextIn, setNextIn] = useState<number | null>(null)
+  // Android's floating window (picture-in-picture), when the viewer leaves the app mid-movie.
+  const [pip, setPip] = useState(false)
   const lastTimeRef = useRef(0)
   // With the error or "next movie" card up, its buttons own the keys, not the player shortcuts.
   const overlayRef = useRef(false)
@@ -458,7 +465,7 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit, party
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (overlayRef.current) return
+      if (overlayRef.current || mini) return
       // Typing in the room's chat: the keys are letters, not player shortcuts.
       const t = e.target as HTMLElement | null
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return
@@ -490,14 +497,63 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit, party
     }
     window.addEventListener('keydown', onKey, true)
     return () => window.removeEventListener('keydown', onKey, true)
-  }, [poke, seek, toggle, scrubBy, toggleFullscreen])
+  }, [poke, seek, toggle, scrubBy, toggleFullscreen, mini])
+
+  // Into the small window: full screen and the landscape lock are for the big player only.
+  useEffect(() => {
+    if (!mini) {
+      poke()
+      if (playRef.current) focusEl(playRef.current)
+      return
+    }
+    setPanelOpen(false)
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => undefined)
+    if (isNative()) Orientation.free().catch(() => undefined)
+    setFullscreen(false)
+  }, [mini, poke])
+
+  // An error needs the big player to read it and act on it.
+  useEffect(() => {
+    if (mini && error) onExpand?.()
+  }, [mini, error, onExpand])
+
+  // Android: leaving the app mid-movie turns it into a floating window. Only while it plays big;
+  // closing that window pauses the movie.
+  useEffect(() => {
+    if (!isNative()) return
+    Pip.setEnabled({ on: playing && !mini }).catch(() => undefined)
+  }, [playing, mini])
+
+  useEffect(() => {
+    if (!isNative()) return
+    const sub = Pip.addListener('change', ({ on, closed }) => {
+      setPip(on)
+      if (on) setVisible(false)
+      if (closed) videoRef.current?.pause()
+    })
+    return () => {
+      sub.then((h) => h.remove()).catch(() => undefined)
+      Pip.setEnabled({ on: false }).catch(() => undefined)
+    }
+  }, [])
 
   const shown = scrub ?? time
   const progress = duration ? (shown / duration) * 100 : 0
   const bufPct = duration ? (buffered / duration) * 100 : 0
 
   return (
-    <div ref={rootRef} data-nav-scope className="fixed inset-0 z-50 bg-black" onMouseMove={poke} onTouchStart={poke}>
+    <div
+      ref={rootRef}
+      data-nav-scope={mini ? undefined : true}
+      className={
+        mini
+          ? // On the website the download buttons sit at the bottom of the catalog: the window goes above them.
+            `fixed ${isNative() ? 'bottom-4' : 'bottom-24'} right-4 z-40 aspect-video w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-xl bg-black shadow-2xl shadow-black ring-1 ring-white/20`
+          : 'fixed inset-0 z-50 bg-black'
+      }
+      onMouseMove={mini ? undefined : poke}
+      onTouchStart={mini ? undefined : poke}
+    >
       <video
         ref={videoRef}
         className="h-full w-full object-contain"
@@ -506,7 +562,7 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit, party
         preload="auto"
         playsInline
         poster={movie.backdrop}
-        onClick={toggle}
+        onClick={mini ? onExpand : toggle}
         onDoubleClick={(e) => {
           const r = e.currentTarget.getBoundingClientRect()
           seek(e.clientX - r.left > r.width / 2 ? SEEK_STEP : -SEEK_STEP)
@@ -582,7 +638,8 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit, party
           clearMovieProgress(movie.id)
           setSeen(movie.id, true)
           // In a room everyone stays together at the end; each one leaves when they want.
-          if (party) setVisible(true)
+          if (mini) onExit()
+          else if (party) setVisible(true)
           else if (next && onNext) setNextIn(NEXT_AFTER_S)
           else onExit()
         }}
@@ -606,11 +663,26 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit, party
         )}
       </video>
 
-      {waiting && !error && (
+      {waiting && !error && !pip && (
         <div className="pointer-events-none absolute inset-0 grid place-items-center">
-          <div className="h-16 w-16 animate-spin rounded-full border-4 border-white/20 border-t-pulse-cyan" />
+          <div className={`${mini ? 'h-8 w-8' : 'h-16 w-16'} animate-spin rounded-full border-4 border-white/20 border-t-pulse-cyan`} />
         </div>
       )}
+      {mini && (
+        <div className="absolute inset-x-0 top-0 flex items-center gap-1 bg-gradient-to-b from-black/80 to-transparent p-2">
+          <p className="min-w-0 flex-1 truncate pl-1 text-sm font-semibold text-white">{movie.title}</p>
+          <button data-nav className="kp-btn kp-btn-sm" onClick={toggle} aria-label={playing ? 'Pausa' : 'Reproducir'}>
+            {playing ? '❚❚' : '▶'}
+          </button>
+          <button data-nav className="kp-btn kp-btn-sm" onClick={onExpand} aria-label="Volver a pantalla grande">
+            ⤢
+          </button>
+          <button data-nav className="kp-btn kp-btn-sm" onClick={onExit} aria-label="Cerrar la película">
+            ✕
+          </button>
+        </div>
+      )}
+      {!mini && !pip && (<>
       {flash && (
         <div className="pointer-events-none absolute inset-0 grid place-items-center">
           <div className="rounded-full bg-black/60 px-8 py-4 text-4xl font-bold text-white">{flash}</div>
@@ -682,9 +754,16 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit, party
 
       <div className={`absolute inset-0 flex flex-col justify-between transition-opacity duration-500 ${visible ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
         <div className="bg-gradient-to-b from-black/80 to-transparent p-6 md:p-10">
-          <button data-nav className="kp-btn" onClick={onExit}>
-            ← Volver
-          </button>
+          <div className="flex flex-wrap gap-3">
+            <button data-nav className="kp-btn" onClick={onExit}>
+              ← Volver
+            </button>
+            {onMinimize && (
+              <button data-nav className="kp-btn" onClick={onMinimize} aria-label="Ir al inicio: la película sigue en una ventana pequeña">
+                ⌂ Inicio
+              </button>
+            )}
+          </div>
           <h1 className="mt-4 text-2xl font-bold text-white md:text-4xl">{movie.title}</h1>
         </div>
 
@@ -774,6 +853,7 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit, party
           </div>
         </div>
       </div>
+      </>)}
     </div>
   )
 }
