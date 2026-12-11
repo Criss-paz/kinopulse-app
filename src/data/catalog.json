@@ -11863,6 +11863,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_572",
+      "title": "Scouts vs. zombies",
+      "year": 2015,
+      "duration": 93,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Tres amigos boy scouts unen fuerzas con una mesera de un club nocturno para salvar su pueblo de una invasión zombi.",
+      "poster": "https://image.tmdb.org/t/p/w780/22GlDlg23WOSSpo96PhJW8fHoZp.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/ks2C2Ap2W79L5QiVQ7jVp5mmIna.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_46d5fd393e.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
