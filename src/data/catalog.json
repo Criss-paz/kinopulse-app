@@ -11983,6 +11983,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_580",
+      "title": "Brightburn: Hijo de la oscuridad",
+      "year": 2019,
+      "duration": 91,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Una pareja que soñaba con tener un hijo adopta a un niño caído del cielo, pero al llegar a la adolescencia descubre sus poderes y empieza a usarlos para hacer daño.",
+      "poster": "https://image.tmdb.org/t/p/w780/aLiZaqHGVXFruqJoXAHvJD8oeoz.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/j3w3lT3ABvJsVE3byNOMCYmnGMB.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4ae2a29c82.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
