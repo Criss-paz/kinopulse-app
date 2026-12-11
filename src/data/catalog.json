@@ -11803,6 +11803,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_568",
+      "title": "Cigüeñas",
+      "year": 2016,
+      "duration": 87,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Las cigüeñas ahora reparten paquetes en vez de bebés, hasta que su mejor repartidor activa por error la máquina de bebés y debe entregar a una niña antes de que su jefe se entere.",
+      "poster": "https://image.tmdb.org/t/p/w780/eEyLLrcUAvmAn6OoZwEvzCUG6Z6.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/3dhuShnYmB0UOQrn8v8gT9DBf0T.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_3efbf8a3cf.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
