@@ -11968,6 +11968,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_579",
+      "title": "Triple frontera",
+      "year": 2019,
+      "duration": 126,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "Cinco exsoldados de fuerzas especiales se reúnen para robar a un poderoso narcotraficante en la triple frontera de Sudamérica, pero el plan se sale de control.",
+      "poster": "https://image.tmdb.org/t/p/w780/sYWfXTIfuAUr9ZmgYnQc5sjz26j.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/s9I2LmQMYCanl6DvC3X1AOHs2r8.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1cb4037782.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
