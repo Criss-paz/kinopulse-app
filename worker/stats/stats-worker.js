@@ -250,6 +250,16 @@ async function syncSave(db, body) {
   return fresh
 }
 
+// The profile's sync code: the one it already has, or else the one this device offers (adopted if it
+// exists). null = neither: the device makes one and offers it.
+async function accountSync(db, account, body) {
+  const exists = async (code) => CODE.test(code || '') && !!(await db.prepare(`SELECT 1 FROM sync WHERE code = ?1`).bind(code).first())
+  if (await exists(account.sync_code)) return account.sync_code
+  if (!(await exists(body?.code))) return null
+  await db.prepare(`UPDATE accounts SET sync_code = ?2 WHERE uid = ?1`).bind(account.uid, body.code).run()
+  return body.code
+}
+
 async function syncLoad(db, code) {
   if (!CODE.test(code || '')) return null
   const row = await db.prepare(`SELECT data, updated FROM sync WHERE code = ?1`).bind(code).first()
@@ -487,6 +497,8 @@ const ACCOUNT_MIGRATIONS = [
   `ALTER TABLE suggestions ADD COLUMN uid TEXT`,
   // Appearance and how the app opens: {accent, background, welcome, pin}. pin is the SHA-256 of uid:PIN.
   `ALTER TABLE accounts ADD COLUMN prefs TEXT NOT NULL DEFAULT '{}'`,
+  // The sync code (progress, "Mi lista", seen) that goes with the profile to every device it signs in on.
+  `ALTER TABLE accounts ADD COLUMN sync_code TEXT`,
 ]
 
 const hex = (buf) => Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('')
@@ -1074,7 +1086,7 @@ export default {
         const r = body ? await verifyCode(env.DB, env, body) : { status: 400 }
         return reply(r.status, r)
       }
-      if (pathname === '/account' || pathname === '/account/logout' || pathname === '/account/delete') {
+      if (pathname === '/account' || pathname === '/account/logout' || pathname === '/account/delete' || pathname === '/account/sync') {
         const account = await accountFrom(request, env.DB)
         if (!account) return reply(401, { error: 401 })
         if (request.method === 'GET' && pathname === '/account') return reply(200, { profile: profileOf(account, env) })
@@ -1082,6 +1094,9 @@ export default {
           const body = await readBody(request, MAX_PHOTO_CHARS + 5000)
           const r = body ? await saveProfile(env.DB, env, account, body) : { status: 400 }
           return reply(r.status, r)
+        }
+        if (request.method === 'POST' && pathname === '/account/sync') {
+          return reply(200, { code: await accountSync(env.DB, account, await readBody(request)) })
         }
         if (request.method === 'POST' && pathname === '/account/logout') {
           const token = (request.headers.get('Authorization') || '').replace(/^Bearer /, '')

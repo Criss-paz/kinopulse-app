@@ -204,8 +204,12 @@ export default function More({ onBack, onOpenProfile, onAddProfile }: { onBack: 
             <section className="kp-panel md:col-span-2">
               <h2 className="kp-panel-title">🔄 Sincronizar entre dispositivos</h2>
               <p className="text-white/70">
-                Sigue en el teléfono la película que dejaste a medias en la tele. Sin cuentas ni correos: un dispositivo crea un código y los demás lo escriben. Se
-                comparten «Continuar viendo», «Mi lista» y las películas vistas.
+                Sigue en el teléfono la película que dejaste a medias en la tele. Se comparten «Continuar viendo», «Mi lista» y las películas vistas.
+              </p>
+              <p className="text-white/70">
+                {cachedProfile()
+                  ? '✅ Con tu perfil con correo se sincroniza solo: entra con el mismo correo en tus otros dispositivos. El código de abajo sirve para los que no tienen tu perfil.'
+                  : 'Con un perfil con correo (Más → Mi perfil) se sincroniza solo. Sin correo: un dispositivo crea un código y los demás lo escriben.'}
               </p>
               {code ? (
                 <>

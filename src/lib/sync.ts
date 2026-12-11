@@ -2,6 +2,7 @@ import { getLibrary, saveLibrary, type Library } from './library'
 import { getAllProgress, replaceAllProgress, type WatchProgress } from './progress'
 import { deviceId, endpoint, statsEnabled } from './stats'
 import { dataKey } from './profiles'
+import { accountToken, authHeader } from './account'
 
 // Sync between devices without accounts: one device makes a short code, the others type it in.
 // Every device holding the code merges its progress and list with what is saved under it
@@ -115,6 +116,35 @@ export async function joinSync(typed: string): Promise<boolean> {
 
 export const leaveSync = () => remember('')
 
+let linkedToken: string | null = null
+
+/** A profile signed in with an email carries its sync code: every device where it signs in shares
+ *  progress, list and seen without typing the code. This device's own code is offered if it has one. */
+export async function linkAccount(): Promise<void> {
+  const token = accountToken()
+  if (!token || token === linkedToken || !syncEnabled()) return
+  linkedToken = token
+  const ask = async (code?: string): Promise<string | null | undefined> => {
+    const res = await fetch(endpoint('/account/sync'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain', ...authHeader() },
+      body: JSON.stringify({ code }),
+      cache: 'no-store',
+    })
+    return res.ok ? ((await res.json()) as { code: string | null }).code : undefined
+  }
+  try {
+    const local = syncCode()
+    const code = await ask(local || undefined)
+    if (code === undefined) linkedToken = null
+    else if (code && code !== local) await joinSync(code)
+    else if (!code) await ask(await createSync())
+  } catch {
+    // offline: tried again on the next launch or sign-in
+    linkedToken = null
+  }
+}
+
 let busy = false
 
 /** Brings this device and the saved copy up to date with each other. Quietly does nothing offline. */
@@ -151,7 +181,9 @@ export function startSync(): () => void {
   }
   // Coming back to the app is when another device's progress is most likely waiting.
   const onVisible = () => document.visibilityState === 'visible' && syncNow()
-  syncNow()
+  const onAccount = () => linkAccount().then(syncNow)
+  linkAccount().then(syncNow)
+  window.addEventListener('kp-account-updated', onAccount)
   window.addEventListener('kp-progress-updated', later)
   window.addEventListener('kp-library-updated', later)
   document.addEventListener('visibilitychange', onVisible)
@@ -160,5 +192,6 @@ export function startSync(): () => void {
     window.removeEventListener('kp-progress-updated', later)
     window.removeEventListener('kp-library-updated', later)
     document.removeEventListener('visibilitychange', onVisible)
+    window.removeEventListener('kp-account-updated', onAccount)
   }
 }
