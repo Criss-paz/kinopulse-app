@@ -11349,6 +11349,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_550",
+      "title": "La gran muralla",
+      "year": 2016,
+      "duration": 103,
+      "category": "epica",
+      "rating": "+16",
+      "synopsis": "Dos mercenarios europeos que buscan pólvora en la antigua China quedan atrapados en la Gran Muralla y se unen a un ejército de élite para defenderla de una horda de criaturas monstruosas.",
+      "poster": "https://image.tmdb.org/t/p/w780/8VenQvaBTOM2By4rsJbCZhl6hFU.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/th26RNksfM9nn7DPH06OqiV6BA2.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_460e837533.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
