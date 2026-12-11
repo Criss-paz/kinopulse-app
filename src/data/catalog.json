@@ -11638,6 +11638,21 @@
         }
       ],
       "trailer": "iKgeeyu1nZE"
+    },
+    {
+      "id": "kp_557",
+      "title": "Alien: Romulus",
+      "year": 2024,
+      "duration": 119,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Un grupo de jóvenes colonos explora una estación espacial abandonada en busca de una salida de su planeta minero, y se topa con la forma de vida más aterradora del universo.",
+      "poster": "https://image.tmdb.org/t/p/w780/8PYqGSd8MOm5ce8io4qNSAiSExW.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/iYqSQaWDttQIQzsxg9xHyg0bttG.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b9484cf237.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
