@@ -11998,6 +11998,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_581",
+      "title": "Vértigo",
+      "year": 2022,
+      "duration": 107,
+      "category": "suspenso",
+      "rating": "+16",
+      "synopsis": "Dos amigas escalan una torre de radio abandonada de 600 metros en medio del desierto y quedan atrapadas en la cima, sin forma de bajar.",
+      "poster": "https://image.tmdb.org/t/p/w780/aOidBN8Ch4LD6M9HyvDjTqM9fLF.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/hlxduUs8y9icWGMzYCDLcYHEQ2u.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_68cdedef90.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
