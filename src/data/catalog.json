@@ -12013,6 +12013,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_582",
+      "title": "La razón de estar contigo",
+      "year": 2017,
+      "duration": 100,
+      "category": "drama",
+      "rating": "+16",
+      "synopsis": "Un perro reencarna una y otra vez en distintas vidas, buscando el propósito de su existencia, hasta reencontrarse con el niño que fue su primer dueño.",
+      "poster": "https://image.tmdb.org/t/p/w780/szmeCcSEzTdCjJiPhto0D9MGGbl.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/sLjeApi5odpyEoCzAnbr5DycL3z.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_9be7e905f5.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
