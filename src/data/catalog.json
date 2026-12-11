@@ -11758,6 +11758,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_565",
+      "title": "Duro de cuidar",
+      "year": 2017,
+      "duration": 118,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "Un guardaespaldas de primera categoría recibe el encargo de proteger a su peor enemigo, un famoso asesino a sueldo que debe declarar ante la Corte Penal Internacional.",
+      "poster": "https://image.tmdb.org/t/p/w780/jMU6AcCB4ZqlIitc9ndwjxr1qJe.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/7KsqfXDECZMryX1Rv4RKsT7SIjQ.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_3d67ff31a3.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
