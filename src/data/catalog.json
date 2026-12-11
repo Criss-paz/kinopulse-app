@@ -11394,6 +11394,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_553",
+      "title": "Invicto 2",
+      "year": 2006,
+      "duration": 98,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "El exboxeador George Chambers es encarcelado injustamente en Rusia y obligado a pelear en un torneo clandestino contra Yuri Boyka, el temible campeón de la prisión.",
+      "poster": "https://image.tmdb.org/t/p/w780/dQYWGpcEZ6ZLVoW87tjr2FbgSx8.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/3FhqdmY25ajBgrGOuIMRe0brOci.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_af88ea0a85.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
