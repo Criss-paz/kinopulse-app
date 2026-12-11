@@ -11923,6 +11923,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_576",
+      "title": "Todo en todas partes al mismo tiempo",
+      "year": 2022,
+      "duration": 139,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "Una agobiada dueña de una lavandería descubre que puede acceder a las vidas de sus versiones en otros universos, y es la única capaz de salvar el multiverso.",
+      "poster": "https://image.tmdb.org/t/p/w780/vbR5YirdyIQyLzWHALmdDAJshWC.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/fIwiFha3WPu5nHkBeMQ4GzEk0Hv.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_92d51951ae.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
