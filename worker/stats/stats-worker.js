@@ -1141,9 +1141,9 @@ export default {
         if (from > to) from = to
         if (from < addDays(to, -(MAX_RANGE_DAYS - 1))) from = addDays(to, -(MAX_RANGE_DAYS - 1))
         // The older fields stay for installed apps whose admin panel still reads them.
-        // The heavy totals are shared for a minute; comments stay live so moderation shows at once.
+        // The heavy totals are shared for 5 min; comments stay live so moderation shows at once.
         const [summary, comments, emails, parties] = await Promise.all([
-          cached(`stats-${from}-${to}`, 60, async () => {
+          cached(`stats-${from}-${to}`, 300, async () => {
             const [legacy, range] = await Promise.all([stats(env.DB), rangeStats(env.DB, from, to)])
             return { ...legacy, ...range }
           }),

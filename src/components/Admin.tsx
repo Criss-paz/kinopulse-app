@@ -7,7 +7,9 @@ import AdminComments from './AdminComments'
 
 const PASS_KEY = 'kp_admin_pass'
 // The server keeps the totals for a minute: asking more often only spends its daily database reads.
-const REFRESH_MS = 60 * 1000
+// Each refresh reads thousands of rows of the database, which has a daily limit: every 5 min, and
+// only while the panel is on screen (a tab left open in the background spent the whole day's quota).
+const REFRESH_MS = 5 * 60 * 1000
 const DOWNLOADS_REFRESH_MS = 10 * 60 * 1000
 
 const PLATFORM_LABEL: Record<string, string> = { tv: 'Android TV', android: 'Android (teléfono)', pwa: 'App de escritorio (PWA)', web: 'Navegador' }
@@ -418,10 +420,18 @@ export default function Admin({ onBack }: { onBack: () => void }) {
           else setError('Sin conexión con el servidor de estadísticas. Reintentando…')
         })
     load()
-    const timer = window.setInterval(load, REFRESH_MS)
+    let last = Date.now()
+    const tick = () => {
+      if (document.hidden || Date.now() - last < REFRESH_MS - 1000) return
+      last = Date.now()
+      load()
+    }
+    const timer = window.setInterval(tick, REFRESH_MS)
+    document.addEventListener('visibilitychange', tick)
     return () => {
       alive = false
       window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', tick)
     }
   }, [password, from, to])
 
