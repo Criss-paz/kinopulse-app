@@ -11334,6 +11334,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_549",
+      "title": "Gran Turismo: De jugador a corredor",
+      "year": 2023,
+      "duration": 134,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "La historia real de Jann Mardenborough, un adolescente experto en el videojuego Gran Turismo que gana una competencia para convertirse en piloto profesional de carreras.",
+      "poster": "https://image.tmdb.org/t/p/w780/tVj5dn15iwkMhjU2wIih1yMy5LK.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/7qlvs1lasmOVBZ0o7h5qkg4J6bd.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_d8c7cef8c6.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
