@@ -11848,6 +11848,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_571",
+      "title": "Todopoderoso",
+      "year": 2003,
+      "duration": 101,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Un reportero de televisión que culpa a Dios de todas sus desgracias recibe de él todos sus poderes por una semana, para ver si puede hacerlo mejor.",
+      "poster": "https://image.tmdb.org/t/p/w780/7GfL6SYdRwJpoDZAsHDG0bOptPV.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/m0eJc9CwCy5nowYQdNEaxkHHmj4.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_3313126309.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
