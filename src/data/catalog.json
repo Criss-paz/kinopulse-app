@@ -11908,6 +11908,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_575",
+      "title": "Bohemian Rhapsody",
+      "year": 2018,
+      "duration": 135,
+      "category": "drama",
+      "rating": "+16",
+      "synopsis": "La historia de Queen y de su carismático vocalista Freddie Mercury, desde la formación de la banda hasta su legendaria actuación en el Live Aid de 1985.",
+      "poster": "https://image.tmdb.org/t/p/w780/gk6IErM0acV6HJRwKZy8ecBoddc.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/dcvbs8z0GEXslC1kCT77x19XDeR.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_46aabb0e04.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
