@@ -11773,6 +11773,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_566",
+      "title": "Duro de cuidar 2",
+      "year": 2021,
+      "duration": 100,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "El guardaespaldas Michael Bryce vuelve a la acción junto al asesino Darius Kincaid y su temperamental esposa Sonia, para frustrar el plan de un millonario que quiere destruir Europa.",
+      "poster": "https://image.tmdb.org/t/p/w780/mpfIHi2nT7hRGphllLz0Nz8fIFV.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/bjIPzixuWnOzxDG25WaXKuy9lYZ.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_3d59efc9fc.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
