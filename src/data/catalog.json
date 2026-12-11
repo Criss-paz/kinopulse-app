@@ -11364,6 +11364,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_551",
+      "title": "La leyenda de Tarzán",
+      "year": 2016,
+      "duration": 110,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "Años después de dejar la selva, Tarzán, ahora un lord inglés, regresa al Congo junto a Jane y descubre una conspiración para explotar la región y esclavizar a su gente.",
+      "poster": "https://image.tmdb.org/t/p/w780/zzsryqYKz60Hn73AiZqbJGgAbMk.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/btCaMm9aVW1PG485Ef8RMBBALzI.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_e527a1d536.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
