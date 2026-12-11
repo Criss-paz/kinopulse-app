@@ -11713,6 +11713,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_562",
+      "title": "Duro de matar",
+      "year": 1988,
+      "duration": 132,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "El policía John McClane intenta reconciliarse con su esposa en una fiesta de Navidad en Los Ángeles, cuando un grupo de terroristas toma el rascacielos y a todos como rehenes.",
+      "poster": "https://image.tmdb.org/t/p/w780/2sWo0oNkEOnEHgu6xVBWlWkYNUA.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/bvk2AAH64lP2YZs02Q3jskfHT8j.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f51903b99f.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
