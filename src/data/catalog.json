@@ -12269,6 +12269,21 @@
       "license": "Private Stream",
       "source": "HuggingFace CDN",
       "trailer": "lwPz_N5aqz8"
+    },
+    {
+      "id": "kp_584",
+      "title": "Troya",
+      "year": 2004,
+      "duration": 163,
+      "category": "epica",
+      "rating": "+16",
+      "synopsis": "Cuando el príncipe troyano Paris se lleva a Helena, la esposa del rey de Esparta, los griegos declaran la guerra a Troya, y el invencible guerrero Aquiles decide el destino de la batalla.",
+      "poster": "https://image.tmdb.org/t/p/w780/rthioP0Xgfl818DJeHcyiHxWHPN.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/ZPcC5hJh21QiW0jmhMQhZeSoGu.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_7db42fcef0.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
