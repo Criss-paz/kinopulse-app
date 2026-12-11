@@ -12299,6 +12299,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_586",
+      "title": "Abraham Lincoln: Cazador de vampiros",
+      "year": 2012,
+      "duration": 105,
+      "category": "fantasia",
+      "rating": "ATP",
+      "synopsis": "Antes de convertirse en presidente de Estados Unidos, Abraham Lincoln lleva una vida secreta como cazador de vampiros para vengar la muerte de su madre.",
+      "poster": "https://image.tmdb.org/t/p/w780/ki40e5GpfvTk2Vnsy3AZi2UgTMu.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/ei4bXNp4hBrfUEvWkp7usnQeGQP.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1df6322463.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
