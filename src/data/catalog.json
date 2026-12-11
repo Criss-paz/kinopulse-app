@@ -11833,6 +11833,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_570",
+      "title": "Todo un parto",
+      "year": 2010,
+      "duration": 95,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Un arquitecto a punto de ser padre tiene que cruzar Estados Unidos en coche para llegar al parto de su esposa, acompañado por un aspirante a actor que le complica todo.",
+      "poster": "https://image.tmdb.org/t/p/w780/sqHybmI1y6uUnMwZGyaXnGpOLpj.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/naV4PO7ftzNThYKGX44F8vRY2z3.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_af4ae8cee4.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
