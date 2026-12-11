@@ -11653,6 +11653,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_558",
+      "title": "Monkey Man: El despertar de la bestia",
+      "year": 2024,
+      "duration": 122,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "Un joven que se gana la vida en peleas clandestinas, con una máscara de mono, se infiltra entre la élite corrupta de su ciudad para vengar el asesinato de su madre.",
+      "poster": "https://image.tmdb.org/t/p/w780/kJhQfICVsZGeYGGRudgcqiD1zQY.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/9NSXdVHeSfSHUv49OzLispFcpz1.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_e6ac1c72da.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
