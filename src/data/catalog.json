@@ -11728,6 +11728,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_563",
+      "title": "Duro de matar 2",
+      "year": 1990,
+      "duration": 123,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "En Nochebuena, John McClane espera a su esposa en el aeropuerto de Washington cuando un grupo de mercenarios toma el control de la torre y amenaza con estrellar los aviones.",
+      "poster": "https://image.tmdb.org/t/p/w780/1P2RrejT3KIWhO9T3hy4VwEOPtd.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/cDtefl7KGnKrDziEUXetMnztvqr.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_77bc9d6afc.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
