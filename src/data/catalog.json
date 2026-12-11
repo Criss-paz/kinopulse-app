@@ -11683,6 +11683,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_560",
+      "title": "La pasión de Cristo",
+      "year": 2004,
+      "duration": 127,
+      "category": "drama",
+      "rating": "+16",
+      "synopsis": "Las últimas doce horas de la vida de Jesús de Nazaret, desde su arresto en el huerto de Getsemaní hasta su crucifixión.",
+      "poster": "https://image.tmdb.org/t/p/w780/qPSyfz3yzTHXh1s8KRNy5YMNQJL.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/4840rkbpsiuow5ew155oVKcqJwj.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_2dcb6e9a8a.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
