@@ -11668,6 +11668,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_559",
+      "title": "El despertar del Diablo 2",
+      "year": 2007,
+      "duration": 90,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Un grupo de soldados de la Guardia Nacional llega a una base en el desierto de Nuevo México y se convierte en presa de los mutantes que habitan las colinas.",
+      "poster": "https://image.tmdb.org/t/p/w780/dgG1KpDjim36FUWT7RZuiU8aAlN.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/9V529yHwmYay2wmYo0YcgUijeJO.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_684e79a82a.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
