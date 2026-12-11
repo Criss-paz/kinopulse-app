@@ -12329,6 +12329,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_588",
+      "title": "Hansel y Gretel: Cazadores de brujas",
+      "year": 2013,
+      "duration": 98,
+      "category": "fantasia",
+      "rating": "ATP",
+      "synopsis": "Quince años después de escapar de la casa de dulces, los hermanos Hansel y Gretel se han convertido en cazadores de brujas a sueldo, y un pueblo los contrata para salvar a sus niños.",
+      "poster": "https://image.tmdb.org/t/p/w780/cSoRQKVITESDpSCOdzgAyCy6xeE.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/mJSe5dxKu8Sq0GfdjdWVqdGvzfV.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_ce0c53f64e.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
