@@ -11743,6 +11743,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_564",
+      "title": "Duro de matar 4.0",
+      "year": 2007,
+      "duration": 129,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "John McClane se une a un joven hacker para detener a un ciberterrorista que planea apagar todos los sistemas informáticos de Estados Unidos.",
+      "poster": "https://image.tmdb.org/t/p/w780/niJxRdQWo2qeXuM5lRYqhWiO10T.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/aRqTPOPt8BOHE0ngppM9jnuuaeS.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c8465eb3cf.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
