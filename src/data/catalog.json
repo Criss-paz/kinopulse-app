@@ -12374,6 +12374,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_591",
+      "title": "Sunrise: El último amanecer",
+      "year": 2026,
+      "duration": 107,
+      "category": "drama",
+      "rating": "+16",
+      "synopsis": "Ry, una universitaria con una enfermedad crónica, viaja a Mallorca con su madre y se enamora de Julián, mientras descubre que quizá este sea su último verano.",
+      "poster": "https://image.tmdb.org/t/p/w780/18HnXofpKuoD8oMdRj6GPvmdEJN.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/zFCWfU2ViMIm38G1W8UsnSpqmWn.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_ca8bc837da.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
