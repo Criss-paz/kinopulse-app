@@ -23,7 +23,8 @@ spec = importlib.util.spec_from_file_location("espejo", REPO / "scripts/mirror-h
 espejo_mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(espejo_mod)
 
-cat = json.loads((REPO / "src/data/catalog.json").read_text(encoding="utf-8-sig"))["movies"]
+cat_completo = json.loads((REPO / "src/data/catalog.json").read_text(encoding="utf-8-sig"))
+cat = cat_completo["movies"]
 por_titulo = {(m["title"], m["year"]): m for m in cat}
 
 # archivo -> asset publicado, solo de las películas ya en el catálogo (lo demás espera subida).
@@ -33,7 +34,12 @@ for ruta in sorted((REPO / "scripts").glob("upload-batch*.py")):
         continue
     spec = importlib.util.spec_from_file_location(ruta.stem.replace("-", "_"), ruta)
     mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    try:
+        spec.loader.exec_module(mod)
+    except SystemExit as e:
+        # Un lote cuyo nombre de archivo ahora coincide con varios: sus películas se quedan, las demás no esperan.
+        print(f"  (lote {ruta.name} saltado: {e})")
+        continue
     for archivo, titulo, _b, anio, _c, _s, rid in mod.lote.BATCH:
         m = por_titulo.get((titulo, anio))
         hallado = m and re.search(r"kp_asset_[0-9a-f]+\.mp4", m.get("stream", ""))
@@ -41,6 +47,19 @@ for ruta in sorted((REPO / "scripts").glob("upload-batch*.py")):
             asset_de[archivo] = hallado.group(0)
         else:
             asset_de.pop(archivo, None)
+
+# Episodios de series (upload-serie.py): viven en subcarpetas; están subidos si el catálogo ya
+# tiene ese episodio apuntando a su asset.
+spec = importlib.util.spec_from_file_location("serie", REPO / "scripts/upload-serie.py")
+serie_mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(serie_mod)
+episodios = []
+for clave, cfg in serie_mod.SERIES.items():
+    en_catalogo = next((x for x in cat_completo.get("series", []) if x["id"] == cfg["id"]), {"seasons": []})
+    for (t, e), ruta in serie_mod.archivos(cfg).items():
+        ep = next((x for temp in en_catalogo["seasons"] if temp["n"] == t for x in temp["episodes"] if x["n"] == e), None)
+        hallado = ep and re.search(r"kp_asset_[0-9a-f]+\.mp4", ep.get("stream", ""))
+        episodios.append((ruta, hallado.group(0) if hallado else None))
 
 token = espejo_mod.env("HF_TOKEN")
 if not token:
@@ -64,6 +83,16 @@ for p in sorted(ORIGEN.iterdir()):
     else:
         borrar.append(p)
 
+for p, a in episodios:
+    if not a:
+        quedan.append((p, "episodio aún no subido"))
+    elif a not in principal:
+        quedan.append((p, f"{a} no está en el principal"))
+    elif copia.get(a) != principal[a]:
+        quedan.append((p, f"{a} sin copia completa en el espejo"))
+    else:
+        borrar.append(p)
+
 gb = sum(p.stat().st_size for p in borrar) / 2**30
 print(f"Se pueden borrar {len(borrar)} ({gb:.1f} GB); se quedan {len(quedan)}")
 for p, por in quedan:
@@ -71,6 +100,14 @@ for p, por in quedan:
 if "--borrar" in sys.argv:
     for p in borrar:
         p.unlink()
+        # La carpeta del episodio (y la de la serie) se van cuando quedan vacías o solo con subtítulos.
+        for carpeta in (p.parent, p.parent.parent):
+            if carpeta != ORIGEN and carpeta.is_dir() and ORIGEN in carpeta.parents:
+                resto = [x for x in carpeta.iterdir()]
+                if all(x.is_file() and x.suffix.lower() in (".srt", ".ass", ".txt", ".nfo", ".jpg", ".png") for x in resto):
+                    for x in resto:
+                        x.unlink()
+                    carpeta.rmdir()
     print("Borradas.")
 else:
     for p in borrar:
