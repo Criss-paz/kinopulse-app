@@ -12389,6 +12389,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_592",
+      "title": "Gente que conocemos en vacaciones",
+      "year": 2026,
+      "duration": 118,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Poppy y Alex son mejores amigos y opuestos en todo; cada verano se van juntos de vacaciones, hasta que un viaje lo cambia todo. Ahora tienen una semana para arreglar su amistad.",
+      "poster": "https://image.tmdb.org/t/p/w780/lCbXqv2NOFoV8L0dYjcSz64zlUs.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/qa3oDSDZSJKSdIdBgQgEAxO0N88.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1d0aa1fcd6.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
