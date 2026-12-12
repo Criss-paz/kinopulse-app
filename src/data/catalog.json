@@ -13730,6 +13730,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_607",
+      "title": "La dama de negro",
+      "year": 2012,
+      "duration": 95,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Un joven abogado viudo viaja a un pueblo remoto para ordenar los papeles de una mansión aislada y descubre que el fantasma de una mujer vestida de negro aterroriza a los habitantes.",
+      "poster": "https://image.tmdb.org/t/p/w780/A4Tvw1VHI6zAETyPvkiriNCJkAp.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/jJ3yFKs6xeVGxtmm7GXZYQ3XAvz.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_bbf405bd30.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
