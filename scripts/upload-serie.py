@@ -37,6 +37,13 @@ SERIES = {
         "id": "kps_001", "title": "Loki", "archivo": r"loki", "tmdb": "Loki", "year": 2021,
         "category": "superheroes", "rating": "+13",
         "synopsis": "Tras robar el Teseracto en Avengers: Endgame, una versión alterna de Loki es capturada por la Autoridad de Variación Temporal, una organización burocrática que existe fuera del tiempo, y debe ayudar a reparar la línea temporal que él mismo alteró.",
+        # Póster y fondo de TVmaze, y los títulos de Latinoamérica (Wikipedia en español): sin depender de TMDB.
+        "poster": "https://static.tvmaze.com/uploads/images/original_untouched/478/1195717.jpg",
+        "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/388/970215.jpg",
+        "episodios": {
+            1: ["Un glorioso propósito", "La variante", "Lamentis", "El evento nexus", "Un viaje hacia al misterio", "Eternamente. Siempre."],
+            2: ["Ouroboros", "Quebrando a Brad", "1893", "El corazón de la AVT", "Ciencia/Ficción", "Un glorioso propósito"],
+        },
     },
 }
 
@@ -135,9 +142,13 @@ def main():
             print(f"T{t}:E{e:<3} <- {p.relative_to(lote.TELEGRAM_DIR)}")
         return
 
-    mid, poster, fondo = ficha_tmdb(cfg)
-    print(f"{cfg['title']}: TMDB {mid}")
-    nombres = {t: episodios_tmdb(mid, t) for t in sorted({t for t, _ in eps})}
+    if cfg.get("poster") and cfg.get("episodios"):
+        poster, fondo = cfg["poster"], cfg.get("backdrop", cfg["poster"])
+        nombres = {t: {i + 1: (n, "") for i, n in enumerate(lista)} for t, lista in cfg["episodios"].items()}
+    else:
+        mid, poster, fondo = ficha_tmdb(cfg)
+        print(f"{cfg['title']}: TMDB {mid}")
+        nombres = {t: episodios_tmdb(mid, t) for t in sorted({t for t, _ in eps})}
 
     from huggingface_hub import HfApi
     api = HfApi(token=lote.hf_token())

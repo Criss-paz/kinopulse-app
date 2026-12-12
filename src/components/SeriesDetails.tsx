@@ -4,6 +4,7 @@ import { formatDuration } from '../lib/catalog'
 import { getAllProgress, formatTimeMMSS } from '../lib/progress'
 import { focusFirst } from '../lib/spatial'
 import { canWatchSeries, epLabel, episodeId, episodeMovie, resumePoint } from '../lib/series'
+import { refreshProfile } from '../lib/account'
 
 interface Props {
   series: Series
@@ -27,6 +28,16 @@ export default function SeriesDetails({ series: s, onBack, onPlay, onSignIn }: P
     scrollRef.current?.scrollTo(0, 0)
     focusFirst()
   }, [s.id])
+
+  // The session is checked with the server, not just read from this device: a profile only counts
+  // if it signed in with the code sent to its email (a token the server doesn't know signs it out).
+  const [, setChecked] = useState(0)
+  useEffect(() => {
+    const again = () => setChecked((n) => n + 1)
+    window.addEventListener('kp-account-updated', again)
+    refreshProfile()
+    return () => window.removeEventListener('kp-account-updated', again)
+  }, [])
 
   const first = seasons[0] && [...seasons[0].episodes].sort((a, b) => a.n - b.n)[0]
   const start = resume ?? (first ? { season: seasons[0], ep: first, progress: undefined } : null)
