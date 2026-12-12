@@ -646,9 +646,10 @@ async function sendMail(env, db, kind, to, subject, html) {
       console.error('brevo', res.status, await res.text())
     }
   }
-  // Brevo failed or isn't set up: the sign-in codes go through Resend, if it is. (Only the codes: a
-  // half-sent notice would go out twice to the ones Brevo already reached.)
-  if (!ok && kind === 'code' && env.RESEND_API_KEY) ok = await sendResend(env, to, subject, html)
+  // Resend: the provider (MAIL_PROVIDER = "resend"), or the backup for the sign-in codes when Brevo
+  // fails. (Only the codes as backup: a half-sent notice would go out twice to the ones Brevo reached.)
+  const viaResend = env.MAIL_PROVIDER === 'resend' || (!ok && kind === 'code')
+  if (viaResend && env.RESEND_API_KEY) ok = await sendResend(env, to, subject, html)
   await db.prepare(`INSERT INTO mail_log (ts, kind, n, ok) VALUES (?1, ?2, ?3, ?4)`).bind(now(), kind, to.length, ok ? 1 : 0).run()
   return ok
 }

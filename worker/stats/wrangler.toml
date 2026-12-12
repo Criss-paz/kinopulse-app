@@ -19,6 +19,8 @@ MAIL_REPLY_TO = "kinopulse.net@gmail.com"
 # "1" = only the sign-in codes are sent; the release notices, request notices and weekly digest are paused
 # (since 2026-12-11, while Brevo reviews the account). "0" turns them back on.
 MAIL_ONLY_CODES = "1"
+# Brevo rejected the account (2026-12-12): every mail goes through Resend (RESEND_API_KEY secret).
+MAIL_PROVIDER = "resend"
 # Second provider for the codes: RESEND_API_KEY as a secret (npx wrangler secret put RESEND_API_KEY).
 # Where the links in the mails go.
 APP_URL = "https://kinopulse.net"
