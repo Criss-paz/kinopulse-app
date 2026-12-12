@@ -13820,6 +13820,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_613",
+      "title": "Crepúsculo",
+      "year": 2008,
+      "duration": 122,
+      "category": "fantasia",
+      "rating": "ATP",
+      "synopsis": "Bella Swan se muda al lluvioso pueblo de Forks y se enamora de Edward Cullen, un misterioso compañero de clase que resulta ser un vampiro.",
+      "poster": "https://image.tmdb.org/t/p/w780/40ollvfwHaVF85lkkg522SIl3Qc.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/weAYfu6FfrNxEDJ3xH1XpgQcqUv.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_76ec4a2569.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
