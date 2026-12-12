@@ -596,11 +596,40 @@ function movieList(env, movies) {
     .join('') + `<p><a href="${app}" style="display:inline-block;background:#e0263a;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:999px">Ver en KinoPulse</a></p>`
 }
 
+// Second provider (Resend), used when Brevo refuses a send (e.g. the account paused for review).
+// Same mail, one per person; the unsubscribe link Brevo fills in is filled in here.
+async function sendResend(env, to, subject, html) {
+  let ok = true
+  for (let i = 0; i < to.length; i += 100) {
+    const res = await fetch('https://api.resend.com/emails/batch', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(
+        to.slice(i, i + 100).map((r) => ({
+          from: `KinoPulse <${env.MAIL_FROM}>`,
+          to: [r.email],
+          ...(env.MAIL_REPLY_TO ? { reply_to: env.MAIL_REPLY_TO } : {}),
+          subject,
+          html: html.replaceAll('{{params.unsub}}', encodeURIComponent(r.unsub || '')),
+        })),
+      ),
+    })
+    if (!res.ok) {
+      ok = false
+      console.error('resend', res.status, await res.text())
+    }
+  }
+  return ok
+}
+
 // to: [{email, unsub}] — one message per person, each with their own unsubscribe link.
 async function sendMail(env, db, kind, to, subject, html) {
-  if (!env.BREVO_API_KEY || !env.MAIL_FROM || !to.length) return false
-  let ok = true
-  for (let i = 0; i < to.length; i += 500) {
+  if (!env.MAIL_FROM || !to.length) return false
+  // MAIL_ONLY_CODES = "1": only the sign-in codes go out (the notices and the digest wait).
+  if (env.MAIL_ONLY_CODES === '1' && kind !== 'code') return false
+  // MAIL_PROVIDER = "resend": skip Brevo altogether (if it accepts mails but doesn't deliver them).
+  let ok = !!env.BREVO_API_KEY && env.MAIL_PROVIDER !== 'resend'
+  for (let i = 0; ok && i < to.length; i += 500) {
     const res = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
       headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -617,6 +646,9 @@ async function sendMail(env, db, kind, to, subject, html) {
       console.error('brevo', res.status, await res.text())
     }
   }
+  // Brevo failed or isn't set up: the sign-in codes go through Resend, if it is. (Only the codes: a
+  // half-sent notice would go out twice to the ones Brevo already reached.)
+  if (!ok && kind === 'code' && env.RESEND_API_KEY) ok = await sendResend(env, to, subject, html)
   await db.prepare(`INSERT INTO mail_log (ts, kind, n, ok) VALUES (?1, ?2, ?3, ?4)`).bind(now(), kind, to.length, ok ? 1 : 0).run()
   return ok
 }

@@ -16,6 +16,10 @@ ALLOWED_ORIGINS = "https://kinopulse.vercel.app,https://criss-paz.github.io,http
 # Mail (Brevo). The sender's domain must be authenticated in Brevo (DNS records of kinopulse.net).
 MAIL_FROM = "no-reply@kinopulse.net"
 MAIL_REPLY_TO = "kinopulse.net@gmail.com"
+# "1" = only the sign-in codes are sent; the release notices, request notices and weekly digest are paused
+# (since 2026-12-11, while Brevo reviews the account). "0" turns them back on.
+MAIL_ONLY_CODES = "1"
+# Second provider for the codes: RESEND_API_KEY as a secret (npx wrangler secret put RESEND_API_KEY).
 # Where the links in the mails go.
 APP_URL = "https://kinopulse.net"
 
