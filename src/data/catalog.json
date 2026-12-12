@@ -12344,6 +12344,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_589",
+      "title": "Blancanieves y el cazador",
+      "year": 2012,
+      "duration": 132,
+      "category": "fantasia",
+      "rating": "ATP",
+      "synopsis": "La malvada reina Ravenna envía a un cazador a matar a Blancanieves, pero él termina convirtiéndose en su protector y la entrena para enfrentar a la reina.",
+      "poster": "https://image.tmdb.org/t/p/w780/my5pdQ0pCx6ixw5XDA6wBEeER9I.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/KBe9fHU5rVg4daoKnFwl1Cbc28.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_96b8b830da.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
