@@ -13880,6 +13880,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_617",
+      "title": "Amanecer: Parte 2",
+      "year": 2012,
+      "duration": 115,
+      "category": "fantasia",
+      "rating": "ATP",
+      "synopsis": "Bella, ya convertida en vampira, y los Cullen deben reunir aliados para proteger a su hija Renesmee de los Vulturis, que la consideran una amenaza.",
+      "poster": "https://image.tmdb.org/t/p/w780/pPB3rQx0oBOmj5CHZxLWgexo5nS.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/qkl57wzSFrpi2sRpoc2mZJbMuLP.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4cf5bee4b0.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
