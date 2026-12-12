@@ -13835,6 +13835,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_614",
+      "title": "Luna nueva",
+      "year": 2009,
+      "duration": 131,
+      "category": "fantasia",
+      "rating": "ATP",
+      "synopsis": "Tras la partida de Edward, Bella encuentra consuelo en su amigo Jacob Black, quien guarda un secreto sobrenatural que la pondrá en medio de un antiguo conflicto.",
+      "poster": "https://image.tmdb.org/t/p/w780/utocOfzm6KKhZBKF5HFznk4Pnjb.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/dF2c20sRDgySZLaLS2OUerL07sz.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b3ce45c55e.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
