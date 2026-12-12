@@ -13865,6 +13865,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_616",
+      "title": "Amanecer: Parte 1",
+      "year": 2011,
+      "duration": 117,
+      "category": "fantasia",
+      "rating": "ATP",
+      "synopsis": "Bella y Edward se casan y viajan de luna de miel, pero un embarazo inesperado pone en peligro la vida de Bella y la paz entre vampiros y lobos.",
+      "poster": "https://image.tmdb.org/t/p/w780/27WlKKz9f3vMr6JvSf0LDBVdtaZ.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/6Awt8LLvjnpcrBuxn6VQebwKyPS.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_07ac566b32.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
