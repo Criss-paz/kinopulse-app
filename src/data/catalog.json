@@ -13805,6 +13805,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_612",
+      "title": "La sustancia",
+      "year": 2024,
+      "duration": 141,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Una estrella de televisión en decadencia prueba una sustancia del mercado negro que crea una versión más joven y perfecta de sí misma, con reglas que no debe romper.",
+      "poster": "https://image.tmdb.org/t/p/w780/w1PiIqM89r4AM7CiMEP4VLCEFUn.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/9Whl7RAzes0oMaFAeSqD8ttN3fl.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a286511fc4.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
