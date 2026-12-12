@@ -12580,6 +12580,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_597",
+      "title": "El lugar donde todo termina",
+      "year": 2012,
+      "duration": 140,
+      "category": "drama",
+      "rating": "+16",
+      "synopsis": "Un motociclista acróbata empieza a robar bancos para mantener a su hijo recién nacido, y su camino se cruza con el de un policía ambicioso, con consecuencias que marcan a la siguiente generación.",
+      "poster": "https://image.tmdb.org/t/p/w780/8a8mY0evSBqMeWgNIisMDaG5PQp.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/qCsaZ2GoaCn5vmOUD9kCsyabr9o.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_dd5185031b.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
