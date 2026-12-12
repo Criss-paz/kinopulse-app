@@ -13611,5 +13611,31 @@
       ],
       "trailer": "R7OtL8N-t08"
     }
+  ],
+  "series": [
+    {
+      "id": "kps_001",
+      "title": "Loki",
+      "year": 2021,
+      "category": "superheroes",
+      "rating": "+13",
+      "synopsis": "Tras robar el Teseracto en Avengers: Endgame, una versión alterna de Loki es capturada por la Autoridad de Variación Temporal, una organización burocrática que existe fuera del tiempo, y debe ayudar a reparar la línea temporal que él mismo alteró.",
+      "poster": "https://static.tvmaze.com/uploads/images/original_untouched/478/1195717.jpg",
+      "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/388/970215.jpg",
+      "seasons": [
+        {
+          "n": 1,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Un glorioso propósito",
+              "duration": 50,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_ace53af1e8.mp4",
+              "type": "mp4"
+            }
+          ]
+        }
+      ]
+    }
   ]
 }
