@@ -13685,6 +13685,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_604",
+      "title": "El teléfono negro 2",
+      "year": 2025,
+      "duration": 114,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Finney, ahora de 17 años, intenta seguir adelante, pero su hermana Gwen empieza a recibir llamadas en sueños y visiones de unos niños asesinados en un campamento de invierno.",
+      "poster": "https://image.tmdb.org/t/p/w780/A6QNBDV1u3oaq3guBHGKcEJkYkX.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/6zKjoOOb3OZnZuiHtQZn4Kd69Gq.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1edf3a16fe.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
