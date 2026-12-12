@@ -13655,6 +13655,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_602",
+      "title": "Pesadilla en la calle del infierno 4: El amo de los sueños",
+      "year": 1988,
+      "duration": 93,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Freddy Krueger regresa para acabar con los últimos sobrevivientes de Elm Street, y una joven descubre que puede absorber los poderes de sus amigos dentro de los sueños.",
+      "poster": "https://image.tmdb.org/t/p/w780/kg3ctDiTvz0rFL5UIlfsbR9RwEz.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/eMzBeFVxYS63O7lf1S2QYUJRB3Z.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_38147aadbd.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
