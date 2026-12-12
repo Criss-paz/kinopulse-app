@@ -13850,6 +13850,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_615",
+      "title": "Eclipse",
+      "year": 2010,
+      "duration": 124,
+      "category": "fantasia",
+      "rating": "ATP",
+      "synopsis": "Seattle sufre una ola de asesinatos provocada por un ejército de vampiros recién creados, y Bella debe elegir entre Edward y Jacob mientras una vieja enemiga busca venganza.",
+      "poster": "https://image.tmdb.org/t/p/w780/yjfrg4H8sCst4Z5gAW0Asn7506T.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/yiWfT2Bl1Nul3Xie39Ahs3FqSjA.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_655b9f8dec.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
