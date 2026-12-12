@@ -13700,6 +13700,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_605",
+      "title": "Ghostland: El territorio del terror",
+      "year": 2018,
+      "duration": 91,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Una madre y sus dos hijas heredan una casa en el campo, y la primera noche unos intrusos las atacan. Años después, el horror de esa noche vuelve a perseguirlas.",
+      "poster": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800&q=80",
+      "backdrop": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800&q=80",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_996b6c0ee1.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
