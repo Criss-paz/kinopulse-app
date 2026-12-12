@@ -13745,6 +13745,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_608",
+      "title": "La dama de negro 2: El ángel de la muerte",
+      "year": 2014,
+      "duration": 99,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Durante la Segunda Guerra Mundial, un grupo de niños evacuados de Londres se refugia en la mansión de Eel Marsh, donde despiertan a la siniestra dama de negro.",
+      "poster": "https://image.tmdb.org/t/p/w780/jWTmybDmNpkF75RZA6L9f5tWoIv.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/4qd3DjdLHetJMR7wKA9ufK6eG9j.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a437e5f5c5.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
