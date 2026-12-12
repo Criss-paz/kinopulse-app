@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""Sube una serie, episodio por episodio, al mismo dataset que las películas y la agrega al catálogo
+(campo "series"). Reanudable: lo que ya está subido se salta.
+
+    python scripts/upload-serie.py loki --lista     # qué archivo es qué episodio
+    python scripts/upload-serie.py loki             # sube lo que falte
+
+Los archivos se buscan en la carpeta de Telegram (y sus subcarpetas) por el nombre de la serie y la
+marca del episodio: S01E03, 1x03 o "T1 E3". Cada episodio pasa por la misma revisión que una película
+(kp_video.py): lo que se vería mal se rechaza. Póster, fondo y nombres de los episodios en español
+salen de TMDB.
+"""
+import hashlib
+import html
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.error
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+os.chdir(REPO)
+sys.path.insert(0, str(REPO / "scripts"))
+import kp_poster  # noqa: E402
+
+spec = importlib.util.spec_from_file_location("lote", REPO / "scripts/upload-batch10.py")
+lote = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(lote)
+
+# Cada serie: id fijo, título latino, cómo encontrar sus archivos, y su ficha en TMDB (tmdb:ID o búsqueda).
+SERIES = {
+    "loki": {
+        "id": "kps_001", "title": "Loki", "archivo": r"loki", "tmdb": "Loki", "year": 2021,
+        "category": "superheroes", "rating": "+13",
+        "synopsis": "Tras robar el Teseracto en Avengers: Endgame, una versión alterna de Loki es capturada por la Autoridad de Variación Temporal, una organización burocrática que existe fuera del tiempo, y debe ayudar a reparar la línea temporal que él mismo alteró.",
+    },
+}
+
+MARCA = re.compile(r"(?:s(\d{1,2})[ ._-]*e(\d{1,3})|(\d{1,2})x(\d{2,3})|t(?:emporada)?[ ._-]*(\d{1,2})[ ._-]*(?:e|cap(?:itulo)?)[ ._-]*(\d{1,3}))", re.I)
+
+
+def abrir(url):
+    for intento in range(5):
+        try:
+            time.sleep(1)
+            return kp_poster._abrir(url)
+        except urllib.error.HTTPError as e:
+            if e.code != 429:
+                raise
+            time.sleep(20 * (intento + 1))
+    return kp_poster._abrir(url)
+
+
+def ficha_tmdb(cfg):
+    """(id, póster, fondo) de la serie en TMDB."""
+    q = cfg["tmdb"]
+    if q.lower().startswith("tmdb:"):
+        mid = q[5:]
+    else:
+        pagina = abrir(f"{kp_poster.WEB}/search/tv?query={kp_poster.urllib.parse.quote(q)}")
+        mid = None
+        for cand in list(dict.fromkeys(re.findall(r'href="/tv/(\d+)', pagina)))[:5]:
+            m = re.search(r"<title>(.*?) \((?:TV Series )?(\d{4})", abrir(f"{kp_poster.WEB}/tv/{cand}?language=en-US"))
+            if m and kp_poster._norma(m.group(1)) == kp_poster._norma(q) and abs(int(m.group(2)) - cfg["year"]) <= 1:
+                mid = cand
+                break
+        if not mid:
+            sys.exit(f"TMDB no da una ficha segura para '{q}' ({cfg['year']}): pon \"tmdb\": \"tmdb:ID\".")
+    imgs = re.findall(r'og:image" content="[^"]*/t/p/w\d+/([A-Za-z0-9]+\.jpg)', abrir(f"{kp_poster.WEB}/tv/{mid}?language=es-MX"))
+    poster = f"https://image.tmdb.org/t/p/w780/{imgs[0]}" if imgs else ""
+    fondo = f"https://image.tmdb.org/t/p/w1280/{imgs[-1]}" if imgs else poster
+    return mid, poster, fondo
+
+
+def episodios_tmdb(mid, temporada):
+    """{n: (título, sinopsis)} de una temporada, en español de México."""
+    pagina = abrir(f"{kp_poster.WEB}/tv/{mid}/season/{temporada}?language=es-MX")
+    res = {}
+    for bloque in re.split(r'<div class="card"', pagina)[1:]:
+        n = re.search(r'episode_number="(\d+)"|/episode/(\d+)', bloque)
+        t = re.search(r'<h3>\s*<a[^>]*>(.*?)</a>', bloque, re.S)
+        o = re.search(r'<div class="overview">\s*<p>(.*?)</p>', bloque, re.S)
+        if n and t:
+            num = int(n.group(1) or n.group(2))
+            res[num] = (html.unescape(re.sub(r"<[^>]+>", "", t.group(1))).strip(), html.unescape(re.sub(r"<[^>]+>", "", o.group(1))).strip() if o else "")
+    return res
+
+
+def archivos(cfg):
+    """{(temporada, episodio): ruta} de los archivos de la serie."""
+    res = {}
+    for p in lote.TELEGRAM_DIR.rglob("*"):
+        if p.suffix.lower() not in (".mp4", ".mkv", ".avi") or not re.search(cfg["archivo"], p.name, re.I):
+            continue
+        m = MARCA.search(p.name)
+        if not m:
+            print(f"  (sin marca de episodio, se ignora: {p.name})")
+            continue
+        t, e = [int(x) for x in m.groups() if x is not None][:2]
+        res[(t, e)] = p
+    return dict(sorted(res.items()))
+
+
+def guardar_serie(cfg, poster, fondo, temporada, ep):
+    def mutar(cat):
+        lista = cat.setdefault("series", [])
+        s = next((x for x in lista if x["id"] == cfg["id"]), None)
+        if not s:
+            s = {"id": cfg["id"], "title": cfg["title"], "year": cfg["year"], "category": cfg["category"], "rating": cfg["rating"],
+                 "synopsis": cfg["synopsis"], "poster": poster, "backdrop": fondo, "seasons": []}
+            lista.append(s)
+        t = next((x for x in s["seasons"] if x["n"] == temporada), None)
+        if not t:
+            t = {"n": temporada, "episodes": []}
+            s["seasons"].append(t)
+            s["seasons"].sort(key=lambda x: x["n"])
+        t["episodes"] = [x for x in t["episodes"] if x["n"] != ep["n"]] + [ep]
+        t["episodes"].sort(key=lambda x: x["n"])
+    lote.save_catalog(mutar)
+
+
+def main():
+    if len(sys.argv) < 2 or sys.argv[1] not in SERIES:
+        sys.exit(f"Uso: python scripts/upload-serie.py <{'|'.join(SERIES)}> [--lista]")
+    cfg = SERIES[sys.argv[1]]
+    eps = archivos(cfg)
+    if not eps:
+        sys.exit(f"No hay archivos de '{cfg['title']}' en {lote.TELEGRAM_DIR}")
+    if "--lista" in sys.argv:
+        for (t, e), p in eps.items():
+            print(f"T{t}:E{e:<3} <- {p.relative_to(lote.TELEGRAM_DIR)}")
+        return
+
+    mid, poster, fondo = ficha_tmdb(cfg)
+    print(f"{cfg['title']}: TMDB {mid}")
+    nombres = {t: episodios_tmdb(mid, t) for t in sorted({t for t, _ in eps})}
+
+    from huggingface_hub import HfApi
+    api = HfApi(token=lote.hf_token())
+    repo_id = f"{api.whoami()['name']}/{lote.DATASET_NAME}"
+    hechos = 0
+    for (t, e), path in eps.items():
+        cat = json.loads(lote.CATALOG_PATH.read_text(encoding="utf-8-sig"))
+        s = next((x for x in cat.get("series", []) if x["id"] == cfg["id"]), None)
+        ya = s and any(ep["n"] == e for temp in s["seasons"] if temp["n"] == t for ep in temp["episodes"])
+        if ya:
+            print(f"[T{t}:E{e}] ya está. Saltando...")
+            continue
+        remoto = f"kp_asset_{hashlib.sha256(f'{cfg['id']}_s{t:02d}e{e:02d}'.encode()).hexdigest()[:10]}.mp4"
+        titulo, sinopsis = nombres.get(t, {}).get(e, (f"Episodio {e}", ""))
+        print(f"\n[T{t}:E{e}] {titulo}")
+        size_gb = path.stat().st_size / 2**30
+        plan = lote.revisar(path, size_gb)
+        if plan["rechazo"]:
+            print(f"   RECHAZADO T{t}:E{e}: {plan['rechazo']}")
+            continue
+        for aviso in plan["avisos"]:
+            print(f"   Aviso: {aviso}")
+        audio = lote.pick_best_audio_map(path)
+        secs = lote.probe(path, [], "format=duration")
+        temp = f"temp_{remoto}"
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-stats", "-i", str(path), "-map", "0:v:0", "-map", audio, *plan["video"],
+               "-c:a", "aac", "-b:a", "160k", "-ac", "2", "-movflags", "+faststart", temp]
+        try:
+            subprocess.run(cmd, check=True)
+            print(f"   Subiendo {remoto}...")
+            api.upload_file(path_or_fileobj=temp, path_in_repo=remoto, repo_id=repo_id, repo_type="dataset")
+        except Exception as err:
+            print(f"   ERROR en T{t}:E{e}: {err}")
+            continue
+        finally:
+            if os.path.exists(temp):
+                os.remove(temp)
+        ep = {"n": e, "title": titulo, "duration": round(float(secs[0]) / 60) if secs else 0,
+              "stream": f"https://huggingface.co/datasets/{repo_id}/resolve/main/{remoto}", "type": "mp4"}
+        if sinopsis:
+            ep["synopsis"] = sinopsis
+        guardar_serie(cfg, poster, fondo, t, ep)
+        hechos += 1
+        print(f"   Guardado T{t}:E{e} ({ep['duration']} min)")
+    print(f"\nSerie terminada: {hechos} episodios nuevos.")
+
+
+if __name__ == "__main__":
+    main()

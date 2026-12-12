@@ -1,5 +1,5 @@
 import raw from '../data/catalog.json'
-import type { Catalog, Category, Movie } from '../types'
+import type { Catalog, Category, Movie, Series } from '../types'
 import { REPO } from './config'
 import { kidsMode } from './profiles'
 
@@ -27,8 +27,11 @@ let currentCatalog: Catalog = loadInitialCatalog()
 const visibleCategories = (c: Catalog) => c.categories.filter((cat) => !cat.legacyNotice)
 const visibleMovies = (c: Catalog) => c.movies.filter((m) => !m.draft && !m.legacyNotice && m.stream && (!kidsMode() || m.rating === 'ATP'))
 
+const visibleSeries = (c: Catalog) => (c.series ?? []).filter((s) => s.seasons?.some((t) => t.episodes.length) && (!kidsMode() || s.rating === 'ATP'))
+
 export let categories: Category[] = visibleCategories(currentCatalog)
 export let movies: Movie[] = visibleMovies(currentCatalog)
+export let series: Series[] = visibleSeries(currentCatalog)
 
 export const moviesByCategory = (id: string) => movies.filter((m) => m.category === id)
 
@@ -41,6 +44,7 @@ export async function refreshLiveCatalog(): Promise<boolean> {
     currentCatalog = live
     categories = visibleCategories(live)
     movies = visibleMovies(live)
+    series = visibleSeries(live)
     localStorage.setItem(CACHE_KEY, JSON.stringify(live))
     window.dispatchEvent(new Event('kp-catalog-updated'))
     return true

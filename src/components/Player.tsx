@@ -8,6 +8,7 @@ import { PLAY_AFTER_MS, reportProblem, setWatching, trackPlay, type ReportKind }
 import { dirOf, focusEl } from '../lib/spatial'
 import { Orientation } from '../lib/orientation'
 import { Pip } from '../lib/pip'
+import { isEpisodeId } from '../lib/series'
 import { useParty } from '../lib/party'
 import PartyOverlay, { actNote } from './PartyOverlay'
 
@@ -736,7 +737,7 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit, party
       {nextIn !== null && next && !error && (
         <div data-overlay className="absolute inset-0 z-10 grid place-items-center bg-black/85 p-6 text-center">
           <div className="flex max-w-2xl flex-col items-center gap-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-pulse-cyan">Sigue en la saga</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-pulse-cyan">{isEpisodeId(movie.id) ? 'Siguiente episodio' : 'Sigue en la saga'}</p>
             <img src={next.poster} alt="" className="w-36 rounded-xl shadow-2xl shadow-black md:w-48" />
             <p className="text-2xl font-bold text-white md:text-4xl">{next.title}</p>
             <p className="text-white/70">Empieza en {nextIn} s</p>

@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Movie } from '../types'
-import { categories, formatDuration, movies, moviesByCategory, refreshLiveCatalog } from '../lib/catalog'
+import { categories, formatDuration, movies, moviesByCategory, refreshLiveCatalog, series } from '../lib/catalog'
+import type { Series } from '../types'
+import { canWatchSeries, epLabel, resumePoint } from '../lib/series'
 import { DONATE_URL } from '../lib/config'
 import { getLibrary, hideSeen, setHideSeen } from '../lib/library'
 import { getAllProgress } from '../lib/progress'
@@ -20,6 +22,7 @@ interface Props {
   selectedCategory: string
   onSelectCategory: (id: string) => void
   onOpenMore: () => void
+  onOpenSeries: (s: Series) => void
   /** Película que se abrió por última vez: al volver, el foco regresa a su tarjeta. */
   lastOpenedId?: string
 }
@@ -31,6 +34,14 @@ let savedView: { y: number; rows: Record<string, number> } | null = null
 
 // «Mi lista» se elige en la misma barra que las categorías.
 const MY_LIST = 'mylist'
+// «Series» también va en la barra de categorías.
+const SERIES = 'series'
+
+// A series drawn as a card: the same card as a movie, with its id so a click opens the series.
+const seriesCard = (s: Series): Movie => ({
+  id: s.id, title: s.title, year: s.year, duration: 0, category: s.category, rating: s.rating, synopsis: s.synopsis,
+  poster: s.poster, backdrop: s.backdrop, stream: '', type: 'mp4', license: '', source: '',
+})
 const RECENT_COUNT = 20
 
 // Cada botón de filtro va pasando por sus opciones al pulsarlo: con control remoto es un solo
@@ -147,7 +158,7 @@ function RequestMovie({ query, none, small = false }: { query: string; none: boo
   )
 }
 
-export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, onSelectCategory, onOpenMore, lastOpenedId }: Props) {
+export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, onSelectCategory, onOpenMore, onOpenSeries, lastOpenedId }: Props) {
   const [, setTick] = useState(0)
   const [carousel, setCarousel] = useState(heroPicks)
   const [heroIndex, setHeroIndex] = useState(0)
@@ -312,16 +323,31 @@ export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, on
     const catOk = selectedCategory === 'all' || selectedCategory === MY_LIST || m.category === selectedCategory
     return catOk && matchesSearch(m) && YEARS[filters.year][1](m.year) && LENGTHS[filters.length][1](m.duration)
   })
-  const filteredMovies = q !== '' || selectedCategory === MY_LIST ? matching : unseen(matching)
+  const filteredMovies = selectedCategory === SERIES ? [] : q !== '' || selectedCategory === MY_LIST ? matching : unseen(matching)
+  // Series that answer the search (or all of them, in «Series»): shown before the movies.
+  const seriesHits = series.filter((s) => (selectedCategory === SERIES || selectedCategory === 'all') && search.score({ ...seriesCard(s), aka: s.aka }) > 0)
   // Searching: the best matches first, unless another order was picked.
   if (compare) filteredMovies.sort(compare)
   else if (search.active) filteredMovies.sort((a, b) => search.score(b) - search.score(a))
   // Only a weak match (a word in a synopsis): the movie they typed is probably not here.
-  const onlyLoose = search.active && filteredMovies.length > 0 && filteredMovies.every((m) => search.score(m) < 10)
+  const onlyLoose = search.active && seriesHits.length === 0 && filteredMovies.length > 0 && filteredMovies.every((m) => search.score(m) < 10)
+  const lockNote = canWatchSeries() ? '📺 Serie' : '🔒 Serie · con tu correo'
+  const openCard = (m: Movie) => {
+    const s = series.find((x) => x.id === m.id)
+    if (s) onOpenSeries(s)
+    else onOpen(m)
+  }
+  const renderSeries = (s: Series) => {
+    const r = resumePoint(s)
+    return <MovieCard key={s.id} movie={seriesCard(s)} onOpen={openCard} note={r && canWatchSeries() ? `Sigue en ${epLabel(r.season.n, r.ep.n)}` : lockNote} />
+  }
+  const seriesInProgress = canWatchSeries() ? series.filter((s) => resumePoint(s)).sort((a, b) => resumePoint(b)!.updatedAt - resumePoint(a)!.updatedAt) : []
 
   const gridTitle =
     q !== ''
-      ? `Resultados para "${searchQuery}" (${filteredMovies.length})`
+      ? `Resultados para "${searchQuery}" (${filteredMovies.length + seriesHits.length})`
+      : selectedCategory === SERIES
+      ? `📺 Series (${seriesHits.length})`
       : `${selectedCategory === MY_LIST ? 'Mi lista' : activeCategories.find((c) => c.id === selectedCategory)?.name || 'Todas las películas'} (${filteredMovies.length})`
 
   const cycle = (key: keyof typeof savedFilters, options: unknown[]) => setFilters({ ...filters, [key]: (filters[key] + 1) % options.length })
@@ -380,6 +406,15 @@ export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, on
           >
             Todas
           </button>
+          {series.length > 0 && (
+            <button
+              data-nav
+              onClick={() => onSelectCategory(SERIES)}
+              className={`kp-btn kp-btn-sm shrink-0 ${selectedCategory === SERIES ? 'kp-btn-primary' : ''}`}
+            >
+              📺 Series
+            </button>
+          )}
           {(myList.length > 0 || selectedCategory === MY_LIST) && (
             <button
               data-nav
@@ -445,9 +480,17 @@ export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, on
                 </button>
               ))}
             </div>
-            {q !== '' && (filteredMovies.length === 0 || onlyLoose) && <RequestMovie key={q} query={searchQuery.trim()} none={filteredMovies.length === 0} />}
+            {seriesHits.length > 0 && (
+              <div data-nav-group="series-grid" className="flex flex-wrap gap-4 py-2 md:gap-6">
+                {seriesHits.map(renderSeries)}
+              </div>
+            )}
+            {selectedCategory === SERIES && !canWatchSeries() && (
+              <p className="py-3 text-white/70">🔒 Para ver series entra con tu correo en <b>Más → Mi perfil</b>. Es gratis y toma un minuto.</p>
+            )}
+            {q !== '' && seriesHits.length === 0 && (filteredMovies.length === 0 || onlyLoose) && <RequestMovie key={q} query={searchQuery.trim()} none={filteredMovies.length === 0} />}
             {filteredMovies.length === 0 ? (
-              q === '' && (
+              q === '' && selectedCategory !== SERIES && (
                 <p className="py-12 text-center text-white/60">
                   {selectedCategory === MY_LIST && !filtering
                     ? 'Tu lista está vacía. Abre una película y pulsa «Mi lista» para guardarla aquí.'
@@ -467,6 +510,18 @@ export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, on
               <section>
                 <h2 className="mb-3 px-4 text-xl font-bold text-white md:px-12 md:text-2xl">Continuar viendo</h2>
                 <Row group="continue-watching">{continueWatching.map((m) => renderCard(m))}</Row>
+              </section>
+            )}
+            {seriesInProgress.length > 0 && (
+              <section>
+                <h2 className="mb-3 px-4 text-xl font-bold text-white md:px-12 md:text-2xl">Sigue viendo tus series</h2>
+                <Row group="series-progress">{seriesInProgress.map(renderSeries)}</Row>
+              </section>
+            )}
+            {series.length > 0 && (
+              <section>
+                <h2 className="mb-3 px-4 text-xl font-bold text-white md:px-12 md:text-2xl">📺 Series {canWatchSeries() ? '' : '· 🔒 con tu correo'}</h2>
+                <Row group="series-row">{series.map(renderSeries)}</Row>
               </section>
             )}
 

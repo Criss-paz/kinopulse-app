@@ -10,6 +10,9 @@ import Welcome from './components/Welcome'
 import MoveNotice from './components/MoveNotice'
 import ProfilePicker from './components/ProfilePicker'
 import JoinParty from './components/JoinParty'
+import SeriesDetails from './components/SeriesDetails'
+import { findEpisode, isEpisodeId, nextEpisode } from './lib/series'
+import type { Series } from './types'
 import { codeFromLink } from './lib/party'
 import { deviceProfiles } from './lib/profiles'
 import { applyAppearance, backgroundCss } from './lib/appearance'
@@ -38,10 +41,11 @@ const ADMIN_HASH = '#/admin'
 const ADMIN_SEARCH = '/admin'
 
 export default function App() {
-  const [view, setView] = useState<'home' | 'details' | 'player' | 'downloads' | 'admin' | 'more' | 'profile' | 'add-profile'>(() =>
+  const [view, setView] = useState<'home' | 'details' | 'series' | 'player' | 'downloads' | 'admin' | 'more' | 'profile' | 'add-profile'>(() =>
     window.location.hash === ADMIN_HASH ? 'admin' : 'home',
   )
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null)
+  const [selectedSeries, setSelectedSeries] = useState<Series | null>(null)
   // The movie in the player, which keeps going in a small window (mini) while browsing the catalog.
   const [playingMovie, setPlayingMovie] = useState<Movie | null>(null)
   const [mini, setMini] = useState(false)
@@ -143,7 +147,7 @@ export default function App() {
     if (closeTopLayer()) return
     if (joinOpen) setJoinOpen(false)
     else if (exitOpen) setExitOpen(false)
-    else if (view === 'player') setView('details')
+    else if (view === 'player') closePlayer()
     else if (view === 'admin') closeAdmin()
     else if (view === 'profile' || view === 'add-profile') setView('more')
     else if (view !== 'home') setView('home')
@@ -185,14 +189,22 @@ export default function App() {
     setView('player')
   }
 
-  const nextMovie = playingMovie ? nextInSaga(playingMovie.id) : null
+  const nextMovie = playingMovie ? (isEpisodeId(playingMovie.id) ? nextEpisode(playingMovie.id) : nextInSaga(playingMovie.id)) : null
+
+  const openSeries = (s: Series) => {
+    setSelectedSeries(s)
+    setView('series')
+  }
 
   // Al salir del reproductor se vuelve a la ficha (Continuar / Desde el principio), no al inicio.
   const closePlayer = () => {
-    if (playingMovie) setSelectedMovie(playingMovie)
+    // An episode goes back to its series' page.
+    const ep = playingMovie && findEpisode(playingMovie.id)
+    if (ep) setSelectedSeries(ep.series)
+    else if (playingMovie) setSelectedMovie(playingMovie)
     setPlayingMovie(null)
     setMini(false)
-    setView('details')
+    setView(ep ? 'series' : 'details')
   }
 
   // "Inicio" in the player: the movie keeps playing in a small window over the catalog.
@@ -261,8 +273,13 @@ export default function App() {
           selectedCategory={selectedCategory}
           onSelectCategory={setSelectedCategory}
           onOpenMore={() => setView('more')}
+          onOpenSeries={openSeries}
           lastOpenedId={selectedMovie?.id}
         />
+      )}
+
+      {view === 'series' && selectedSeries && (
+        <SeriesDetails series={selectedSeries} onBack={() => setView('home')} onPlay={(ep) => playMovie(ep)} onSignIn={() => setView('profile')} />
       )}
 
       {view === 'details' && selectedMovie && (

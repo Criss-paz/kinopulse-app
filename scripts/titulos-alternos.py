@@ -3,6 +3,7 @@
 
     python scripts/titulos-alternos.py            # solo dice cuántas encontraría
     python scripts/titulos-alternos.py --aplicar  # los guarda en el catálogo (campo "aka")
+    python scripts/titulos-alternos.py --aplicar --sin-tmdb   # solo los que ya dicen los lotes (al instante)
 
 Así, quien busca "Bad Moms Christmas" o "El gran desmadre" encuentra "La Navidad de las madres
 rebeldes". Solo llena las que aún no tienen "aka"; la búsqueda en TMDB usa el título de la búsqueda
@@ -13,7 +14,6 @@ import importlib.util
 import re
 import sys
 import unicodedata
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -29,11 +29,12 @@ def _abrir_con_paciencia(url):
     # TMDB responde 429 si se le pregunta muy seguido: se espera y se reintenta.
     for intento in range(6):
         try:
+            time.sleep(1.5)
             return _abrir_original(url)
         except urllib.error.HTTPError as e:
             if e.code != 429:
                 raise
-            time.sleep(5 * (intento + 1))
+            time.sleep(30 * (intento + 1))
     return _abrir_original(url)
 
 
@@ -98,19 +99,38 @@ def alternos(m):
 
 
 cat = lote.json.loads(lote.CATALOG_PATH.read_text(encoding="utf-8-sig"))
-faltan = [m for m in cat["movies"] if "aka" not in m and m.get("stream")]
-print(f"Sin títulos alternos: {len(faltan)}", flush=True)
+
+# 1) Sin red: el título en inglés con el que se buscó en el lote ya es un título alterno.
+del_lote = {}
+for m in cat["movies"]:
+    q = busqueda.get((m["title"], m["year"]))
+    if q and not q.lower().startswith("tmdb:") and norma(q) != norma(m["title"]) and norma(q) not in map(norma, m.get("aka", [])):
+        del_lote[m["id"]] = q
+print(f"Títulos en inglés sacados de los lotes: {len(del_lote)}", flush=True)
+if "--aplicar" in sys.argv and del_lote:
+    def mutar_lote(c):
+        for m in c["movies"]:
+            if m["id"] in del_lote:
+                m["aka"] = [*m.get("aka", []), del_lote[m["id"]]]
+    lote.save_catalog(mutar_lote)
+if "--sin-tmdb" in sys.argv:
+    sys.exit(0)
+
+# 2) TMDB (inglés y España), de a una consulta cada poco: TMDB corta a quien pregunta muy seguido.
+cat = lote.json.loads(lote.CATALOG_PATH.read_text(encoding="utf-8-sig"))
+faltan = [m for m in cat["movies"] if not m.get("akaTmdb") and m.get("stream")]
+print(f"Por revisar en TMDB: {len(faltan)}", flush=True)
 total = 0
-# De a poco y guardando cada tanda: TMDB limita las consultas y así una caída no pierde lo hecho.
-for i in range(0, len(faltan), 40):
-    with ThreadPoolExecutor(2) as ex:
-        encontrados = {k: v for k, v in ex.map(alternos, faltan[i:i + 40]) if v is not None}
-    total += len(encontrados)
-    print(f"  {min(i + 40, len(faltan))}/{len(faltan)}: {total} encontradas", flush=True)
-    if "--aplicar" in sys.argv and encontrados:
-        def mutar(c, encontrados=encontrados):
+for i in range(0, len(faltan), 20):
+    hechos = dict(map(alternos, faltan[i:i + 20]))
+    total += sum(1 for v in hechos.values() if v)
+    print(f"  {min(i + 20, len(faltan))}/{len(faltan)}: {total} con títulos nuevos", flush=True)
+    if "--aplicar" in sys.argv:
+        def mutar(c, hechos=hechos):
             for m in c["movies"]:
-                if m["id"] in encontrados and "aka" not in m:
-                    m["aka"] = encontrados[m["id"]]
+                if m["id"] in hechos and hechos[m["id"]] is not None:
+                    vistos = {norma(m["title"]), *map(norma, m.get("aka", []))}
+                    m["aka"] = [*m.get("aka", []), *[t for t in hechos[m["id"]] if norma(t) not in vistos]]
+                    m["akaTmdb"] = True
         lote.save_catalog(mutar)
-print(f"Listo: {total} con títulos alternos." + ("" if "--aplicar" in sys.argv else " (sin --aplicar no se guardó nada)"))
+print(f"Listo: {total} con títulos nuevos de TMDB." + ("" if "--aplicar" in sys.argv else " (sin --aplicar no se guardó nada)"))
