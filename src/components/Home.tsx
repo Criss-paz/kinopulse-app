@@ -8,7 +8,9 @@ import { categoryOrder, doomsdayPath, nextInSaga, sagaOf, similarTo } from '../l
 import { cachedRatings, ratingScore, refreshRatings } from '../lib/social'
 import { cachedProfile } from '../lib/account'
 import { focusFirst } from '../lib/spatial'
-import { cachedTop, refreshTop } from '../lib/stats'
+import { cachedTop, refreshTop, sendSuggestion, statsEnabled } from '../lib/stats'
+import { makeSearch } from '../lib/search'
+import { kidsMode } from '../lib/profiles'
 import { MovieCard, Row } from './Row'
 
 interface Props {
@@ -103,6 +105,46 @@ function heroPicks(): { picks: Movie[]; personal: boolean } {
     })
     .slice(0, HERO_COUNT)
   return { picks: picks.length ? picks : movies.slice(0, 1), personal: watched.length > 0 || liked.length > 0 }
+}
+
+// A search that didn't find the movie: instead of a dead end, a button to ask for it.
+function RequestMovie({ query, none, small = false }: { query: string; none: boolean; small?: boolean }) {
+  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
+  if (!statsEnabled() || kidsMode() || query.length < 2) {
+    return none ? <p className="py-12 text-center text-white/60">No encontramos «{query}» en el catálogo.</p> : null
+  }
+  const ask = async () => {
+    setState('sending')
+    setState((await sendSuggestion(query)) ? 'sent' : 'failed')
+  }
+  const button =
+    state === 'sent' ? (
+      <p className="font-medium text-pulse-cyan">¡Listo! Recibimos tu pedido de «{query}». La subiremos lo antes posible.</p>
+    ) : (
+      <button data-nav className={`kp-btn ${small ? 'kp-btn-sm' : 'kp-btn-primary'}`} onClick={ask} disabled={state === 'sending'}>
+        {state === 'sending' ? 'Enviando…' : `📩 Pedir «${query}»`}
+      </button>
+    )
+  if (small) {
+    return (
+      <div data-nav-group="request-movie" className="flex flex-wrap items-center gap-3 pt-6 text-white/60">
+        {state !== 'sent' && <span>¿No es la que buscabas?</span>}
+        {button}
+        {state === 'failed' && <span className="text-pulse-amber">No se pudo enviar. Revisa tu conexión.</span>}
+      </div>
+    )
+  }
+  return (
+    <div data-nav-group="request-movie" className="mx-auto my-6 flex max-w-xl flex-col items-center gap-4 rounded-2xl bg-white/5 p-6 text-center ring-1 ring-white/10">
+      <span className="text-4xl">🎬</span>
+      <p className="text-lg text-white">
+        {none ? <>Lo sentimos, «{query}» todavía no está en KinoPulse.</> : <>No encontramos una película llamada «{query}».</>}
+      </p>
+      {state !== 'sent' && <p className="text-white/60">Pídela y la subiremos lo antes posible.</p>}
+      {button}
+      {state === 'failed' && <p className="text-pulse-amber">No se pudo enviar. Revisa tu conexión o inténtalo más tarde (hay un límite de 5 pedidos por día).</p>}
+    </div>
+  )
 }
 
 export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, onSelectCategory, onOpenMore, lastOpenedId }: Props) {
@@ -212,12 +254,8 @@ export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, on
   const seen = (m: Movie) => library.seen[m.id] > 0
   const hidingSeen = hideSeen()
   const q = searchQuery.trim().toLowerCase()
-
-  const matchesSearch = (m: Movie) =>
-    !q ||
-    m.title.toLowerCase().includes(q) ||
-    m.synopsis.toLowerCase().includes(q) ||
-    String(m.year).includes(q)
+  const search = makeSearch(searchQuery)
+  const matchesSearch = (m: Movie) => search.score(m) > 0
 
   const continueWatching = movies
     .filter((m) => {
@@ -275,7 +313,11 @@ export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, on
     return catOk && matchesSearch(m) && YEARS[filters.year][1](m.year) && LENGTHS[filters.length][1](m.duration)
   })
   const filteredMovies = q !== '' || selectedCategory === MY_LIST ? matching : unseen(matching)
+  // Searching: the best matches first, unless another order was picked.
   if (compare) filteredMovies.sort(compare)
+  else if (search.active) filteredMovies.sort((a, b) => search.score(b) - search.score(a))
+  // Only a weak match (a word in a synopsis): the movie they typed is probably not here.
+  const onlyLoose = search.active && filteredMovies.length > 0 && filteredMovies.every((m) => search.score(m) < 10)
 
   const gridTitle =
     q !== ''
@@ -403,17 +445,21 @@ export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, on
                 </button>
               ))}
             </div>
+            {q !== '' && (filteredMovies.length === 0 || onlyLoose) && <RequestMovie key={q} query={searchQuery.trim()} none={filteredMovies.length === 0} />}
             {filteredMovies.length === 0 ? (
-              <p className="py-12 text-center text-white/60">
-                {selectedCategory === MY_LIST && !q && !filtering
-                  ? 'Tu lista está vacía. Abre una película y pulsa «Mi lista» para guardarla aquí.'
-                  : 'No se encontraron películas que coincidan con tu búsqueda.'}
-              </p>
+              q === '' && (
+                <p className="py-12 text-center text-white/60">
+                  {selectedCategory === MY_LIST && !filtering
+                    ? 'Tu lista está vacía. Abre una película y pulsa «Mi lista» para guardarla aquí.'
+                    : 'No se encontraron películas con estos filtros.'}
+                </p>
+              )
             ) : (
               <div data-nav-group="filtered-grid" className="flex flex-wrap gap-4 py-2 md:gap-6">
                 {filteredMovies.map((m) => renderCard(m))}
               </div>
             )}
+            {q !== '' && filteredMovies.length > 0 && !onlyLoose && <RequestMovie key={q} query={searchQuery.trim()} none={false} small />}
           </section>
         ) : (
           <>

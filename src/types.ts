@@ -25,6 +25,8 @@ export interface Movie {
   trailer?: string
   draft?: boolean
   legacyNotice?: boolean
+  /** Other titles it is known by (English, Spain), for the search (scripts/titulos-alternos.py). */
+  aka?: string[]
 }
 
 export interface Category {

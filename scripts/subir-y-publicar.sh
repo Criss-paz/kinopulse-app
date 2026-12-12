@@ -37,6 +37,8 @@ rm -f .pasada.tmp
 python scripts/subtitulos.py --aplicar > /dev/null 2>&1 && git add subs && git commit -q -m "chore(subtitulos): subtítulos de las películas nuevas" -m "Co-Authored-By: Claude <noreply@anthropic.com>" -- subs src/data/catalog.json
 # Tráileres de YouTube para la ficha (scripts/trailers.py): solo las que aún no tienen.
 python scripts/trailers.py --aplicar > /dev/null 2>&1
+# Títulos en inglés y de España para el buscador (scripts/titulos-alternos.py): solo las que aún no tienen.
+python scripts/titulos-alternos.py --aplicar > /dev/null 2>&1
 publicar
 git push -q origin HEAD && git push -q origin HEAD:main
 echo "=== Fin $(date '+%F %T') ==="
