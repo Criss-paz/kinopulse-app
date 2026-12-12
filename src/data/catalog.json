@@ -13640,6 +13640,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_601",
+      "title": "Pesadilla en la calle del infierno 3: Los guerreros del sueño",
+      "year": 1987,
+      "duration": 97,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Un grupo de jóvenes internados en un hospital psiquiátrico une sus habilidades dentro de los sueños, con la ayuda de Nancy Thompson, para enfrentarse a Freddy Krueger.",
+      "poster": "https://image.tmdb.org/t/p/w780/nT041ZZKpuEJ1LiJSjrAFsPxpj1.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/euXJlfeYSyrdkOoFQ9gtUG8OOhH.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_3a7c59b62d.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
