@@ -12550,6 +12550,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_595",
+      "title": "El llanero solitario",
+      "year": 2013,
+      "duration": 150,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "El guerrero comanche Toro cuenta cómo el abogado John Reid se convirtió en el legendario Llanero Solitario, un justiciero enmascarado del Viejo Oeste.",
+      "poster": "https://image.tmdb.org/t/p/w780/d3CDpP25e1sDluuvEbgnhl1Ovte.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/vHd8RTXTGFwexUC2Mj1HOgSy9J3.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a652cf6f23.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
