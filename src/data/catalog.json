@@ -12359,6 +12359,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_590",
+      "title": "Enfrentados: Marfil",
+      "year": 2026,
+      "duration": 105,
+      "category": "drama",
+      "rating": "+16",
+      "synopsis": "Marfil, la hija de un poderoso empresario español, vuelve a casa tras un secuestro del que la liberan sin explicación, y su padre contrata a Sebastian Moore como su guardaespaldas.",
+      "poster": "https://image.tmdb.org/t/p/w780/umlft1ztFbUcnHf960pXJocjpdv.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/i65y7cMae36K0giN0GRaMjAHUru.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6aad26b86d.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ]
 }
