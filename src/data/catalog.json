@@ -13790,6 +13790,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_611",
+      "title": "La era de hielo: Las aventuras de Buck",
+      "year": 2022,
+      "duration": 81,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Las zarigüeyas Crash y Eddie buscan un hogar propio y terminan en un mundo subterráneo de dinosaurios, donde se reencuentran con Buck, el aventurero comadreja.",
+      "poster": "https://image.tmdb.org/t/p/w780/wdiMAU3KgGlomdTYhqtNn3Uulfs.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/qw02SUqrrdTjAOPCFJBPyKaVf4z.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_332b13a6a9.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
