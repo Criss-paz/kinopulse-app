@@ -13624,7 +13624,14 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_620bcda4f1.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_599.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_600",
@@ -13639,7 +13646,14 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_e92d62008e.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_600.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_601",
@@ -13654,7 +13668,14 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_3a7c59b62d.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_601.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_602",
@@ -13669,7 +13690,14 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_38147aadbd.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_602.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_603",
@@ -13684,7 +13712,14 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_94c6af2a7c.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_603.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_604",
@@ -13699,7 +13734,20 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1edf3a16fe.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es-forzados",
+          "label": "Español (solo otros idiomas)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_604.forzados.vtt",
+          "default": true
+        },
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_604.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_605",
@@ -13714,7 +13762,14 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_996b6c0ee1.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_605.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_606",
@@ -13729,7 +13784,14 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_d493568768.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_606.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_607",
@@ -13744,7 +13806,14 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_bbf405bd30.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_607.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_608",
@@ -13759,7 +13828,14 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a437e5f5c5.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_608.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_609",
@@ -13774,7 +13850,14 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4358e2004d.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_609.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_610",
@@ -13789,7 +13872,14 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_fb53ead91d.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_610.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_611",
@@ -13834,7 +13924,14 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_76ec4a2569.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_613.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_614",
@@ -13849,7 +13946,14 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b3ce45c55e.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_614.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_615",
@@ -13864,7 +13968,14 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_655b9f8dec.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_615.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_616",
@@ -13879,7 +13990,14 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_07ac566b32.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_616.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_617",
@@ -13894,7 +14012,14 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4cf5bee4b0.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_617.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_618",
@@ -13909,7 +14034,36 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f3d490f8c2.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_618.es.vtt"
+        }
+      ]
+    },
+    {
+      "id": "kp_619",
+      "title": "Zoolander",
+      "year": 2001,
+      "duration": 90,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Derek Zoolander, un modelo masculino tan famoso como poco inteligente, es manipulado por la industria de la moda para asesinar al primer ministro de Malasia.",
+      "poster": "https://image.tmdb.org/t/p/w780/pOtJyjyCjhOcfBnQG8vIZ6Q2y2A.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/lIyyiBOuyokL82rPEDcZaMKleA3.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_d923355275.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_619.es.vtt"
+        }
+      ]
     }
   ],
   "series": [
