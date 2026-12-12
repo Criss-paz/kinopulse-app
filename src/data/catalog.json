@@ -13760,6 +13760,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_609",
+      "title": "La era de hielo 4",
+      "year": 2012,
+      "duration": 88,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Un cataclismo continental separa a Manny de su familia, y la manada se embarca en una aventura en alta mar enfrentando a un pirata simio.",
+      "poster": "https://image.tmdb.org/t/p/w780/anoTw49j2tZrZYPUyZRaV6s8fKd.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/scLQDnf1m2AqEEQSjAEdMRD6K9I.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4358e2004d.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
