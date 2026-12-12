@@ -13670,6 +13670,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_603",
+      "title": "La nueva pesadilla de Wes Craven",
+      "year": 1994,
+      "duration": 112,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Diez años después de la primera película, la actriz Heather Langenkamp descubre que Freddy Krueger ha cruzado de la ficción a la realidad y amenaza a su hijo.",
+      "poster": "https://image.tmdb.org/t/p/w780/sLLYfNEruiG8OTdF4MOKHfU7udi.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/kolwCcefajS4OrNKfXsEBmQoor4.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_94c6af2a7c.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
