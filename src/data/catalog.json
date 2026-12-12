@@ -12549,7 +12549,14 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_bcd79b44df.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_594.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_595",
@@ -12564,7 +12571,14 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a652cf6f23.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_595.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_596",
@@ -12579,7 +12593,14 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b0775e45c4.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_596.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_597",
@@ -12594,7 +12615,36 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_dd5185031b.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_597.es.vtt"
+        }
+      ]
+    },
+    {
+      "id": "kp_598",
+      "title": "Elysium",
+      "year": 2013,
+      "duration": 110,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "En 2154, los ricos viven en una estación espacial de lujo mientras el resto sobrevive en una Tierra arruinada; un obrero desesperado acepta una misión para llegar hasta allí.",
+      "poster": "https://image.tmdb.org/t/p/w780/aRjuJuPXHtVs6YegfeeQWXGRs1E.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/oo9GyiNKvR4CU1etuYl081UJ1LE.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_7af77393da.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_598.es.vtt"
+        }
+      ]
     }
   ]
 }
