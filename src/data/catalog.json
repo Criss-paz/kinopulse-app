@@ -13610,6 +13610,21 @@
         }
       ],
       "trailer": "R7OtL8N-t08"
+    },
+    {
+      "id": "kp_599",
+      "title": "Pesadilla en la calle del infierno",
+      "year": 1984,
+      "duration": 91,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Un grupo de adolescentes de Springwood descubre que todos sueñan con el mismo hombre de rostro quemado y guante con navajas: Freddy Krueger, que los mata en sus sueños.",
+      "poster": "https://image.tmdb.org/t/p/w780/hQ6Sgwed7S5Xr7EhSwMTUZkSoem.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/nzSjTiecdosBfwMGAdpt9CxltCI.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_620bcda4f1.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
