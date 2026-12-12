@@ -13715,6 +13715,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_606",
+      "title": "Hombres de negro",
+      "year": 1997,
+      "duration": 98,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "Un policía de Nueva York es reclutado por una agencia secreta que vigila a los extraterrestres que viven en la Tierra, y junto al agente K debe impedir que un insecto alienígena destruya el planeta.",
+      "poster": "https://image.tmdb.org/t/p/w780/gkcT1QmvspJ34rKgFUvv0ho0VrD.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/aJMhYOP80cVBtq5ku3uyqASF3Ol.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_d493568768.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
