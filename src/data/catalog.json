@@ -13625,6 +13625,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_600",
+      "title": "Pesadilla en la calle del infierno 2: La venganza de Freddy",
+      "year": 1985,
+      "duration": 86,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Una familia se muda a la antigua casa de Nancy Thompson, y su hijo adolescente empieza a tener pesadillas en las que Freddy Krueger intenta usar su cuerpo para volver al mundo real.",
+      "poster": "https://image.tmdb.org/t/p/w780/biokhQh3MSqBozc47Tl2jYcM0TI.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/8cxB1CiiODiWFayDPxLsAeviZvc.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_e92d62008e.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
