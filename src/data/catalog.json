@@ -14145,6 +14145,21 @@
         }
       ],
       "trailer": "AdMNu_slRWg"
+    },
+    {
+      "id": "kp_620",
+      "title": "La era de hielo",
+      "year": 2002,
+      "duration": 81,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Un mamut gruñón, un perezoso charlatán y un tigre dientes de sable se unen para devolver a un bebé humano con su familia en plena era glacial.",
+      "poster": "https://image.tmdb.org/t/p/w780/j52ufQ4Y5QIESpCdgSN3MVNvZOK.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/tyVAGH1vw9JDgxPyTUQPn91nIYc.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_41c16d5a93.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
