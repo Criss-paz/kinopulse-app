@@ -14527,6 +14527,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a4d52ae23c.mp4",
               "type": "mp4",
               "synopsis": "Rick y Morty viajan dentro de la batería del coche, donde Morty descubre que Rick ha creado un universo con vida solo para producir energía. Mientras, Summer queda encerrada en el coche con el intrincado sistema de seguridad de Rick que debe !Mantener a Summer a salvo!."
+            },
+            {
+              "n": 9,
+              "title": "El día de la purga",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a0e4f05102.mp4",
+              "type": "mp4",
+              "synopsis": "Rick y Morty llegan a un planeta donde hay existe la purga, mientras Jerry y Summer trabajan en su relación padre-hija."
             }
           ]
         }
