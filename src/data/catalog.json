@@ -14922,6 +14922,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1950b39f00.mp4",
               "type": "mp4",
               "synopsis": "Rick y Morty tienen que evolucionar, bro."
+            },
+            {
+              "n": 8,
+              "title": "Rickuiem Mort un sueño",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_9a450a488d.mp4",
+              "type": "mp4",
+              "synopsis": "Estate quieto, bro. Te hará ser agradable, bro."
             }
           ]
         }
