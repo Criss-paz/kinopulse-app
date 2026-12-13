@@ -14537,6 +14537,19 @@
               "synopsis": "Rick y Morty llegan a un planeta donde hay existe la purga, mientras Jerry y Summer trabajan en su relación padre-hija."
             }
           ]
+        },
+        {
+          "n": 3,
+          "episodes": [
+            {
+              "n": 10,
+              "title": "Dia de Rick y Morty",
+              "duration": 23,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_76efdd430e.mp4",
+              "type": "mp4",
+              "synopsis": "El presidente necesita ayuda de Rick y Morty y hay una confrontación. Beth empieza a sospechar que es un clon."
+            }
+          ]
         }
       ]
     }
