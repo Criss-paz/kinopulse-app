@@ -14728,6 +14728,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_958fe62f41.mp4",
               "type": "mp4",
               "synopsis": "Rick y la psicóloga Wong ayudan al presidente con una invasión (de amor) en Virginia, donde un viejo reencuentro genera en Rick un malestar emocional."
+            },
+            {
+              "n": 4,
+              "title": "Es Amorte",
+              "duration": 23,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_297beac8e3.mp4",
+              "type": "mp4",
+              "synopsis": "Los espaguetis de Rick causan la intriga en Morty, al grado de encontrar su receta secreta."
             }
           ]
         }
