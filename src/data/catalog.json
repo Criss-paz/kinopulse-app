@@ -14598,6 +14598,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_270bfc34e1.mp4",
               "type": "mp4",
               "synopsis": "Los Smiths sospechan que están siendo cazados. Pero ¿quién es real y quién no?"
+            },
+            {
+              "n": 4,
+              "title": "Día de la Rickdependencia",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_612a460888.mp4",
+              "type": "mp4",
+              "synopsis": "Un experimento fallido de Rick provoca la creación de monstruos en toda la ciudad."
             }
           ]
         }
