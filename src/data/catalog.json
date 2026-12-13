@@ -15256,6 +15256,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6d2d16f176.mp4",
               "type": "mp4",
               "synopsis": "Vi se entera de algo sorprendente al despertar. Un inquietante reencuentro no es lo que parece. Caitlyn revela el origen del Brillo."
+            },
+            {
+              "n": 6,
+              "title": "El mensaje oculto en el patrón",
+              "duration": 39,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a53d3d7fae.mp4",
+              "type": "mp4",
+              "synopsis": "La recuperación viene acompañada de un rostro conocido..., en un lugar poco familiar. Una traición sorprendente podría cambiar muchísimas vidas."
             }
           ]
         }
