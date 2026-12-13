@@ -14675,6 +14675,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_9e40f3a9db.mp4",
               "type": "mp4",
               "synopsis": "Rick y Morty se encuentran confundidos. Recuerdan algunas de sus aventuras juntos, lo que les lleva a un enfrentamiento con un viejo enemigo."
+            },
+            {
+              "n": 8,
+              "title": "Analízame",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_976edfd327.mp4",
+              "type": "mp4",
+              "synopsis": "Cada vez aparecen más personajes divertidos y aleatorios. Rick está agotado de tener que lidiar con ellos. ¿Qué significa esto para él?"
             }
           ]
         }
