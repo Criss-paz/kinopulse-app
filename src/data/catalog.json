@@ -14699,6 +14699,14 @@
           "n": 4,
           "episodes": [
             {
+              "n": 1,
+              "title": "Aprovechando el mortymento: Vive, muere, Rickpeat",
+              "duration": 23,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_9cf2bf6ecb.mp4",
+              "type": "mp4",
+              "synopsis": "Después de un desayuno familiar, Rick le pide a Morty que l acompañe a Forbodulon Prime para buscar \"cristales de muerte\" y Morty no los puede manejar."
+            },
+            {
               "n": 3,
               "title": "Una pandilla para el patético de Morty",
               "duration": 23,
