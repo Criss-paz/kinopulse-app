@@ -14906,6 +14906,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0a9c8aa5ed.mp4",
               "type": "mp4",
               "synopsis": "El mejor amigo del hombre, hermano."
+            },
+            {
+              "n": 6,
+              "title": "Erickerhead",
+              "duration": 23,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_8f1452ed4e.mp4",
+              "type": "mp4",
+              "synopsis": "El estómago de Rick está fatal, hermano. ¡Pero aquí puedes comer y beber todo lo que quieras, broh!"
             }
           ]
         }
