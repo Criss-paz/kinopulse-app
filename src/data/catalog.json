@@ -14421,6 +14421,31 @@
           ]
         }
       ]
+    },
+    {
+      "id": "kps_002",
+      "title": "Rick y Morty",
+      "year": 2013,
+      "category": "animacion",
+      "rating": "+16",
+      "synopsis": "Rick Sánchez, un científico genial, alcohólico y sin escrúpulos, arrastra a su nieto Morty a peligrosas aventuras por otros planetas y dimensiones, mientras la familia Smith intenta sobrevivir a las consecuencias.",
+      "poster": "https://static.tvmaze.com/uploads/images/original_untouched/626/1566363.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/iFOkrSrJRwE27PwbyQeYLlMJXzw.jpg",
+      "seasons": [
+        {
+          "n": 1,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Buscando las semillas",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_87f727b4b0.mp4",
+              "type": "mp4",
+              "synopsis": "Rick lleva a Morty a otra dimensión donde encuentran semillas de Mega Árbol; mientras tanto, Jerry y Beth discuten acerca de la influencia de Rick sobre su hijo."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
