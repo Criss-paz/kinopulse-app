@@ -14466,6 +14466,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_82d1753784.mp4",
               "type": "mp4",
               "synopsis": "Extraterrestres envían a Rick, Morty y a Jerry a una realidad alterna, donde Rick intenta salvarlos mientras el distraído Jerry promueve un eslogan para vender manzanas."
+            },
+            {
+              "n": 5,
+              "title": "Meeseeks destructores",
+              "duration": 21,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_d4ce21fe5e.mp4",
+              "type": "mp4",
+              "synopsis": "Morty está cansado de las locuras de Rick, así que propone una aventura supuestamente más tranquila. Jerry conjura a una extraña criatura para ayudarlo en el golf."
             }
           ]
         }
