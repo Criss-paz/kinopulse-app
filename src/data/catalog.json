@@ -15182,6 +15182,31 @@
           ]
         }
       ]
+    },
+    {
+      "id": "kps_003",
+      "title": "Arcane",
+      "year": 2021,
+      "category": "animacion",
+      "rating": "+16",
+      "synopsis": "En medio del conflicto entre la próspera ciudad de Piltover y la oprimida ciudad subterránea de Zaun, las hermanas Vi y Powder terminan en bandos opuestos de una guerra entre tecnologías mágicas y convicciones irreconciliables.",
+      "poster": "https://image.tmdb.org/t/p/w780/87C0wecB8bHb1PsrKBI4kJiEkgV.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/5cvnxEHT3e39DvT6ARw4GNCFrB0.jpg",
+      "seasons": [
+        {
+          "n": 1,
+          "episodes": [
+            {
+              "n": 7,
+              "title": "El pequeño salvador",
+              "duration": 40,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_3f00d298e2.mp4",
+              "type": "mp4",
+              "synopsis": "Tras reunirse con un aliado en las calles de Zaun, Caitlyn y Vi se ven las caras con una enemiga común durante una frenética pelea. Viktor toma una dura decisión."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
