@@ -14506,6 +14506,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a10d73d17f.mp4",
               "type": "mp4",
               "synopsis": "Rick intenta disfrutar de su desayuno, pero un grupo de Ricks alternativos lo secuestra y lo juzga por crímenes contra los Ricks."
+            },
+            {
+              "n": 11,
+              "title": "Es hora de la fiesta",
+              "duration": 23,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6d059722d4.mp4",
+              "type": "mp4",
+              "synopsis": "Jerry y Beth salen para participar en la recreación del hundimiento del Titanic, Rick y Summer hacen una fiesta que se sale de control."
             }
           ]
         }
