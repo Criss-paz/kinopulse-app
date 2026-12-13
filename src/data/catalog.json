@@ -14768,6 +14768,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_90b90f2c74.mp4",
               "type": "mp4",
               "synopsis": "La matemática es difícil. Pero salvar el universo lo es aún más."
+            },
+            {
+              "n": 9,
+              "title": "Mort: Ragnarick",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_068f26eacb.mp4",
+              "type": "mp4",
+              "synopsis": "Rick persigue el infinito y Morty trata de ayudarlo."
             }
           ]
         }
