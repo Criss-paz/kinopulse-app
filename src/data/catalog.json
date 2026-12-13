@@ -14529,6 +14529,14 @@
           "n": 2,
           "episodes": [
             {
+              "n": 1,
+              "title": "Rupturas en el tiempo",
+              "duration": 23,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_e1681a0b6d.mp4",
+              "type": "mp4",
+              "synopsis": "Rick, Morty y Summer están en problemas cuando el tiempo se fractura por un bucle de re-alimentación dividiendo la realidad en más de una imposibilidad, mientras Beth y Jerry  llegan a extremos para salvar a un reno que atropellaron."
+            },
+            {
               "n": 6,
               "title": "Los Ricks deben estar locos",
               "duration": 22,
