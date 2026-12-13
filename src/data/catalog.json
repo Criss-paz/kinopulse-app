@@ -14739,6 +14739,14 @@
               "synopsis": "Rick y Morty se ven enredados en una guerra de serpientes después de que una muerde a Morty. Jerry intenta comprobar que puede colgar luces navideñas sin morir."
             },
             {
+              "n": 6,
+              "title": "Un tren de antologías",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_01a134c568.mp4",
+              "type": "mp4",
+              "synopsis": "Rick y Morty quedan atrapados en un recurso narrativo con la forma de un tren lleno de pasajeros contando historias sobre Rick... y de alguna manera tiene que detenerlo."
+            },
+            {
               "n": 7,
               "title": "Alienígenas",
               "duration": 21,
