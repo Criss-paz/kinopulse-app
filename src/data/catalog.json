@@ -14537,6 +14537,14 @@
               "synopsis": "Rick, Morty y Summer están en problemas cuando el tiempo se fractura por un bucle de re-alimentación dividiendo la realidad en más de una imposibilidad, mientras Beth y Jerry  llegan a extremos para salvar a un reno que atropellaron."
             },
             {
+              "n": 2,
+              "title": "Morty escapa en la noche",
+              "duration": 23,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_3b1018b9a9.mp4",
+              "type": "mp4",
+              "synopsis": "Rick le enseña a Morty a conducir mientras deja a Jerry en una conocida guardería hecha especialmente para él. La conciencia de Morty le lleva a perseguir a un asesino en vez de pasar la tarde gastando 3000 flerbos en Puntos Y Fichas."
+            },
+            {
               "n": 6,
               "title": "Los Ricks deben estar locos",
               "duration": 22,
