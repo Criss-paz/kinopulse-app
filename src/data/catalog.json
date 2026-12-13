@@ -14516,6 +14516,19 @@
               "synopsis": "Jerry y Beth salen para participar en la recreación del hundimiento del Titanic, Rick y Summer hacen una fiesta que se sale de control."
             }
           ]
+        },
+        {
+          "n": 2,
+          "episodes": [
+            {
+              "n": 6,
+              "title": "Los Ricks deben estar locos",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a4d52ae23c.mp4",
+              "type": "mp4",
+              "synopsis": "Rick y Morty viajan dentro de la batería del coche, donde Morty descubre que Rick ha creado un universo con vida solo para producir energía. Mientras, Summer queda encerrada en el coche con el intrincado sistema de seguridad de Rick que debe !Mantener a Summer a salvo!."
+            }
+          ]
         }
       ]
     }
