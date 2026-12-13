@@ -15232,6 +15232,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1ed6dd52af.mp4",
               "type": "mp4",
               "synopsis": "Piltóver está lista para pelear, mientras el distrito subterráneo evalúa sus opciones. Jinx se mantiene al margen y planea su próxima jugada. Una conversación clave tiene lugar."
+            },
+            {
+              "n": 3,
+              "title": "Por fin pudiste pronunciar mi nombre",
+              "duration": 40,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_bb609f19e9.mp4",
+              "type": "mp4",
+              "synopsis": "Caitlyn redobla sus esfuerzos de encontrar a Jinx, y Ambessa acepta una fatídica reunión. Cambios en Zaun revelan un descubrimiento impactante."
             }
           ]
         }
