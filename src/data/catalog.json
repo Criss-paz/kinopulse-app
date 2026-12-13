@@ -14816,6 +14816,14 @@
               "synopsis": "Summer y Morty roban la nave de Rick para imprecionar al chico nuevo de la escuela. Rick y Jerry tienen una noche de hombres (del infierno)."
             },
             {
+              "n": 6,
+              "title": "El increible día de Explota-acción de Gracias",
+              "duration": 24,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_fef1ec23f2.mp4",
+              "type": "mp4",
+              "synopsis": "El día de Acción de Gracias, Rick y Morty necesitan obtener un indulto presidencial."
+            },
+            {
               "n": 7,
               "title": "Gotron Jerrysis Rickvangelion",
               "duration": 22,
