@@ -14606,6 +14606,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_612a460888.mp4",
               "type": "mp4",
               "synopsis": "Un experimento fallido de Rick provoca la creación de monstruos en toda la ciudad."
+            },
+            {
+              "n": 7,
+              "title": "Gotron Jerrysis Rickvangelion",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_53b45108d8.mp4",
+              "type": "mp4",
+              "synopsis": "Summer alienta la adicción de Rick por coleccionar robots gigantes que pueden combinarse entre si, y la familia se vuelve LA FAMILIA."
             }
           ]
         }
