@@ -14776,6 +14776,14 @@
           "n": 5,
           "episodes": [
             {
+              "n": 1,
+              "title": "Mi cena con Andre a la Morty",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_3c61bbc835.mp4",
+              "type": "mp4",
+              "synopsis": "Rick tiene un invitado especial para la cena, mientras que Morty trata de traer el vino"
+            },
+            {
               "n": 2,
               "title": "Mortyplicidad",
               "duration": 22,
