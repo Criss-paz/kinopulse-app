@@ -14450,6 +14450,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_006d0258f5.mp4",
               "type": "mp4",
               "synopsis": "Rick diseña un aparato para que Snuffles sea más inteligente, pero resulta mal. Rick y Morty invaden los sueños del profesor de matemáticas de Morty."
+            },
+            {
+              "n": 3,
+              "title": "Parque anatómico",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_9773d520aa.mp4",
+              "type": "mp4",
+              "synopsis": "Morty aparece en un extraño parque temático de enfermedades infecciosas y ubicado en el interior de un vagabundo. Los padres de Jerry presentan a su amante compartido."
             }
           ]
         }
