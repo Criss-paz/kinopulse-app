@@ -14249,6 +14249,21 @@
       "aka": [
         "Chronicle"
       ]
+    },
+    {
+      "id": "kp_624",
+      "title": "La mujer de las sombras",
+      "year": 2025,
+      "duration": 88,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Una madre viuda y sus dos hijos, aislados en su granja tras un accidente, ven aparecer en el jardín a una misteriosa mujer cubierta con un velo negro que no se va y parece acercarse cada vez más.",
+      "poster": "https://image.tmdb.org/t/p/w780/7EqXQpRpDLJA09ufah6Vsr487WW.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/3lEV4CoKoeT2cZ4fbKEJugZcw6Z.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_251d4dad75.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
