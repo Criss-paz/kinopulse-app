@@ -15203,6 +15203,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_3f00d298e2.mp4",
               "type": "mp4",
               "synopsis": "Tras reunirse con un aliado en las calles de Zaun, Caitlyn y Vi se ven las caras con una enemiga común durante una frenética pelea. Viktor toma una dura decisión."
+            },
+            {
+              "n": 8,
+              "title": "Aceite y agua",
+              "duration": 40,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_9e4740a151.mp4",
+              "type": "mp4",
+              "synopsis": "La heredera desterrada Mel y su madre, de visita, intercambian tácticas de combate. Caitlyn y Vi forjan una inesperada alianza. Jinx se somete a un cambio impactante."
             }
           ]
         }
