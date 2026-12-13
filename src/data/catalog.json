@@ -14882,6 +14882,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_495b03b601.mp4",
               "type": "mp4",
               "synopsis": "¡Intenta ser Rick todo el tiempo, hermano!"
+            },
+            {
+              "n": 3,
+              "title": "Rick-Fusion",
+              "duration": 23,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_57326b863a.mp4",
+              "type": "mp4",
+              "synopsis": "No has vivido de verdad hasta que no te has hecho con el pecho en Trader Joe's, colega."
             }
           ]
         }
