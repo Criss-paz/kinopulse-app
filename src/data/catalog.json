@@ -14160,6 +14160,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_621",
+      "title": "La era de hielo 2",
+      "year": 2006,
+      "duration": 91,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "El hielo se está derritiendo y el valle está a punto de inundarse: Manny, Sid y Diego deben guiar a todos los animales a un lugar seguro, mientras Manny busca saber si es el último mamut.",
+      "poster": "https://image.tmdb.org/t/p/w780/gs84R3mH9dUz56jvE6KcosRSNub.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/o1jr0UqVjxIZ1JnFzuVLN4ulWey.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_5ceacd9f0b.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
