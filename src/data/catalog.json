@@ -14701,6 +14701,19 @@
               "synopsis": "Morty siempre ha querido cierto regalo para Navidad, pero nunca lo consigue..."
             }
           ]
+        },
+        {
+          "n": 7,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "La Nueva Vida del Señor Pantalones de Popo",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_8b3b0b83ec.mp4",
+              "type": "mp4",
+              "synopsis": "Rick y sus amigos ayudan al Señor Pantalones de Popo a despejarse, teniendo una noche salvaje."
+            }
+          ]
         }
       ]
     }
