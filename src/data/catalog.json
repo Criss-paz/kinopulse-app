@@ -14622,6 +14622,14 @@
               "synopsis": "Summer y Morty viajan a otra dimensión para localizar a Rick y encuentran a un montón de ellos. Rick tiene antojo de una salsa muy especifica para su pollo."
             },
             {
+              "n": 2,
+              "title": "Rickusando la piedra",
+              "duration": 23,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_00bfac9ec1.mp4",
+              "type": "mp4",
+              "synopsis": "Con todo el caos que hay en su casa, Rick, Morty y Summer viajan a un mundo post-apocalíptico para lidiar con ciertos asuntos personales (violentamente)"
+            },
+            {
               "n": 10,
               "title": "Dia de Rick y Morty",
               "duration": 23,
