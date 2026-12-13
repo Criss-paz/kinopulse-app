@@ -14874,6 +14874,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_d4d48f2eef.mp4",
               "type": "mp4",
               "synopsis": "Rick se siente solo, amigo. A Morty le preocupan las aventuras amorosas."
+            },
+            {
+              "n": 2,
+              "title": "Ricks días, siete noches",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_495b03b601.mp4",
+              "type": "mp4",
+              "synopsis": "¡Intenta ser Rick todo el tiempo, hermano!"
             }
           ]
         }
