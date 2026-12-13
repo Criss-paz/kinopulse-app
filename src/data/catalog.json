@@ -14587,6 +14587,19 @@
               "synopsis": "Dos Beths, un incinerador de planetas y algunos rostros del pasado obligan a Rick y a la familia a recrear un fragmento de Star Wars."
             }
           ]
+        },
+        {
+          "n": 5,
+          "episodes": [
+            {
+              "n": 2,
+              "title": "Mortyplicidad",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_270bfc34e1.mp4",
+              "type": "mp4",
+              "synopsis": "Los Smiths sospechan que están siendo cazados. Pero ¿quién es real y quién no?"
+            }
+          ]
         }
       ]
     }
