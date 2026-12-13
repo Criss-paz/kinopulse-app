@@ -14863,6 +14863,19 @@
               "synopsis": "Summer y Rick salen a cenar; Morty reencuentra a alguien de su pasado."
             }
           ]
+        },
+        {
+          "n": 9,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Loco por Morty",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_d4d48f2eef.mp4",
+              "type": "mp4",
+              "synopsis": "Rick se siente solo, amigo. A Morty le preocupan las aventuras amorosas."
+            }
+          ]
         }
       ]
     }
