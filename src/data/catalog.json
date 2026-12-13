@@ -14720,6 +14720,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_54e371a39f.mp4",
               "type": "mp4",
               "synopsis": "Después de un accidente en la cochera, Rick y Jerry intercambian mentes y las cosas se ponen agitadas cuando ambos se convierten en la mitad el uno del otro, especialmente cuando hay bandas criminales involucradas."
+            },
+            {
+              "n": 3,
+              "title": "Air Force Wong",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_958fe62f41.mp4",
+              "type": "mp4",
+              "synopsis": "Rick y la psicóloga Wong ayudan al presidente con una invasión (de amor) en Virginia, donde un viejo reencuentro genera en Rick un malestar emocional."
             }
           ]
         }
