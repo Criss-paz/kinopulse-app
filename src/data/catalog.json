@@ -14635,6 +14635,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0779fb01f4.mp4",
               "type": "mp4",
               "synopsis": "¡Están de vuelta, nena! Los Smith se enfrentan a las consecuencias de la última temporada, y Rick y Morty se quedan varados en el espacio flotando entre los restos de la ciudadela."
+            },
+            {
+              "n": 3,
+              "title": "Instinto Béthico",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_876ff9436d.mp4",
+              "type": "mp4",
+              "synopsis": "Summer y Morty se encierran en su nueva consola de videojuegos ultrarrealista."
             }
           ]
         }
