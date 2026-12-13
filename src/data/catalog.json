@@ -14159,7 +14159,14 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_41c16d5a93.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_620.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_621",
@@ -14174,7 +14181,14 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_5ceacd9f0b.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_621.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_622",
@@ -14189,7 +14203,36 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4e71a4b98e.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_622.es.vtt"
+        }
+      ]
+    },
+    {
+      "id": "kp_623",
+      "title": "Poder sin límites",
+      "year": 2012,
+      "duration": 90,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "Tres estudiantes de secundaria adquieren poderes telequinéticos tras un extraño hallazgo, y lo que empieza como un juego se vuelve peligroso cuando uno de ellos pierde el control.",
+      "poster": "https://image.tmdb.org/t/p/w780/9GioqrMkkk9A694UhYz8iMo2eJV.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/rgNzvSagnlc32TuMEBa529QFIig.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0817c90b22.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_623.es.vtt"
+        }
+      ]
     }
   ],
   "series": [
