@@ -14498,6 +14498,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_401fc8d7ee.mp4",
               "type": "mp4",
               "synopsis": "Aburrido de la televisión, Rick instala una señal de cable que percibe series de otras dimensiones. Todos usan gafas para ver a sus yos alternativos."
+            },
+            {
+              "n": 10,
+              "title": "Encuentros cercanos a lo Rick",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a10d73d17f.mp4",
+              "type": "mp4",
+              "synopsis": "Rick intenta disfrutar de su desayuno, pero un grupo de Ricks alternativos lo secuestra y lo juzga por crímenes contra los Ricks."
             }
           ]
         }
