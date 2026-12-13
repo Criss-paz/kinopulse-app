@@ -14776,6 +14776,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_068f26eacb.mp4",
               "type": "mp4",
               "synopsis": "Rick persigue el infinito y Morty trata de ayudarlo."
+            },
+            {
+              "n": 10,
+              "title": "No temas Mort",
+              "duration": 23,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1716e652f9.mp4",
+              "type": "mp4",
+              "synopsis": "Rick y Morty, exhaustos, salen en busca de emociones espeluznantes."
             }
           ]
         }
