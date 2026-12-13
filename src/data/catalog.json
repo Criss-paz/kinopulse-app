@@ -14624,6 +14624,19 @@
               "synopsis": "Rick intenta salvar a un apreciado amigo."
             }
           ]
+        },
+        {
+          "n": 6,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Solaricks",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0779fb01f4.mp4",
+              "type": "mp4",
+              "synopsis": "¡Están de vuelta, nena! Los Smith se enfrentan a las consecuencias de la última temporada, y Rick y Morty se quedan varados en el espacio flotando entre los restos de la ciudadela."
+            }
+          ]
         }
       ]
     }
