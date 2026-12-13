@@ -14667,6 +14667,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_066c610956.mp4",
               "type": "mp4",
               "synopsis": "De repente, los antiguos gobernantes de la Tierra regresan. Hacen un gran alegato para cambiar el funcionamiento de la sociedad, pero Rick no lo va a tolerar."
+            },
+            {
+              "n": 7,
+              "title": "La Meta Naricktiva",
+              "duration": 21,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_9e40f3a9db.mp4",
+              "type": "mp4",
+              "synopsis": "Rick y Morty se encuentran confundidos. Recuerdan algunas de sus aventuras juntos, lo que les lleva a un enfrentamiento con un viejo enemigo."
             }
           ]
         }
