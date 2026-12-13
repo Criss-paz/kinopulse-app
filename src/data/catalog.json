@@ -14712,6 +14712,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_8b3b0b83ec.mp4",
               "type": "mp4",
               "synopsis": "Rick y sus amigos ayudan al Señor Pantalones de Popo a despejarse, teniendo una noche salvaje."
+            },
+            {
+              "n": 2,
+              "title": "Juego de Jerrycky",
+              "duration": 23,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_54e371a39f.mp4",
+              "type": "mp4",
+              "synopsis": "Después de un accidente en la cochera, Rick y Jerry intercambian mentes y las cosas se ponen agitadas cuando ambos se convierten en la mitad el uno del otro, especialmente cuando hay bandas criminales involucradas."
             }
           ]
         }
