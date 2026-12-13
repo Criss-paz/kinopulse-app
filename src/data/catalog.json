@@ -14853,6 +14853,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_59a81b22ad.mp4",
               "type": "mp4",
               "synopsis": "Jerry hace un amigo tan desempleado como él."
+            },
+            {
+              "n": 9,
+              "title": "Morty Daddy",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c680cf21bf.mp4",
+              "type": "mp4",
+              "synopsis": "Summer y Rick salen a cenar; Morty reencuentra a alguien de su pasado."
             }
           ]
         }
