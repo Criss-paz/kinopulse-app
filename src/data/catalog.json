@@ -14659,6 +14659,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_106c81cee2.mp4",
               "type": "mp4",
               "synopsis": "Los Smith cenan en su restaurante chino favorito y leen sus galletas de la fortuna en voz alta. Algo bastante normal, hasta que Jerry lee la suya."
+            },
+            {
+              "n": 6,
+              "title": "Mundo JuRícksico",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_066c610956.mp4",
+              "type": "mp4",
+              "synopsis": "De repente, los antiguos gobernantes de la Tierra regresan. Hacen un gran alegato para cambiar el funcionamiento de la sociedad, pero Rick no lo va a tolerar."
             }
           ]
         }
