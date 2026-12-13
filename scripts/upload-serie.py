@@ -170,6 +170,16 @@ def main():
         if ya:
             print(f"[T{t}:E{e}] ya está. Saltando...")
             continue
+        # Un archivo que se sigue copiando a la carpeta se deja para la próxima pasada.
+        # (Windows guarda la fecha original al copiar: además se mira si alguien lo tiene abierto para escribir.)
+        try:
+            with open(path, "r+b"):
+                ocupado = False
+        except OSError:
+            ocupado = True
+        if ocupado or time.time() - path.stat().st_mtime < 180:
+            print(f"[T{t}:E{e}] se está copiando todavía. Para la próxima pasada.")
+            continue
         remoto = f"kp_asset_{hashlib.sha256(f'{cfg['id']}_s{t:02d}e{e:02d}'.encode()).hexdigest()[:10]}.mp4"
         titulo, sinopsis = nombres.get(t, {}).get(e, (f"Episodio {e}", ""))
         print(f"\n[T{t}:E{e}] {titulo}")
