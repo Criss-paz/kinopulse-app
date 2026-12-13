@@ -14670,6 +14670,14 @@
               "synopsis": "Rick y Morty se topan con Rick y Mory de la Ciudadela de Ricks antes de dirigirse a una aventura increíble en Atlantis."
             },
             {
+              "n": 8,
+              "title": "Los recuerdos de Morty",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0439e23a88.mp4",
+              "type": "mp4",
+              "synopsis": "Rick le enseña a Morty un cuarto lleno de memorias que Morty le pidió que borrara de su mente, y las cosas se salen de control cuando Rick decide restaurarlas."
+            },
+            {
               "n": 10,
               "title": "Dia de Rick y Morty",
               "duration": 23,
