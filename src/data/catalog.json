@@ -14691,6 +14691,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0bd81e5817.mp4",
               "type": "mp4",
               "synopsis": "Morty recibe un regalo de un desconocido en la calle."
+            },
+            {
+              "n": 10,
+              "title": "Rickaciones de Mortyvidad",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c3efbdf5dc.mp4",
+              "type": "mp4",
+              "synopsis": "Morty siempre ha querido cierto regalo para Navidad, pero nunca lo consigue..."
             }
           ]
         }
