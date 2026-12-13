@@ -14651,6 +14651,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1ed6304a40.mp4",
               "type": "mp4",
               "synopsis": "La familia descubre que Rick ha estado usando una nueva tecnología que ellos también quieren probar. Después de complacerlos, se produce el clásico caos de Rick y Morty."
+            },
+            {
+              "n": 5,
+              "title": "DeSmithno final",
+              "duration": 23,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_106c81cee2.mp4",
+              "type": "mp4",
+              "synopsis": "Los Smith cenan en su restaurante chino favorito y leen sus galletas de la fortuna en voz alta. Algo bastante normal, hasta que Jerry lee la suya."
             }
           ]
         }
