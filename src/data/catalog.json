@@ -14577,6 +14577,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_20f175255b.mp4",
               "type": "mp4",
               "synopsis": "Jerry lleva a toda la familia de campamento, pero sus planes se arruinan cuando Rick se entera de que quizá embarazó al planeta Gaia."
+            },
+            {
+              "n": 10,
+              "title": "El rickgreso del Jerri",
+              "duration": 23,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_3b5d58a402.mp4",
+              "type": "mp4",
+              "synopsis": "Dos Beths, un incinerador de planetas y algunos rostros del pasado obligan a Rick y a la familia a recrear un fragmento de Star Wars."
             }
           ]
         }
