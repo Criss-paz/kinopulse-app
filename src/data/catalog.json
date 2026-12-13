@@ -14550,6 +14550,19 @@
               "synopsis": "El presidente necesita ayuda de Rick y Morty y hay una confrontación. Beth empieza a sospechar que es un clon."
             }
           ]
+        },
+        {
+          "n": 4,
+          "episodes": [
+            {
+              "n": 3,
+              "title": "Una pandilla para el patético de Morty",
+              "duration": 23,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6107188621.mp4",
+              "type": "mp4",
+              "synopsis": "Rick reúne a un equipo para adentrarse en una convención de atracos y luego necesita a otro equipo para detener a un robot atracador. Morty escribe el guion de un atraco."
+            }
+          ]
         }
       ]
     }
