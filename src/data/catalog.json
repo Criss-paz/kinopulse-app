@@ -15248,6 +15248,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_70935bcf1b.mp4",
               "type": "mp4",
               "synopsis": "Mientras crecen los rumores sobre el regreso de Jinx, Ambessa persigue a su objetivo con nuevos bríos. Jinx y Sevika, de incógnito, se adentran en la boca del lobo."
+            },
+            {
+              "n": 5,
+              "title": "Ampollas y piedra",
+              "duration": 42,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6d2d16f176.mp4",
+              "type": "mp4",
+              "synopsis": "Vi se entera de algo sorprendente al despertar. Un inquietante reencuentro no es lo que parece. Caitlyn revela el origen del Brillo."
             }
           ]
         }
