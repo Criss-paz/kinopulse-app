@@ -14736,6 +14736,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_297beac8e3.mp4",
               "type": "mp4",
               "synopsis": "Los espaguetis de Rick causan la intriga en Morty, al grado de encontrar su receta secreta."
+            },
+            {
+              "n": 5,
+              "title": "Inmortrickable",
+              "duration": 23,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_93ef7b28b3.mp4",
+              "type": "mp4",
+              "synopsis": "Rick y Morty quedan atrapados en un proyecto."
             }
           ]
         }
