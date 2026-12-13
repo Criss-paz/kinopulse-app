@@ -14643,6 +14643,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_876ff9436d.mp4",
               "type": "mp4",
               "synopsis": "Summer y Morty se encierran en su nueva consola de videojuegos ultrarrealista."
+            },
+            {
+              "n": 4,
+              "title": "Familia Nocturna",
+              "duration": 21,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1ed6304a40.mp4",
+              "type": "mp4",
+              "synopsis": "La familia descubre que Rick ha estado usando una nueva tecnología que ellos también quieren probar. Después de complacerlos, se produce el clásico caos de Rick y Morty."
             }
           ]
         }
