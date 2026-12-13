@@ -15213,6 +15213,19 @@
               "synopsis": "La heredera desterrada Mel y su madre, de visita, intercambian tácticas de combate. Caitlyn y Vi forjan una inesperada alianza. Jinx se somete a un cambio impactante."
             }
           ]
+        },
+        {
+          "n": 2,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "El peso del liderazgo",
+              "duration": 40,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_797ff5a0fc.mp4",
+              "type": "mp4",
+              "synopsis": "Vi y Caitlyn intentan encontrar la mejor respuesta ante una terrible tragedia que se cobra vidas y profundiza tensiones entre las ciudades gemelas."
+            }
+          ]
         }
       ]
     }
