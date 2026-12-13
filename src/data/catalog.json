@@ -15272,6 +15272,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_cb43dbc793.mp4",
               "type": "mp4",
               "synopsis": "Un instante de oscuridad, un instante de luz y una visión de lo que pudo ser... y no fue."
+            },
+            {
+              "n": 8,
+              "title": "Matar es un ciclo",
+              "duration": 40,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_ede672a58e.mp4",
+              "type": "mp4",
+              "synopsis": "La tormenta se aproxima, causando grandes transformaciones. En otro lugar, una chispa de rebelión sigue ardiendo."
             }
           ]
         }
