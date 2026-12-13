@@ -14752,6 +14752,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_58b8b23f42.mp4",
               "type": "mp4",
               "synopsis": "Auditan a Morty y observadores lo observan desde el Consejo de observadores."
+            },
+            {
+              "n": 7,
+              "title": "Wet Kuat Amortican Summer",
+              "duration": 23,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_acc257515f.mp4",
+              "type": "mp4",
+              "synopsis": "Summer y Morty pasan tiempo de calidad juntos y con amigos."
             }
           ]
         }
