@@ -14343,6 +14343,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_628",
+      "title": "Primicia mortal",
+      "year": 2014,
+      "duration": 118,
+      "category": "suspenso",
+      "rating": "+16",
+      "synopsis": "Lou Bloom, un hombre ambicioso y sin escrúpulos, descubre el mundo del periodismo criminal nocturno en Los Ángeles y está dispuesto a cruzar cualquier límite para conseguir la imagen más impactante.",
+      "poster": "https://image.tmdb.org/t/p/w780/mP9JaSGi81tU1aqRE4mBdQGmimq.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/bdI6U1mT0kCdTJ6TWtiFxQ42GSn.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6805532621.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
