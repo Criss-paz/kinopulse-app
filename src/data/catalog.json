@@ -14614,6 +14614,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_53b45108d8.mp4",
               "type": "mp4",
               "synopsis": "Summer alienta la adicción de Rick por coleccionar robots gigantes que pueden combinarse entre si, y la familia se vuelve LA FAMILIA."
+            },
+            {
+              "n": 8,
+              "title": "Rickterno amisplandor del Mort sin recuerdos",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f8f6c75401.mp4",
+              "type": "mp4",
+              "synopsis": "Rick intenta salvar a un apreciado amigo."
             }
           ]
         }
