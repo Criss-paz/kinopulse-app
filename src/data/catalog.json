@@ -14837,6 +14837,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_d053a83115.mp4",
               "type": "mp4",
               "synopsis": "Los brohs van a un parque temático que a Rick le encanta; Beth y Beth Espacial se quedan y experimentan una regresión o algo así."
+            },
+            {
+              "n": 7,
+              "title": "Más Rick que la Ficción",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_948f17c8e9.mp4",
+              "type": "mp4",
+              "synopsis": "Rick y Morty escriben la siguiente entrega de su franquicia de películas favorita."
             }
           ]
         }
