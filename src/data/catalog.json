@@ -14569,6 +14569,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_7656810b2f.mp4",
               "type": "mp4",
               "synopsis": "Alienígenas chupacaras ponen en aprietos a Morty y Rick, especialmente cuando de vuelta a casa, descubren que dejaron a Summer en el mundo extraterrestre."
+            },
+            {
+              "n": 9,
+              "title": "Childrick of Morta",
+              "duration": 23,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_20f175255b.mp4",
+              "type": "mp4",
+              "synopsis": "Jerry lleva a toda la familia de campamento, pero sus planes se arruinan cuando Rick se entera de que quizá embarazó al planeta Gaia."
             }
           ]
         }
