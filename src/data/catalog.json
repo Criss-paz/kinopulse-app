@@ -14829,6 +14829,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_dcf18aadcc.mp4",
               "type": "mp4",
               "synopsis": "¡Broh! Rick y Morty quieren robar una nave en criosueño. Pero la gente tiene el sueño ligero, broh."
+            },
+            {
+              "n": 6,
+              "title": "El CuRickoso Caso de Bethjamin Button",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_d053a83115.mp4",
+              "type": "mp4",
+              "synopsis": "Los brohs van a un parque temático que a Rick le encanta; Beth y Beth Espacial se quedan y experimentan una regresión o algo así."
             }
           ]
         }
