@@ -14797,6 +14797,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0f98136872.mp4",
               "type": "mp4",
               "synopsis": "Rick dejó a los niños en una matrix."
+            },
+            {
+              "n": 2,
+              "title": "ValquiRick",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_025cf92fbb.mp4",
+              "type": "mp4",
+              "synopsis": "Beth Espacial le pide a su padre que la lleve."
             }
           ]
         }
