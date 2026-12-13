@@ -14683,6 +14683,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_976edfd327.mp4",
               "type": "mp4",
               "synopsis": "Cada vez aparecen más personajes divertidos y aleatorios. Rick está agotado de tener que lidiar con ellos. ¿Qué significa esto para él?"
+            },
+            {
+              "n": 9,
+              "title": "El Sacrificio del Rey Morturo",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0bd81e5817.mp4",
+              "type": "mp4",
+              "synopsis": "Morty recibe un regalo de un desconocido en la calle."
             }
           ]
         }
