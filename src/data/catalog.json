@@ -14614,6 +14614,14 @@
           "n": 3,
           "episodes": [
             {
+              "n": 1,
+              "title": "La redencion de Ricl",
+              "duration": 23,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_ec8823e469.mp4",
+              "type": "mp4",
+              "synopsis": "Summer y Morty viajan a otra dimensión para localizar a Rick y encuentran a un montón de ellos. Rick tiene antojo de una salsa muy especifica para su pollo."
+            },
+            {
               "n": 10,
               "title": "Dia de Rick y Morty",
               "duration": 23,
