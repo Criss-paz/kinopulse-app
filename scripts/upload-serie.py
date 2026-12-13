@@ -52,6 +52,11 @@ SERIES = {
         # Póster de TVmaze; fondo y nombres de los episodios (con su sinopsis) de TMDB en español de México.
         "poster": "https://static.tvmaze.com/uploads/images/original_untouched/626/1566363.jpg",
     },
+    "arcane": {
+        "id": "kps_003", "title": "Arcane", "archivo": r"arcane", "tmdb": "tmdb:94605", "year": 2021,
+        "category": "animacion", "rating": "+16",
+        "synopsis": "En medio del conflicto entre la próspera ciudad de Piltover y la oprimida ciudad subterránea de Zaun, las hermanas Vi y Powder terminan en bandos opuestos de una guerra entre tecnologías mágicas y convicciones irreconciliables.",
+    },
 }
 
 MARCA = re.compile(r"(?:s(\d{1,2})[ ._-]*e(\d{1,3})|(\d{1,2})x(\d{2,3})|t(?:emporada)?[ ._-]*(\d{1,2})[ ._-]*(?:e|cap(?:itulo)?)[ ._-]*(\d{1,3}))", re.I)
