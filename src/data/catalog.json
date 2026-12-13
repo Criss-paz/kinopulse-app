@@ -14744,6 +14744,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_93ef7b28b3.mp4",
               "type": "mp4",
               "synopsis": "Rick y Morty quedan atrapados en un proyecto."
+            },
+            {
+              "n": 6,
+              "title": "Rickfender tu Mort",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_58b8b23f42.mp4",
+              "type": "mp4",
+              "synopsis": "Auditan a Morty y observadores lo observan desde el Consejo de observadores."
             }
           ]
         }
