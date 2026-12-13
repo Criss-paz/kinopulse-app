@@ -14838,6 +14838,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f8f6c75401.mp4",
               "type": "mp4",
               "synopsis": "Rick intenta salvar a un apreciado amigo."
+            },
+            {
+              "n": 10,
+              "title": "Rickmurai Jack",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_d32cac8061.mp4",
+              "type": "mp4",
+              "synopsis": "Rick está viviendo su mejor vida en el anime, haciendo nuevos amigos y derrotando a nuevos enemigos."
             }
           ]
         },
