@@ -45,6 +45,13 @@ SERIES = {
             2: ["Ouroboros", "Quebrando a Brad", "1893", "El corazón de la AVT", "Ciencia/Ficción", "Un glorioso propósito"],
         },
     },
+    "rick": {
+        "id": "kps_002", "title": "Rick y Morty", "archivo": r"rick", "tmdb": "tmdb:60625", "year": 2013,
+        "category": "animacion", "rating": "+16",
+        "synopsis": "Rick Sánchez, un científico genial, alcohólico y sin escrúpulos, arrastra a su nieto Morty a peligrosas aventuras por otros planetas y dimensiones, mientras la familia Smith intenta sobrevivir a las consecuencias.",
+        # Póster de TVmaze; fondo y nombres de los episodios (con su sinopsis) de TMDB en español de México.
+        "poster": "https://static.tvmaze.com/uploads/images/original_untouched/626/1566363.jpg",
+    },
 }
 
 MARCA = re.compile(r"(?:s(\d{1,2})[ ._-]*e(\d{1,3})|(\d{1,2})x(\d{2,3})|t(?:emporada)?[ ._-]*(\d{1,2})[ ._-]*(?:e|cap(?:itulo)?)[ ._-]*(\d{1,3}))", re.I)
@@ -142,11 +149,13 @@ def main():
             print(f"T{t}:E{e:<3} <- {p.relative_to(lote.TELEGRAM_DIR)}")
         return
 
-    if cfg.get("poster") and cfg.get("episodios"):
-        poster, fondo = cfg["poster"], cfg.get("backdrop", cfg["poster"])
+    if cfg.get("poster") and cfg.get("backdrop") and cfg.get("episodios"):
+        poster, fondo = cfg["poster"], cfg["backdrop"]
         nombres = {t: {i + 1: (n, "") for i, n in enumerate(lista)} for t, lista in cfg["episodios"].items()}
     else:
+        # Lo que la config no trae (póster, fondo o nombres de episodios) sale de TMDB.
         mid, poster, fondo = ficha_tmdb(cfg)
+        poster, fondo = cfg.get("poster", poster), cfg.get("backdrop", fondo)
         print(f"{cfg['title']}: TMDB {mid}")
         nombres = {t: episodios_tmdb(mid, t) for t in sorted({t for t, _ in eps})}
 
