@@ -14914,6 +14914,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_8f1452ed4e.mp4",
               "type": "mp4",
               "synopsis": "El estómago de Rick está fatal, hermano. ¡Pero aquí puedes comer y beber todo lo que quieras, broh!"
+            },
+            {
+              "n": 7,
+              "title": "MortGully: Las aventuras de Rick en el bosque",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1950b39f00.mp4",
+              "type": "mp4",
+              "synopsis": "Rick y Morty tienen que evolucionar, bro."
             }
           ]
         }
