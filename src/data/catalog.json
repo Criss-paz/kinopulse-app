@@ -14482,6 +14482,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f15068540f.mp4",
               "type": "mp4",
               "synopsis": "Morty usa una poción para ser atractivo a las chicas, pero el efecto se vuelve viral y contagia a todos en la Tierra, así que queda en manos de Rick limpiar el desorden."
+            },
+            {
+              "n": 7,
+              "title": "Criando un Gazorpazorp",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_22fe760276.mp4",
+              "type": "mp4",
+              "synopsis": "Después de que Morty tiene un bebé con un robot sexual, Rick y Summer visitan el planeta de la mamá, donde el retoño se convierte en un adulto en cuestión de días."
             }
           ]
         }
