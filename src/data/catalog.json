@@ -14263,7 +14263,48 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_251d4dad75.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es-forzados",
+          "label": "Español (solo otros idiomas)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_624.forzados.vtt",
+          "default": true
+        },
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_624.es.vtt"
+        }
+      ]
+    },
+    {
+      "id": "kp_625",
+      "title": "La mujer de mis pesadillas",
+      "year": 2007,
+      "duration": 116,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Un soltero empedernido se casa con una mujer que conoció hace pocas semanas, y en plena luna de miel en México descubre que ella es insoportable... y conoce a la mujer de sus sueños.",
+      "poster": "https://image.tmdb.org/t/p/w780/kELRVUt1ao0K4fiWW5udbSVETVy.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/oC4LniL98rnmvW52FizMqzD5QzX.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_9c24e99c2e.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es-forzados",
+          "label": "Español (solo otros idiomas)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_625.forzados.vtt",
+          "default": true
+        },
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_625.es.vtt"
+        }
+      ]
     }
   ],
   "series": [
