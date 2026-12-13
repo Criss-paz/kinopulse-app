@@ -14474,6 +14474,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_d4ce21fe5e.mp4",
               "type": "mp4",
               "synopsis": "Morty está cansado de las locuras de Rick, así que propone una aventura supuestamente más tranquila. Jerry conjura a una extraña criatura para ayudarlo en el golf."
+            },
+            {
+              "n": 6,
+              "title": "La poción de Rick",
+              "duration": 22,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f15068540f.mp4",
+              "type": "mp4",
+              "synopsis": "Morty usa una poción para ser atractivo a las chicas, pero el efecto se vuelve viral y contagia a todos en la Tierra, así que queda en manos de Rick limpiar el desorden."
             }
           ]
         }
