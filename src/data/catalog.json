@@ -14358,6 +14358,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_629",
+      "title": "Señales",
+      "year": 2002,
+      "duration": 106,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "Un exsacerdote que vive en una granja con su familia descubre enormes círculos en sus cultivos, y pronto se da cuenta de que son señales de algo que viene de otro mundo.",
+      "poster": "https://image.tmdb.org/t/p/w780/5IbeDVMsGaHsI1uc33JhLNO5UJX.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/rsPjEr7o02mo8ex6wD2PbRwasUe.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_549c91a16d.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
