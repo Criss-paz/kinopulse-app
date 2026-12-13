@@ -14630,6 +14630,14 @@
               "synopsis": "Con todo el caos que hay en su casa, Rick, Morty y Summer viajan a un mundo post-apocalíptico para lidiar con ciertos asuntos personales (violentamente)"
             },
             {
+              "n": 3,
+              "title": "Pepinillo Rick",
+              "duration": 24,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f236f97836.mp4",
+              "type": "mp4",
+              "synopsis": "Rick se convierte en un pepinillo y mientras el resto de la familia va a terapia debe intentar averiguar como volver a ser humano."
+            },
+            {
               "n": 10,
               "title": "Dia de Rick y Morty",
               "duration": 23,
