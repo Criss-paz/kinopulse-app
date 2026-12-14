@@ -14481,6 +14481,28 @@
       "aka": [
         "Sidelined 2: Intercepted"
       ]
+    },
+    {
+      "id": "kp_632",
+      "title": "Monsters University",
+      "year": 2013,
+      "duration": 104,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Antes de ser los mejores amigos, Mike Wazowski y James P. Sullivan eran rivales en la universidad, y tendrán que aprender a trabajar juntos para cumplir su sueño de ser asustadores.",
+      "poster": "https://image.tmdb.org/t/p/w780/fDwaVE6Ab1WGnzNEV4Irrtmbdsm.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/mIpCxBWNz6SHCQBe2K2PFr5MB7f.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_44b12d245b.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_632.es.vtt"
+        }
+      ]
     }
   ],
   "series": [
