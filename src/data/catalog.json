@@ -15261,6 +15261,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c680cf21bf.mp4",
               "type": "mp4",
               "synopsis": "Summer y Rick salen a cenar; Morty reencuentra a alguien de su pasado."
+            },
+            {
+              "n": 10,
+              "title": "Rick Caliente",
+              "duration": 23,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_9ee84dcf63.mp4",
+              "type": "mp4",
+              "synopsis": "A veces intentamos cosas raras para dejar atrás el pasado."
             }
           ]
         },
