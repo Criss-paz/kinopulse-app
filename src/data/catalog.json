@@ -15036,6 +15036,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_658",
+      "title": "Quieren volverme loco",
+      "year": 2005,
+      "duration": 95,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Tras perder su trabajo por el fraude de su empresa, un ejecutivo y su esposa se quedan sin dinero y deciden convertirse en ladrones para mantener su estilo de vida.",
+      "poster": "https://image.tmdb.org/t/p/w780/rdpDYYFvJa0vWIIfTV6OCtAd5vy.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/9srAE8f6r4Ln3i4B7QwuvaewKF.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_aa1d225ace.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
