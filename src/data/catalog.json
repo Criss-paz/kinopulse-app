@@ -14976,6 +14976,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_654",
+      "title": "La casa de cera",
+      "year": 2005,
+      "duration": 113,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Un grupo de amigos que va a un partido de fútbol queda varado en un pueblo abandonado, donde un museo de figuras de cera esconde un terrible secreto.",
+      "poster": "https://image.tmdb.org/t/p/w780/hgM8HpeC2tZd9aJ7sxHhlNHR3jN.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/2J7re6BvXXxLFXCYZpTUmRKkTHn.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_19e89814f1.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
