@@ -14961,6 +14961,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_653",
+      "title": "Un loco viaje al pasado 2",
+      "year": 2015,
+      "duration": 99,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Cuando Lou recibe un disparo, sus amigos vuelven a usar el jacuzzi del tiempo para salvarlo, pero esta vez acaban en el futuro, donde todo es aún más extraño.",
+      "poster": "https://image.tmdb.org/t/p/w780/iU4LVDUHsGRt5W9awxGq37cxbBN.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/iz0gx0msnS2G2vUcmigSE7aN4CL.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_30a86bca71.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
