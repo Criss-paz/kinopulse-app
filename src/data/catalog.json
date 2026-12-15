@@ -14564,6 +14564,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_637",
+      "title": "Proyecto Géminis",
+      "year": 2019,
+      "duration": 117,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "Un asesino de élite a punto de retirarse se convierte en blanco de un misterioso agente que parece anticipar cada uno de sus movimientos: un clon más joven de él mismo.",
+      "poster": "https://image.tmdb.org/t/p/w780/imuYGNcXgv6rmZBtwWRypGc7TqH.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/hmv300bqfZmxvdXCtCsruDH0ycT.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_66a61ff379.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
