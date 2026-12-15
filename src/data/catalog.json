@@ -14518,7 +14518,11 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_45895431e1.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "trailer": "F8jQ5Pq5ZQE",
+      "aka": [
+        "Borderlands"
+      ]
     },
     {
       "id": "kp_634",
@@ -14533,7 +14537,8 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6abb370ce5.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "trailer": "LaaW_IEeyvE"
     },
     {
       "id": "kp_635",
@@ -14548,7 +14553,11 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_9ba7a90ba7.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "trailer": "EJVXHecHw68",
+      "aka": [
+        "Final Destination 5"
+      ]
     },
     {
       "id": "kp_636",
@@ -14563,7 +14572,11 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c125bc1ff7.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "trailer": "kJA9HhPj4zM",
+      "aka": [
+        "The Human Centipede (First Sequence)"
+      ]
     },
     {
       "id": "kp_637",
@@ -14578,7 +14591,11 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_66a61ff379.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "trailer": "6OONW4k1izs",
+      "aka": [
+        "Gemini Man"
+      ]
     },
     {
       "id": "kp_638",
@@ -14593,7 +14610,11 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_46644fe218.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "trailer": "M_8Jwh8K_Ns",
+      "aka": [
+        "The Hunger Games"
+      ]
     },
     {
       "id": "kp_639",
@@ -14608,7 +14629,11 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_231728afad.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "trailer": "kKVYtfdjl3I",
+      "aka": [
+        "The Hunger Games: Catching Fire"
+      ]
     },
     {
       "id": "kp_640",
@@ -14623,7 +14648,11 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_bb3d38ad13.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "trailer": "cSXN70kD2AU",
+      "aka": [
+        "The Hunger Games: The Ballad of Songbirds & Snakes"
+      ]
     },
     {
       "id": "kp_641",
@@ -14645,6 +14674,10 @@
           "label": "Español (completos)",
           "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_641.es.vtt"
         }
+      ],
+      "trailer": "m2w5GYqTEto",
+      "aka": [
+        "The Hunger Games: Mockingjay - Part 1"
       ]
     },
     {
@@ -14673,6 +14706,10 @@
           "label": "Español (completos)",
           "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_642.es.vtt"
         }
+      ],
+      "trailer": "XLZkXoub4XI",
+      "aka": [
+        "The Hunger Games: Mockingjay - Part 2"
       ]
     },
     {
@@ -14695,6 +14732,10 @@
           "label": "Español (completos)",
           "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_643.es.vtt"
         }
+      ],
+      "trailer": "NNaKbXHArP0",
+      "aka": [
+        "Poltergeist"
       ]
     },
     {
@@ -14717,6 +14758,10 @@
           "label": "Español (completos)",
           "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_644.es.vtt"
         }
+      ],
+      "trailer": "w-xLg8ll2U4",
+      "aka": [
+        "Project X"
       ]
     },
     {
@@ -14745,6 +14790,10 @@
           "label": "Español (completos)",
           "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_645.es.vtt"
         }
+      ],
+      "trailer": "rphHRL4Y_kk",
+      "aka": [
+        "Project Power"
       ]
     },
     {
@@ -14767,6 +14816,10 @@
           "label": "Español (completos)",
           "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_646.es.vtt"
         }
+      ],
+      "trailer": "oYcA7i_SX-Q",
+      "aka": [
+        "Evan Almighty"
       ]
     },
     {
@@ -14789,6 +14842,10 @@
           "label": "Español (completos)",
           "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_647.es.vtt"
         }
+      ],
+      "trailer": "FpIaW9TPx8I",
+      "aka": [
+        "Saw"
       ]
     },
     {
@@ -14811,6 +14868,10 @@
           "label": "Español (completos)",
           "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_648.es.vtt"
         }
+      ],
+      "trailer": "FpIaW9TPx8I",
+      "aka": [
+        "Saw II"
       ]
     },
     {
@@ -14839,6 +14900,10 @@
           "label": "Español (completos)",
           "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_649.es.vtt"
         }
+      ],
+      "trailer": "BpArEOUbSN4",
+      "aka": [
+        "Terminator: Dark Fate"
       ]
     },
     {
@@ -14861,6 +14926,10 @@
           "label": "Español (completos)",
           "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_650.es.vtt"
         }
+      ],
+      "trailer": "6ayGhk_StJQ",
+      "aka": [
+        "The Adam Project"
       ]
     }
   ],
