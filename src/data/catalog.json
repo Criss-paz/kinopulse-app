@@ -15287,6 +15287,21 @@
       "aka": [
         "Christmas with the Kranks"
       ]
+    },
+    {
+      "id": "kp_664",
+      "title": "Feliz día de tu muerte",
+      "year": 2017,
+      "duration": 96,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Una universitaria revive una y otra vez el día de su cumpleaños, que termina siempre con su asesinato a manos de un enmascarado, hasta que descubre quién es su asesino.",
+      "poster": "https://image.tmdb.org/t/p/w780/xLu1qmpTCW0qAYCZ3MylNyQ52Lv.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/9XSEL3EMC2D8k4UcYBn8etgRxPg.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_e04f6a48f1.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
