@@ -14684,6 +14684,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_645",
+      "title": "Proyecto Power",
+      "year": 2020,
+      "duration": 114,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "En Nueva Orleans circula una píldora que da superpoderes durante cinco minutos, y un policía, una adolescente y un exsoldado se unen para encontrar a quienes la fabrican.",
+      "poster": "https://image.tmdb.org/t/p/w780/rhpKROvel7HWMYPpKZXYaLXoltl.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/qVygtf2vU15L2yKS4Ke44U4oMdD.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_433ee7fdc8.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
