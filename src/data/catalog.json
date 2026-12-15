@@ -15021,6 +15021,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_657",
+      "title": "Monster House: La casa de los sustos",
+      "year": 2006,
+      "duration": 83,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Tres chicos descubren que la casa de su vecino, un anciano gruñón, es en realidad un monstruo vivo, y deben detenerla antes de que devore a alguien en la noche de Halloween.",
+      "poster": "https://image.tmdb.org/t/p/w780/k31wCITusqBpVHdRG5QqOPqJGIO.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/aDnCTWpWMHcQxOeGWsITmoLuEGy.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_318bcace3d.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
