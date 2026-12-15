@@ -14931,6 +14931,21 @@
       "aka": [
         "The Adam Project"
       ]
+    },
+    {
+      "id": "kp_651",
+      "title": "Ése es mi hijo",
+      "year": 2012,
+      "duration": 116,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Donny tuvo un hijo siendo adolescente y lo crió de la peor manera. Años después, arruinado, aparece en la víspera de la boda de su hijo, ahora un exitoso y estirado ejecutivo, para recuperar su relación.",
+      "poster": "https://image.tmdb.org/t/p/w780/cjIWPGHQDxmaFLbmn4HUHRunC2f.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/p2mJPQc9ADr75RrMtbtBjxRXjj2.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_2c907508ec.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
