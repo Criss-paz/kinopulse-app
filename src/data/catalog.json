@@ -14579,6 +14579,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_638",
+      "title": "Los juegos del hambre",
+      "year": 2012,
+      "duration": 143,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "En una nación dividida en distritos, Katniss Everdeen se ofrece como tributo en lugar de su hermana para participar en unos juegos televisados en los que solo puede sobrevivir uno.",
+      "poster": "https://image.tmdb.org/t/p/w780/iBCSJettKNmAfEa4qlqsj3WHyIW.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/eVYChqJavS1DCXFeJE2lzVUMLKp.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_46644fe218.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
