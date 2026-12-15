@@ -15066,6 +15066,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_660",
+      "title": "Los locos Addams (animada)",
+      "year": 2019,
+      "duration": 87,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "La familia Addams vive tranquila en su mansión hasta que una presentadora de televisión obsesionada con la perfección planea transformar su vecindario en un lugar idéntico y sin sorpresas.",
+      "poster": "https://image.tmdb.org/t/p/w780/tlahJF4DEhC4N1be8Oin6OOBpHH.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/grY5sfuT9YeXWlp4JYCmRZVqjk0.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_e90a4dfe9b.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
