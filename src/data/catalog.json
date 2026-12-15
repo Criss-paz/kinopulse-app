@@ -15051,6 +15051,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_659",
+      "title": "Stuber: Locos al volante",
+      "year": 2019,
+      "duration": 93,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Un tranquilo conductor de Uber recoge a un policía que, recién operado de la vista, está decidido a atrapar a un peligroso narcotraficante, y lo arrastra a una noche de caos.",
+      "poster": "https://image.tmdb.org/t/p/w780/6PkcXE1mWRJppDPHTUmvy0xrREF.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/xgfn98c2UzvFWP6MXDzytearmQ3.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_d61e528deb.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
