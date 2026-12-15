@@ -14549,6 +14549,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_636",
+      "title": "El ciempiés humano",
+      "year": 2009,
+      "duration": 88,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Dos turistas estadounidenses varadas en Alemania buscan ayuda en la casa de un cirujano retirado, que resulta tener un plan monstruoso para ellas.",
+      "poster": "https://image.tmdb.org/t/p/w780/ucBv96WOHdzl2aIGv6BPtgqS9iN.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/wubUakLEAAnKeXmuTks5insTKQx.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c125bc1ff7.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
