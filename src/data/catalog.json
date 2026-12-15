@@ -14946,6 +14946,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_652",
+      "title": "Un loco viaje al pasado",
+      "year": 2010,
+      "duration": 101,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Tres amigos en plena crisis de la mediana edad y un sobrino terminan en un jacuzzi que los transporta a 1986, con la oportunidad de cambiar el rumbo de sus vidas.",
+      "poster": "https://image.tmdb.org/t/p/w780/mKHoWRpjBu3NLw8xYAo9uY74yLZ.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/wwzuxanisjA7GhZOPYaWlfmlCKY.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_9b7b2fd3d5.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
