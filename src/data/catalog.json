@@ -14654,6 +14654,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_643",
+      "title": "Poltergeist: Juegos diabólicos",
+      "year": 2015,
+      "duration": 101,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Una familia se muda a una casa construida sobre un antiguo cementerio, y fuerzas malignas secuestran a su hija menor a través del televisor.",
+      "poster": "https://image.tmdb.org/t/p/w780/ghjDu94HqAjuWY2ky3WFm4enju1.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/cuih9Rn2y72KhGkJYSmmkw1Y597.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_51a79ff1f1.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
