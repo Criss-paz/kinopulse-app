@@ -14594,6 +14594,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_639",
+      "title": "Los juegos del hambre: En llamas",
+      "year": 2013,
+      "duration": 146,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "Tras ganar los Juegos del Hambre, Katniss y Peeta se convierten en símbolo de rebelión, y el Capitolio los obliga a volver a la arena en una edición especial con antiguos vencedores.",
+      "poster": "https://image.tmdb.org/t/p/w780/3FAZBvsZQFuqJHnWZcrUUtKLEJ3.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/eHaazLxM5LRMh0ySkVy7SK6wUWt.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_231728afad.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
