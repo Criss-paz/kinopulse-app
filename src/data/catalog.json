@@ -14519,6 +14519,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_634",
+      "title": "Cabrini",
+      "year": 2024,
+      "duration": 142,
+      "category": "drama",
+      "rating": "+16",
+      "synopsis": "A finales del siglo XIX, la inmigrante italiana Francesca Cabrini llega a Nueva York y, enfrentándose a la pobreza, las enfermedades y los prejuicios, lucha por dar un hogar a los niños huérfanos de la ciudad.",
+      "poster": "https://image.tmdb.org/t/p/w780/lQziV6stVMBsi6snbyrlRa0WWue.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/jwmswCW3U8Uh0wEo46psJpgXejD.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6abb370ce5.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
