@@ -14714,6 +14714,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_647",
+      "title": "El juego del miedo",
+      "year": 2004,
+      "duration": 103,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Dos hombres despiertan encadenados en un baño abandonado y descubren que son parte del macabro juego de un asesino que obliga a sus víctimas a elegir entre la vida y la muerte.",
+      "poster": "https://image.tmdb.org/t/p/w780/ee9gOVGZmemoJiK6nG1tGkZv10L.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/ok4ot3YbfDYZcINXf91JUfq3maB.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_03cf447ad5.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
