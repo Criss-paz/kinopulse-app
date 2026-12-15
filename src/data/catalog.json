@@ -14744,6 +14744,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_649",
+      "title": "Terminator: Destino oculto",
+      "year": 2019,
+      "duration": 129,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "Sarah Connor se une a una soldado mejorada del futuro para proteger a una joven mexicana de un nuevo y letal Terminator enviado para eliminarla.",
+      "poster": "https://image.tmdb.org/t/p/w780/pGMWHlw0CaH94i3u66ejcMd8sR3.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/a6cDxdwaQIFjSkXf7uskg78ZyTq.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1ea8336a51.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
