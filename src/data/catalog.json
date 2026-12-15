@@ -15317,6 +15317,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_666",
+      "title": "La increíble vida de Walter Mitty",
+      "year": 2013,
+      "duration": 115,
+      "category": "drama",
+      "rating": "+16",
+      "synopsis": "Un tímido empleado de la revista Life, que escapa de su rutina soñando despierto, emprende un viaje real por el mundo para encontrar un negativo perdido.",
+      "poster": "https://image.tmdb.org/t/p/w780/2qptJOe5fFyFv66t79aKehf1ky1.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/8hSjOHRY4OUEpqxszYbMdem8z9C.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_db1c3c2376.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
