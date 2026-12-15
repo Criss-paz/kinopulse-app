@@ -14699,6 +14699,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_646",
+      "title": "El regreso del Todopoderoso",
+      "year": 2007,
+      "duration": 96,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Evan Baxter, recién elegido congresista, recibe de Dios la misión de construir un arca, mientras animales de todo tipo empiezan a seguirlo y su vida se vuelve un caos.",
+      "poster": "https://image.tmdb.org/t/p/w780/gINnHEGQpBHdbmdyVl18PmR7kEe.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/yVwCXQzSZvg9H0YBXvzPfSs6Vqx.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_62a51b211b.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
