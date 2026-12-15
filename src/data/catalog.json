@@ -14639,6 +14639,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_642",
+      "title": "Los juegos del hambre: Sinsajo - Parte 2",
+      "year": 2015,
+      "duration": 137,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "Katniss y sus aliados emprenden la misión final para liberar Panem y acabar con el presidente Snow, enfrentando trampas mortales en las calles del Capitolio.",
+      "poster": "https://image.tmdb.org/t/p/w780/bxzZnv6zxud4uAwvzABrXHYSWBh.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/qVgLMRVNB5bHU0inmRa0ueShacN.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_8f7725fe98.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
