@@ -15474,6 +15474,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_9e4740a151.mp4",
               "type": "mp4",
               "synopsis": "La heredera desterrada Mel y su madre, de visita, intercambian tácticas de combate. Caitlyn y Vi forjan una inesperada alianza. Jinx se somete a un cambio impactante."
+            },
+            {
+              "n": 9,
+              "title": "El monstruo que creaste",
+              "duration": 41,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_fa18f19199.mp4",
+              "type": "mp4",
+              "synopsis": "Al borde de la guerra, los líderes de Piltover y Zaun llegan a un punto crítico. Pero un fatídico enfrentamiento cambia las dos ciudades para siempre."
             }
           ]
         },
