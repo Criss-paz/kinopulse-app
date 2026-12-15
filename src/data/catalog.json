@@ -14534,6 +14534,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_635",
+      "title": "Destino final 5",
+      "year": 2011,
+      "duration": 92,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Un empleado tiene la premonición del colapso de un puente y salva a varios compañeros de trabajo, pero la muerte no acepta que le roben víctimas y empieza a cobrarlas una por una.",
+      "poster": "https://image.tmdb.org/t/p/w780/T0IGau7Alj52OLrrthzftkLMIA.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/5cG2XcylxUIclQsGPBKTtfoqcBV.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_9ba7a90ba7.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
