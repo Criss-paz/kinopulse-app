@@ -14624,6 +14624,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_641",
+      "title": "Los juegos del hambre: Sinsajo - Parte 1",
+      "year": 2014,
+      "duration": 123,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "Rescatada de la arena, Katniss despierta en el Distrito 13 y acepta convertirse en el Sinsajo, el símbolo de la rebelión contra el Capitolio, mientras intenta salvar a Peeta.",
+      "poster": "https://image.tmdb.org/t/p/w780/c03d7m2AvBrzNRhvBeoqVs9AG01.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/lV1P1Q5gLDXVG1ZYCxZHStkcQC3.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c6755c89c1.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
