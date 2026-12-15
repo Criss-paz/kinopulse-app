@@ -15332,6 +15332,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_667",
+      "title": "Los locos Addams",
+      "year": 1991,
+      "duration": 100,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Un estafador se hace pasar por el tío Lucas, el hermano perdido de Homero Addams, para robar la fortuna de la excéntrica y macabra familia.",
+      "poster": "https://image.tmdb.org/t/p/w780/sf0ABx2RewFdLi5QJEdRIfL8cBn.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/7OxGhxUYAdtuike29VMzEFxJx7y.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_90113f2bd1.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
