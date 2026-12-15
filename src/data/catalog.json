@@ -14504,6 +14504,21 @@
         }
       ],
       "trailer": "7zx6uFN7zsI"
+    },
+    {
+      "id": "kp_633",
+      "title": "Borderlands: El destino del universo está en juego",
+      "year": 2024,
+      "duration": 101,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "Lilith, una cazarrecompensas con un pasado misterioso, regresa a su planeta natal, Pandora, para encontrar a la hija desaparecida del hombre más poderoso del universo, junto a un grupo de inadaptados.",
+      "poster": "https://image.tmdb.org/t/p/w780/jtEZi4eZxDjxcDIeMbkQ8HmvRs1.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/mKOBdgaEFguADkJhfFslY7TYxIh.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_45895431e1.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
