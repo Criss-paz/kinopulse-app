@@ -14609,6 +14609,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_640",
+      "title": "Los juegos del hambre: La balada de pájaros cantores y serpientes",
+      "year": 2023,
+      "duration": 157,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "Años antes de convertirse en el tiránico presidente de Panem, el joven Coriolanus Snow es asignado como mentor de Lucy Gray Baird, una tributo del Distrito 12.",
+      "poster": "https://image.tmdb.org/t/p/w780/z9oNYBLNa6f4MyLIkihlDSi1hxe.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/bk1TitfD4YIGrM6AvljonMCtfnl.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_bb3d38ad13.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
