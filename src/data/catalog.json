@@ -15407,6 +15407,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_672",
+      "title": "Alita: Ángel de combate",
+      "year": 2019,
+      "duration": 122,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "Un médico encuentra entre la chatarra los restos de una cyborg sin memoria. Al reconstruirla, Alita descubre que tiene habilidades de combate extraordinarias y un pasado misterioso.",
+      "poster": "https://image.tmdb.org/t/p/w780/aeoCkr6GwXLNjijUKq5VoKlKxRl.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/jXDselREPq8TOVGM4dzBBUM7xVk.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a518fa9d09.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
