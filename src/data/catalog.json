@@ -15362,6 +15362,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_669",
+      "title": "Mi novia Polly",
+      "year": 2004,
+      "duration": 90,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Un analista de riesgos extremadamente cauteloso, abandonado en su luna de miel, se enamora de una antigua compañera de escuela, una mujer impredecible y espontánea.",
+      "poster": "https://image.tmdb.org/t/p/w780/oyBhM3mNejiAAOw0LJZC8vaINA8.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/d0oHN3xA6TxOvADW64OiyYFpLOf.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_e76e99ed14.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
