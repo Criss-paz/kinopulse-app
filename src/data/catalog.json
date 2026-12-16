@@ -15127,9 +15127,9 @@
       "duration": 95,
       "category": "comedia",
       "rating": "+16",
-      "synopsis": "Tras perder su trabajo por el fraude de su empresa, un ejecutivo y su esposa se quedan sin dinero y deciden convertirse en ladrones para mantener su estilo de vida.",
-      "poster": "https://image.tmdb.org/t/p/w780/rdpDYYFvJa0vWIIfTV6OCtAd5vy.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/9srAE8f6r4Ln3i4B7QwuvaewKF.jpg",
+      "synopsis": "Un soltero que odia a los niños acepta llevar a los hijos de la mujer que le gusta en un viaje por carretera de Portland a Vancouver, y los pequeños harán todo lo posible por convertir el trayecto en una pesadilla.",
+      "poster": "https://image.tmdb.org/t/p/w780/fmRaCIjWBYJNV5gGqauljy7bLdb.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/p5ZW0xCRXO8vf1byKzSJzIOj6hm.jpg",
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_aa1d225ace.mp4",
       "type": "mp4",
       "license": "Private Stream",
@@ -15147,9 +15147,9 @@
           "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_658.es.vtt"
         }
       ],
-      "trailer": "Mp5hSi0K_r8",
       "aka": [
-        "Fun with Dick and Jane"
+        "Are We There Yet?",
+        "¿Cuándo llegamos?"
       ]
     },
     {
