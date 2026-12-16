@@ -15347,6 +15347,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_668",
+      "title": "Los locos Addams 2",
+      "year": 1993,
+      "duration": 94,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Los Addams contratan a una niñera para su nuevo bebé, sin saber que es una asesina que planea casarse con el tío Lucas para quedarse con su dinero.",
+      "poster": "https://image.tmdb.org/t/p/w780/rgTELfjzF848ZIdGjSlzryBh7wc.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/sZhTfYouKM1iV3rVbgIVEQFQogA.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_499969dcdb.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
