@@ -15377,6 +15377,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_670",
+      "title": "WALL·E",
+      "year": 2008,
+      "duration": 98,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "En un futuro lejano, un pequeño robot que limpia la Tierra abandonada se enamora de EVE, una robot exploradora, y la sigue en una aventura por el espacio que cambiará el destino de la humanidad.",
+      "poster": "https://image.tmdb.org/t/p/w780/m3gKwcubqhN8J7pLcMcCDY1YJLJ.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/nYs4ZwnJBK4AgljhvzwNz7fpr3E.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_613b5fa775.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
