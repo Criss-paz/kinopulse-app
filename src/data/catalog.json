@@ -15392,6 +15392,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_671",
+      "title": "Yo, robot",
+      "year": 2004,
+      "duration": 115,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "En 2035, un detective que desconfía de los robots investiga la muerte de un científico y sospecha que un robot podría haber violado las leyes que les impiden dañar a los humanos.",
+      "poster": "https://image.tmdb.org/t/p/w780/dV5K0s9stnKIoxERAONegjRHTKz.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/jpFcZH2eyh6gcoxCa637TrGe4bT.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_d880611e4e.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
