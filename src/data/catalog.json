@@ -15688,6 +15688,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_682",
+      "title": "Loco y estúpido amor",
+      "year": 2011,
+      "duration": 118,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Cal, un hombre de mediana edad cuya esposa le pide el divorcio, recibe la ayuda de un joven seductor para volver a conquistar mujeres, mientras toda su familia vive sus propios enredos amorosos.",
+      "poster": "https://image.tmdb.org/t/p/w780/gBFzkVslmiHVuwwjJ8cl9JZGrmg.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/vyrCniZsrXZAW08eECKIp1BMLPh.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_70f9d90561.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
