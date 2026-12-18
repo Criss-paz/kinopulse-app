@@ -16267,6 +16267,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_710",
+      "title": "La cacería",
+      "year": 2020,
+      "duration": 90,
+      "category": "suspenso",
+      "rating": "+16",
+      "synopsis": "Doce desconocidos despiertan en un bosque sin saber cómo llegaron. Pronto descubren que un grupo de millonarios los ha elegido para cazarlos como animales.",
+      "poster": "https://image.tmdb.org/t/p/w780/5WCuPRfa0h8jMT4Iu2jIIQXqllM.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/qfQ78ZKiouoM2yhAnfNblp9ijQE.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_7a654f4eb5.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
