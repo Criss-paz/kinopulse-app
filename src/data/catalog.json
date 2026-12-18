@@ -16012,6 +16012,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_693",
+      "title": "Hope: El primer impacto",
+      "year": 2026,
+      "duration": 157,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "Tras un extraño hallazgo cerca de una aislada ciudad portuaria, sus habitantes se ven envueltos en una desesperada lucha por sobrevivir.",
+      "poster": "https://image.tmdb.org/t/p/w780/hHPIefotew38oJm3YCJPAzpi26c.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/qqHFLg90IUSoTmSMpKOOW5RyqN3.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_eee71f506e.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
