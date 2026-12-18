@@ -16162,6 +16162,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_703",
+      "title": "Río",
+      "year": 2011,
+      "duration": 96,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Blu, un guacamayo azul domesticado que no sabe volar, viaja de Minnesota a Río de Janeiro para conocer a Perla, la última hembra de su especie, y vive una gran aventura.",
+      "poster": "https://image.tmdb.org/t/p/w780/scjaS4XzbGicYLYAVbhmffwZtqq.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/yoyLhm534GHsWvx5cNBDhfZdTG7.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4c43acb232.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
