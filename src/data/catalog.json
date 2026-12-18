@@ -17010,6 +17010,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4a1f1758fc.mp4",
               "type": "mp4",
               "synopsis": "Visión enfrenta a su misterioso agresor mientras investiga si Tommy Shepherd es su hijo."
+            },
+            {
+              "n": 3,
+              "title": "Reinicio",
+              "duration": 52,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f6f28441a7.mp4",
+              "type": "mp4",
+              "synopsis": "Vision y Thomas están huyendo, y Vision intenta analizar los antecedentes del joven y su posible conexión con su propio pasado. Al mismo tiempo, en el mundo digital interno, la lucha por el dominio entre las inteligencias artificiales comienza a recrudecerse."
             }
           ]
         }
