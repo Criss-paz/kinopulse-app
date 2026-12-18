@@ -17018,6 +17018,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f6f28441a7.mp4",
               "type": "mp4",
               "synopsis": "Vision y Thomas están huyendo, y Vision intenta analizar los antecedentes del joven y su posible conexión con su propio pasado. Al mismo tiempo, en el mundo digital interno, la lucha por el dominio entre las inteligencias artificiales comienza a recrudecerse."
+            },
+            {
+              "n": 4,
+              "title": "Malware",
+              "duration": 48,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f912ec1262.mp4",
+              "type": "mp4",
+              "synopsis": "Ultron consigue burlar las defensas del castillo mental e introduce código malicioso en el sistema de Visión, lo que altera su percepción de la realidad y sus recuerdos. Visión intenta distinguir los recuerdos reales de las alucinaciones creadas por el malware."
             }
           ]
         }
