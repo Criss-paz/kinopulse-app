@@ -15583,6 +15583,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_675",
+      "title": "A dos metros de ti",
+      "year": 2019,
+      "duration": 116,
+      "category": "drama",
+      "rating": "+16",
+      "synopsis": "Stella y Will, dos jóvenes con fibrosis quística, se enamoran en el hospital, pero su enfermedad los obliga a mantenerse siempre a distancia el uno del otro.",
+      "poster": "https://image.tmdb.org/t/p/w780/4F5LggLzv2VIa0MJT2ETN8bWtr2.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/cYdHaKx6Ihj1BIvbxpCxIGXfZ02.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_dec7f69f57.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
