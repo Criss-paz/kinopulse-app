@@ -17026,6 +17026,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f912ec1262.mp4",
               "type": "mp4",
               "synopsis": "Ultron consigue burlar las defensas del castillo mental e introduce código malicioso en el sistema de Visión, lo que altera su percepción de la realidad y sus recuerdos. Visión intenta distinguir los recuerdos reales de las alucinaciones creadas por el malware."
+            },
+            {
+              "n": 5,
+              "title": "Firewall",
+              "duration": 46,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_91747e2edf.mp4",
+              "type": "mp4",
+              "synopsis": "Ultrón y Jocasta unen fuerzas. Lisa ayuda a Visión para evitar que lo capturen."
             }
           ]
         }
