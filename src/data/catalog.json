@@ -16192,6 +16192,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_705",
+      "title": "Ace Ventura 2: Un loco en África",
+      "year": 1995,
+      "duration": 94,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "El detective de mascotas Ace Ventura viaja a África para encontrar un murciélago sagrado desaparecido y evitar una guerra entre dos tribus.",
+      "poster": "https://image.tmdb.org/t/p/w780/3YdCgrlLLzXYRRNZRGf5URXXb1h.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/h5Y9T4OoFpMrONhVBZvN2X2DfAB.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_bcf85d7718.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
