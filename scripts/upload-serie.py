@@ -57,6 +57,11 @@ SERIES = {
         "category": "animacion", "rating": "+16",
         "synopsis": "En medio del conflicto entre la próspera ciudad de Piltover y la oprimida ciudad subterránea de Zaun, las hermanas Vi y Powder terminan en bandos opuestos de una guerra entre tecnologías mágicas y convicciones irreconciliables.",
     },
+    "visionquest": {
+        "id": "kps_004", "title": "VisionQuest", "archivo": r"visionquest", "tmdb": "tmdb:213375", "year": 2026,
+        "category": "superheroes", "rating": "+13",
+        "synopsis": "Una versión reiniciada de Visión se esconde de quienes quieren usarlo como arma y, mientras permanece oculto, consulta a las inteligencias artificiales de su programación, entre ellas el infame Ultrón, para descubrir su verdadero propósito.",
+    },
 }
 
 MARCA = re.compile(r"(?:s(\d{1,2})[ ._-]*e(\d{1,3})|(\d{1,2})x(\d{2,3})|t(?:emporada)?[ ._-]*(\d{1,2})[ ._-]*(?:e|cap(?:itulo)?)[ ._-]*(\d{1,3}))", re.I)
