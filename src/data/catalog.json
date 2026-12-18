@@ -16147,6 +16147,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_702",
+      "title": "Caminando con dinosaurios",
+      "year": 2013,
+      "duration": 87,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Patchi, un pequeño paquirrinosaurio, crece en el Cretácico y debe superar peligros, depredadores y a su propio hermano para convertirse en el líder de su manada.",
+      "poster": "https://image.tmdb.org/t/p/w780/3PMKOPKorJXl7ZLaOyhS5xkoRzh.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/AdqdU9nexxg8obiEWQoIQQqsr4Q.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_e0568cf1bd.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
