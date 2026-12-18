@@ -15982,6 +15982,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_691",
+      "title": "El diario de la princesa",
+      "year": 2001,
+      "duration": 115,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Mia, una adolescente torpe de San Francisco, descubre que es la heredera al trono de Genovia, y su abuela, la reina, decide enseñarle a ser una princesa.",
+      "poster": "https://image.tmdb.org/t/p/w780/oD5hC5y8RNokonYxzaSWsHSDGaN.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/ktPixrzD9Rbet7Co4uUWxyR9191.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a549c99ed2.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
