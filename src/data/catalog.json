@@ -15733,6 +15733,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_685",
+      "title": "Tú + Yo: Los dos contra todos",
+      "year": 2026,
+      "duration": 95,
+      "category": "drama",
+      "rating": "+16",
+      "synopsis": "Alma, una joven de familia adinerada que en secreto sueña con el cine, conoce en la universidad a Vadim, un rebelde con un pasado turbulento. Obligados a hacer juntos una película, terminan enamorándose, pero alguien quiere separarlos.",
+      "poster": "https://image.tmdb.org/t/p/w780/eV17eCN1CM9fmGJHkfDzMsqqR0a.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/nkEhDomjmPHJSA4Tx8pxv0NlKEy.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_075aca1580.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
