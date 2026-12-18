@@ -16177,6 +16177,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_704",
+      "title": "Río 2",
+      "year": 2014,
+      "duration": 101,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Blu, Perla y sus tres hijos dejan Río de Janeiro y viajan al Amazonas, donde descubren una bandada de guacamayos azules y se enfrentan a madereros y a un viejo enemigo.",
+      "poster": "https://image.tmdb.org/t/p/w780/xx1k3kCfIs95eAMa1pglXv74cRp.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/eg2jxQ1FFi6ENDfyMIMC5odpcU0.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_3abdb5d435.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
