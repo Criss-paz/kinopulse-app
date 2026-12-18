@@ -16117,6 +16117,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_700",
+      "title": "Escalofríos",
+      "year": 2015,
+      "duration": 103,
+      "category": "fantasia",
+      "rating": "ATP",
+      "synopsis": "Zach descubre que su vecino es R. L. Stine, el autor de Escalofríos, y que los monstruos de sus libros son reales. Cuando escapan, tendrá que ayudar a encerrarlos de nuevo para salvar el pueblo.",
+      "poster": "https://image.tmdb.org/t/p/w780/ahJs4vtU4bzKTn3DrBRZ4Qfg7wS.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/6mPe4rBHzDMal2oL6hVgOBkaHz9.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0ef1f00b30.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
