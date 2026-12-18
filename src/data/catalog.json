@@ -17050,6 +17050,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_e2db425d70.mp4",
               "type": "mp4",
               "synopsis": "Su mundo interior se está desmoronando, y Vision se ve obligado a hacer sacrificios extremos para depurar su sistema y salvar a Thomas de los enemigos que los rodean."
+            },
+            {
+              "n": 8,
+              "title": "Para siempre",
+              "duration": 69,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_e3eeb002d3.mp4",
+              "type": "mp4",
+              "synopsis": "La búsqueda de Visión por abrazar su verdadera identidad llega a su fin."
             }
           ]
         }
