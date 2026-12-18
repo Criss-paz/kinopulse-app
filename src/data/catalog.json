@@ -15613,6 +15613,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_677",
+      "title": "Hillbilly, una elegía rural",
+      "year": 2020,
+      "duration": 117,
+      "category": "drama",
+      "rating": "+16",
+      "synopsis": "Un estudiante de derecho de Yale vuelve a su pueblo natal en los Apalaches por una emergencia familiar y debe enfrentar los recuerdos de su madre, su abuela y su infancia.",
+      "poster": "https://image.tmdb.org/t/p/w780/aA0D6DKIfLtXYNy94Qq2IW5NiGR.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/kCqWQ24m7TjA0RllQMn0JYrcy4a.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_dc5829ca70.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
