@@ -16237,6 +16237,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_708",
+      "title": "Nace una estrella",
+      "year": 2018,
+      "duration": 136,
+      "category": "drama",
+      "rating": "+16",
+      "synopsis": "Jackson Maine, una estrella de la música en decadencia, descubre a Ally, una cantante talentosa, y la ayuda a triunfar mientras él lucha contra sus propios demonios.",
+      "poster": "https://image.tmdb.org/t/p/w780/nQSXDc2QoIYqOaezA1XAoqf9ofO.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/dDYpjrwh1wNVQk0rEpc9P81wQt4.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_7cd88cac47.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
