@@ -16087,6 +16087,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_698",
+      "title": "Hancock",
+      "year": 2008,
+      "duration": 102,
+      "category": "superheroes",
+      "rating": "+16",
+      "synopsis": "Hancock es un superhéroe borracho y malhumorado que todos detestan, hasta que un publicista al que salva la vida decide ayudarlo a mejorar su imagen.",
+      "poster": "https://image.tmdb.org/t/p/w780/5QkoSqDPwSVWx51r2lBCUre7GzE.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/xh0ZRdnL4pSqfW73HBf97xiNEFP.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4a3c6cf471.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
