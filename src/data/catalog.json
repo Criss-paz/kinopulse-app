@@ -15952,6 +15952,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_689",
+      "title": "El diario de Greg: Las reglas de Rodrick",
+      "year": 2022,
+      "duration": 74,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Empieza un nuevo año escolar y Greg tiene que aguantar las bromas de su hermano mayor Rodrick, hasta que un secreto los obliga a llevarse bien.",
+      "poster": "https://image.tmdb.org/t/p/w780/50mgkPMIm0mCmn2F7eHsrdEPZcr.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/xEUz44bmr8EOPFQrVZ5ebxgN8Eq.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_12d6cab874.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
