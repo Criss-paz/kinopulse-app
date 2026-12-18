@@ -16102,6 +16102,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_699",
+      "title": "Furiosa: De la saga Mad Max",
+      "year": 2024,
+      "duration": 148,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "Arrebatada de su hogar cuando era niña, Furiosa cae en manos de una horda de motociclistas y crece en el desierto buscando la forma de volver a casa y vengarse.",
+      "poster": "https://image.tmdb.org/t/p/w780/tGHUlykWn9V2IIQ4ZaATIAq9VLB.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/raph7qjAGTMXaIjVxt6ZDSXRzUr.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b0f712c134.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
