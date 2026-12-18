@@ -16057,6 +16057,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_696",
+      "title": "La masacre de Texas: El origen de Leatherface",
+      "year": 2017,
+      "duration": 88,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Un adolescente de la familia Sawyer escapa de un hospital psiquiátrico con otros internos y una enfermera, en un violento viaje que lo convertirá en el infame Leatherface.",
+      "poster": "https://image.tmdb.org/t/p/w780/v7iBh6WqpfLOBFMjW126wUOhI6O.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/fIOqJeHs4iHUCwSap7wIvgRCwDl.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_7b2c0e8756.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
