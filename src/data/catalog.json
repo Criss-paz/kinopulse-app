@@ -15967,6 +15967,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_690",
+      "title": "Rojo, blanco y sangre azul",
+      "year": 2023,
+      "duration": 121,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Alex, el hijo de la presidenta de Estados Unidos, y el príncipe Enrique de Inglaterra fingen una amistad tras un escándalo público, pero lo que empieza como una rivalidad se convierte en un romance secreto.",
+      "poster": "https://image.tmdb.org/t/p/w780/5XGt6CpWpkGnGOrrjfOMhNzDDSS.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/qrnwOY3hpu3oVUUYKRgWJxTtMQ3.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6276651fb5.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
