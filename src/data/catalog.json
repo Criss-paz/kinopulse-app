@@ -15703,6 +15703,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_683",
+      "title": "Perfectos mentirosos",
+      "year": 2026,
+      "duration": 108,
+      "category": "drama",
+      "rating": "+16",
+      "synopsis": "Jude Derry llega a una universidad elitista decidida a desenmascarar los secretos de los poderosos hermanos Cash, pero acaba envuelta en engaños, tensión y un triángulo amoroso.",
+      "poster": "https://image.tmdb.org/t/p/w780/1amYmUeoBi23kGcR2pWQclEzXk2.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/qKFLZz7rnZAJuyZ9HVEhwIINftz.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_9bd0e9152c.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
