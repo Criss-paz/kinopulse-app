@@ -15568,6 +15568,21 @@
       "aka": [
         "The Pursuit of Happyness"
       ]
+    },
+    {
+      "id": "kp_674",
+      "title": "Bajo la misma estrella",
+      "year": 2014,
+      "duration": 133,
+      "category": "drama",
+      "rating": "+16",
+      "synopsis": "Hazel y Gus, dos adolescentes que se conocen en un grupo de apoyo para pacientes con cáncer, se enamoran y emprenden juntos un viaje a Ámsterdam para conocer al autor de su libro favorito.",
+      "poster": "https://image.tmdb.org/t/p/w780/wWtK2Kg4afUaQ2LVzQKsdcvJnLa.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/oQaVV7p916HO5MDI820zzs1pin9.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_158ca10ac1.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
