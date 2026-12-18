@@ -16027,6 +16027,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_694",
+      "title": "El aguador",
+      "year": 1998,
+      "duration": 90,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Bobby Boucher, un aguador ingenuo y sobreprotegido por su madre, descubre que su furia contenida lo convierte en un temible jugador de fútbol americano.",
+      "poster": "https://image.tmdb.org/t/p/w780/DbdARDOc73Qg14kszGZ12m31VM.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/rToZnQZcOckiAZst2UihDJIt591.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_cdd1bde7e0.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
