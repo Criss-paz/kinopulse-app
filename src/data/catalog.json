@@ -15997,6 +15997,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_692",
+      "title": "El diario de la princesa 2: Compromiso real",
+      "year": 2004,
+      "duration": 113,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Mia está lista para ser reina de Genovia, pero el parlamento le exige casarse en un mes si quiere el trono, justo cuando aparece un rival que también lo reclama.",
+      "poster": "https://image.tmdb.org/t/p/w780/imenGNVfZLWzLP1dIFacHXL5s3g.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/pmOXaAK8hteMlCiMZyyDJENHCZI.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a8fa9f453c.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
