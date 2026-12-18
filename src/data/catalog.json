@@ -16132,6 +16132,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_701",
+      "title": "Chicken Little",
+      "year": 2005,
+      "duration": 81,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Chicken Little, el pollito al que nadie creyó cuando dijo que el cielo se caía, intenta recuperar su reputación justo cuando el pueblo sufre una invasión extraterrestre.",
+      "poster": "https://image.tmdb.org/t/p/w780/AsDUBjrECTVstxCSGvPbwpA0I0M.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/h5Bwxe6dTVFtAFkybkd1EAB4yUW.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_490d4bd42a.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
