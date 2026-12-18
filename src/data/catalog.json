@@ -15673,6 +15673,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_681",
+      "title": "Loco por Mary",
+      "year": 1998,
+      "duration": 119,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Ted contrata a un detective para encontrar a Mary, el amor de su adolescencia, pero el detective también se enamora de ella y hará lo que sea para quedársela.",
+      "poster": "https://image.tmdb.org/t/p/w780/dqC7U1iScjkdvjWGVpLTFPpwLLV.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/egJQ3nIon5fT8wyXcKRHzvmtZpD.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_27a39d0453.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
