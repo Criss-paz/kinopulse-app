@@ -16207,6 +16207,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_706",
+      "title": "Yo soy Rocky",
+      "year": 2026,
+      "duration": 128,
+      "category": "drama",
+      "rating": "+16",
+      "synopsis": "Un actor desconocido, sin dinero ni contactos, decide que no solo escribirá Rocky, sino que él será Rocky Balboa. Rechazado una y otra vez, Sylvester Stallone lo apuesta todo por sí mismo.",
+      "poster": "https://image.tmdb.org/t/p/w780/okZinlQ2KjZNGWeBtOgttI8s9P4.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/1lnnjBCRLZzKRhQipK5zm61YkPe.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4d5ea4222e.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
