@@ -16981,6 +16981,31 @@
           ]
         }
       ]
+    },
+    {
+      "id": "kps_004",
+      "title": "VisionQuest",
+      "year": 2026,
+      "category": "superheroes",
+      "rating": "+13",
+      "synopsis": "Una versión reiniciada de Visión se esconde de quienes quieren usarlo como arma y, mientras permanece oculto, consulta a las inteligencias artificiales de su programación, entre ellas el infame Ultrón, para descubrir su verdadero propósito.",
+      "poster": "https://image.tmdb.org/t/p/w780/oi9AqvVPEIjuQW3YmoFquoQKllj.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/v50p9hearMiu6BlYfp4O7FACmXl.jpg",
+      "seasons": [
+        {
+          "n": 1,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Sin ataduras",
+              "duration": 53,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a0429cb46e.mp4",
+              "type": "mp4",
+              "synopsis": "Visión comienza un viaje de autodescubrimiento y se ve perseguido por una fuerza letal."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
