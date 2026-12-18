@@ -15598,6 +15598,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_676",
+      "title": "Gigoló por accidente: En Europa",
+      "year": 2005,
+      "duration": 83,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Deuce Bigalow viaja a Ámsterdam para visitar a su amigo T.J. y termina envuelto en la investigación de una serie de asesinatos de gigolós europeos.",
+      "poster": "https://image.tmdb.org/t/p/w780/5bkDUyb4i18pNHKP0B2rNGuAbKA.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/lQFFYowxGHXCDTbHHeIeqBoJoYL.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_91cc18a151.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
