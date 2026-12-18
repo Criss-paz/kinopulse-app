@@ -16252,6 +16252,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_709",
+      "title": "El curioso caso de Benjamin Button",
+      "year": 2008,
+      "duration": 166,
+      "category": "drama",
+      "rating": "+16",
+      "synopsis": "Benjamin Button nace con el aspecto de un anciano y rejuvenece con el paso de los años, viviendo una vida extraordinaria y un amor que desafía al tiempo.",
+      "poster": "https://image.tmdb.org/t/p/w780/42r4mwFqroFVxLmlKR4rEObYyQ6.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/oJdr0FHoLGRVNjzIkJAsYUzadad.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_9a29a2a600.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
