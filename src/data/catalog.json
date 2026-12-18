@@ -16072,6 +16072,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_697",
+      "title": "Glass Onion: Un misterio de Knives Out",
+      "year": 2022,
+      "duration": 141,
+      "category": "suspenso",
+      "rating": "+16",
+      "synopsis": "El detective Benoit Blanc viaja a una isla griega privada, invitado por un multimillonario a un juego de asesinato con sus amigos, que pronto se convierte en un crimen real.",
+      "poster": "https://image.tmdb.org/t/p/w780/yXGsWQURm614onIpb3iBcp1iLz8.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/dKqa850uvbNSCaQCV4Im1XlzEtQ.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_17238dc5f1.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
