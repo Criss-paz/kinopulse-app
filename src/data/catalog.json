@@ -15628,6 +15628,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_678",
+      "title": "La otra Zoey",
+      "year": 2023,
+      "duration": 92,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Zoey, una estudiante que no cree en el amor romántico, ve cómo el chico más popular de la universidad pierde la memoria y la confunde con su novia.",
+      "poster": "https://image.tmdb.org/t/p/w780/imQgT6ftidWJmGaSUVjmenSUMLf.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/hZgl3mdHx1kfnIIVBdgBAm2sWNI.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_96d92209be.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
