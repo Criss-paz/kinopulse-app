@@ -16042,6 +16042,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_695",
+      "title": "Viaje 2: La isla misteriosa",
+      "year": 2012,
+      "duration": 94,
+      "category": "fantasia",
+      "rating": "ATP",
+      "synopsis": "Sean recibe una señal de su abuelo desaparecido y viaja con su padrastro a una isla misteriosa llena de criaturas extrañas, volcanes y la legendaria Atlántida.",
+      "poster": "https://image.tmdb.org/t/p/w780/wEwXmWDujxN8c17GhVqi2Ho1PxB.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/fZvAroq9Vb5hhyKT6TxsjxJW7nm.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4a4c4b0d05.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
