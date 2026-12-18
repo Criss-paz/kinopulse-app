@@ -17002,6 +17002,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a0429cb46e.mp4",
               "type": "mp4",
               "synopsis": "Visión comienza un viaje de autodescubrimiento y se ve perseguido por una fuerza letal."
+            },
+            {
+              "n": 2,
+              "title": "Teseo",
+              "duration": 45,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4a1f1758fc.mp4",
+              "type": "mp4",
+              "synopsis": "Visión enfrenta a su misterioso agresor mientras investiga si Tommy Shepherd es su hijo."
             }
           ]
         }
