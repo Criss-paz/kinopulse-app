@@ -15937,6 +15937,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_688",
+      "title": "Hulk",
+      "year": 2003,
+      "duration": 137,
+      "category": "superheroes",
+      "rating": "+16",
+      "synopsis": "El científico Bruce Banner sufre un accidente con radiación gamma en su laboratorio y, desde entonces, cuando se enfurece se transforma en una enorme criatura verde de fuerza descomunal.",
+      "poster": "https://image.tmdb.org/t/p/w780/iXZq1LvlsmR9PMryzcGmOt9vuZe.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/8vQBXqDbb30qNpBcNYwTesSg75.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_e8e8fef41c.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
