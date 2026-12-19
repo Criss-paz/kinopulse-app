@@ -16357,6 +16357,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_716",
+      "title": "Gigantes de acero",
+      "year": 2011,
+      "duration": 127,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "En un futuro donde el boxeo lo disputan robots gigantes, un exboxeador y su hijo recuperan un viejo robot de chatarrería y lo convierten en un inesperado contendiente.",
+      "poster": "https://image.tmdb.org/t/p/w780/2iYS1XVm8vh5vokZhO3N4dtgODn.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/2t8uXcm5CuChOoX5gEKl918yv6I.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_70afb7b0ad.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
