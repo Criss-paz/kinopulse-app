@@ -16342,6 +16342,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_715",
+      "title": "El abogado del diablo",
+      "year": 1997,
+      "duration": 144,
+      "category": "suspenso",
+      "rating": "+16",
+      "synopsis": "Kevin Lomax, un joven abogado de Florida que nunca ha perdido un caso, es contratado por un poderoso bufete de Nueva York cuyo dueño, John Milton, esconde una identidad diabólica.",
+      "poster": "https://image.tmdb.org/t/p/w780/buJbFAw73SJGzaJBWOjAsHhZg3g.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/bFRyrzb16IqM8hTmxT0z1nCaqhr.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b50fb5ba9f.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
