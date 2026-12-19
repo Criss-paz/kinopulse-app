@@ -16297,6 +16297,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_712",
+      "title": "Caracortada",
+      "year": 1983,
+      "duration": 170,
+      "category": "drama",
+      "rating": "+16",
+      "synopsis": "Tony Montana, un refugiado cubano que llega a Miami sin nada, se abre paso con violencia en el mundo del narcotráfico hasta convertirse en un poderoso capo.",
+      "poster": "https://image.tmdb.org/t/p/w780/wemlYqPEbPXmolbv2I9tPwIrD3C.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/cCvp5Sni75agCtyJkNOMapORUQV.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_898e66516f.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
