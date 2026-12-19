@@ -16387,6 +16387,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_718",
+      "title": "Hombre al agua",
+      "year": 2018,
+      "duration": 112,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Un millonario mexicano malcriado pierde la memoria tras caer de su yate, y la madre soltera a la que humilló le hace creer que es su esposo para que trabaje y la ayude con sus hijas.",
+      "poster": "https://image.tmdb.org/t/p/w780/cwSNPmlySGDZTOyLRhPfRvQksyv.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/xiw4mTeahSbFMUgxapE9lfrBTUd.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_55671d7d65.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
