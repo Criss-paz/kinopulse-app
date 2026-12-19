@@ -16327,6 +16327,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_714",
+      "title": "Aguas profundas",
+      "year": 2022,
+      "duration": 117,
+      "category": "suspenso",
+      "rating": "+16",
+      "synopsis": "Vic y Melinda mantienen un matrimonio sin amor en el que ella tiene amantes a la vista de todos, hasta que los hombres que la rodean empiezan a desaparecer y él se convierte en sospechoso.",
+      "poster": "https://image.tmdb.org/t/p/w780/aarAi6bp8Cl3RYXy2lpeLc1hGS7.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/lcITbesmy0IBO6TXTAgQHJE6Asx.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_be9e243811.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
