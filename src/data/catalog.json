@@ -16312,6 +16312,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_713",
+      "title": "Atlantis: El imperio perdido",
+      "year": 2001,
+      "duration": 96,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Milo Thatch, un joven lingüista, se une a una expedición en busca de la legendaria Atlántida y descubre que la civilización perdida sigue viva bajo el mar.",
+      "poster": "https://image.tmdb.org/t/p/w780/eWhdEbxXnUZegYLIL7YfzBjTHMq.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/4eTiLRTYwAVQyQAjuFuf3BXAony.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6f7f868d40.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
