@@ -22,15 +22,22 @@
 }
 
 @layer components {
+  /* El tamaño sigue al ancho de la pantalla, con un mínimo para el dedo en el teléfono y un máximo
+     para que en la computadora o la TV no queden enormes. */
   .kp-btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-6 py-3 text-base font-semibold text-white backdrop-blur transition duration-200 hover:bg-white/20 md:text-lg;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-white/10 font-semibold leading-tight text-white backdrop-blur transition duration-200 hover:bg-white/20;
+    min-height: clamp(2.5rem, 2.2rem + 0.9vw, 3.25rem);
+    padding: clamp(0.5rem, 0.4rem + 0.35vw, 0.8rem) clamp(1rem, 0.8rem + 0.9vw, 1.6rem);
+    font-size: clamp(0.875rem, 0.82rem + 0.3vw, 1.125rem);
   }
   /* Barra de arriba: en el teléfono, botones redondos solo con el ícono; desde tablet, con su texto. */
   .kp-icon-btn {
     @apply h-11 w-11 shrink-0 p-0 md:h-auto md:w-auto md:px-4 md:py-2 md:text-base;
   }
   .kp-btn-sm {
-    @apply px-4 py-2 text-sm md:text-base;
+    min-height: clamp(2.125rem, 1.95rem + 0.5vw, 2.6rem);
+    padding: clamp(0.35rem, 0.3rem + 0.2vw, 0.55rem) clamp(0.8rem, 0.7rem + 0.45vw, 1.15rem);
+    font-size: clamp(0.8rem, 0.77rem + 0.2vw, 1rem);
   }
   .kp-btn-primary {
     @apply bg-pulse-red hover:bg-red-500;
@@ -167,4 +174,43 @@ video::cue {
 }
 .kp-react-float {
   animation: kp-react-float 3s ease-out forwards;
+}
+
+/* Ver juntos: el chat abierto deja ver la película detrás; abajo en el teléfono, a la derecha desde tablet. */
+.kp-party-panel {
+  background: linear-gradient(to top, rgb(0 0 0 / 0.85) 0%, rgb(0 0 0 / 0.6) 55%, rgb(0 0 0 / 0) 100%);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.9);
+}
+@media (min-width: 768px) {
+  .kp-party-panel {
+    background: linear-gradient(to left, rgb(0 0 0 / 0.8) 0%, rgb(0 0 0 / 0.55) 70%, rgb(0 0 0 / 0) 100%);
+  }
+}
+/* Los mensajes viejos se desvanecen hacia arriba en vez de cortarse. */
+.kp-chat-list {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 2.5rem);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 2.5rem);
+  scrollbar-width: thin;
+}
+
+/* Con el chat cerrado, cada mensaje nuevo aparece sobre la película y se va desvaneciendo poco a poco. */
+@keyframes kp-chat-toast {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  6% {
+    opacity: 1;
+    transform: none;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.kp-chat-toast {
+  animation: kp-chat-toast 7s ease-out forwards;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.9);
 }

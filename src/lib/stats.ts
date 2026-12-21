@@ -126,8 +126,8 @@ function post(path: string, body: object) {
   fetch(endpoint(path), { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'text/plain' }, keepalive: true }).catch(() => undefined)
 }
 
-function ping() {
-  if (document.visibilityState !== 'visible') return
+function ping(force?: unknown) {
+  if (force !== true && document.visibilityState !== 'visible') return
   post('/ping', { id: deviceId(), platform: platform(), version, watching })
 }
 
@@ -151,11 +151,12 @@ export function startHeartbeat(): () => void {
   }
 }
 
-// Called by the player: what this device is watching right now (null when it stops).
+// Called by the player: the movie playing right now, or null when it is paused, finished or closed.
+// Sent at once even with the app in the background, so a paused movie stops counting straight away.
 export function setWatching(movieId: string | null) {
   if (!statsEnabled() || watching === movieId) return
   watching = movieId
-  ping()
+  ping(true)
 }
 
 export function trackPlay(movieId: string) {

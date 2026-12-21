@@ -293,8 +293,9 @@ export default function Details({ movie, onPlay, onOpen, onBack, invite, onParty
               </button>
             </div>
           )}
-          <div data-nav-group="details-play" className="flex flex-wrap gap-3 pt-2">
-            <button data-nav data-nav-autofocus={!invite || undefined} className="kp-btn kp-btn-primary" onClick={() => guard(() => onPlay())}>
+          {/* Teléfono: dos columnas parejas, con Reproducir a todo lo ancho. Desde tablet, en fila. */}
+          <div data-nav-group="details-play" className="grid grid-flow-row-dense grid-cols-2 gap-2.5 pt-2 sm:flex sm:flex-wrap sm:gap-3">
+            <button data-nav data-nav-autofocus={!invite || undefined} className="kp-btn kp-btn-primary col-span-2" onClick={() => guard(() => onPlay())}>
               ▶ {saved ? `Continuar (${formatTimeMMSS(saved.time)})` : 'Reproducir'}
             </button>
             {saved && (
@@ -313,16 +314,17 @@ export default function Details({ movie, onPlay, onOpen, onBack, invite, onParty
               </button>
             )}
             {next && (
-              <button data-nav className="kp-btn" onClick={() => onOpen(next)}>
-                ⏭ Sigue: {next.title}
+              <button data-nav className="kp-btn col-span-2 min-w-0 sm:max-w-md" onClick={() => onOpen(next)}>
+                ⏭ <span className="truncate">Sigue: {next.title}</span>
               </button>
             )}
-            <button data-nav className="kp-btn" onClick={onBack}>
+            {/* Si quedaría sola en su fila del teléfono, ocupa todo el ancho. */}
+            <button data-nav className={`kp-btn ${[saved, statsEnabled(), movie.trailer].filter(Boolean).length % 2 === 0 ? 'col-span-2' : ''}`} onClick={onBack}>
               ← Volver
             </button>
           </div>
           {partyNote && <p className="text-sm font-medium text-pulse-amber">{partyNote}</p>}
-          <div data-nav-group="details-more" className="flex flex-wrap gap-3">
+          <div data-nav-group="details-more" className="flex flex-wrap gap-2 sm:gap-3">
             <button data-nav className={`kp-btn kp-btn-sm ${listed ? 'kp-btn-active' : ''}`} onClick={() => setInList(movie.id, !listed)} aria-pressed={listed}>
               {listed ? '★ En mi lista' : '☆ Mi lista'}
             </button>

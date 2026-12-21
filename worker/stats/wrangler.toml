@@ -16,9 +16,9 @@ ALLOWED_ORIGINS = "https://kinopulse.vercel.app,https://criss-paz.github.io,http
 # Mail (Brevo). The sender's domain must be authenticated in Brevo (DNS records of kinopulse.net).
 MAIL_FROM = "no-reply@kinopulse.net"
 MAIL_REPLY_TO = "kinopulse.net@gmail.com"
-# "1" = only the sign-in codes are sent; the release notices, request notices and weekly digest are paused
-# (since 2026-12-11, while Brevo reviews the account). "0" turns them back on.
-MAIL_ONLY_CODES = "1"
+# Which mails go out besides the sign-in codes: "request", "new" (releases) and/or "weekly", comma-separated.
+# Only the weekly digest since 2026-12-21; the release and request notices stay paused (100 mails a day).
+MAIL_KINDS = "weekly"
 # Brevo rejected the account (2026-12-12): every mail goes through Resend (RESEND_API_KEY secret).
 MAIL_PROVIDER = "resend"
 # Second provider for the codes: RESEND_API_KEY as a secret (npx wrangler secret put RESEND_API_KEY).
@@ -34,7 +34,7 @@ class_name = "PartyRoom"
 tag = "v1"
 new_sqlite_classes = ["PartyRoom"]
 
-# Every day at 00:00 UTC (18:00 in Central America): release notices, and the weekly digest on Fridays.
+# Every day at 00:00 UTC (18:00 in Central America): release notices, and the weekly digest to a seventh of the profiles.
 [triggers]
 crons = ["0 0 * * *"]
 

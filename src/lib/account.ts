@@ -1,4 +1,4 @@
-import { endpoint, statsEnabled } from './stats'
+import { deviceId, endpoint, statsEnabled } from './stats'
 import { getAppearance, setAppearance } from './appearance'
 import { onAccountStored } from './profiles'
 
@@ -159,6 +159,24 @@ export async function saveProfile(changes: ProfileChanges): Promise<{ ok: true }
 export async function logout(): Promise<void> {
   await call('/account/logout', {}).catch(() => undefined)
   store(null, null)
+}
+
+/** How many players a profile may have open at once (the worker's MAX_SCREENS). */
+export const MAX_SCREENS = 2
+
+/**
+ * The player tells the server it is open with this movie (every minute) or closed (null).
+ * 'limit' when the profile already has MAX_SCREENS other players open. Without a profile, offline
+ * or with an older worker the movie just plays: the limit never stops anyone by mistake.
+ */
+export async function claimScreen(movieId: string | null): Promise<'ok' | 'limit'> {
+  if (!accountsEnabled() || !accountToken()) return 'ok'
+  try {
+    const { status } = await call('/account/watch', { device: deviceId(), movie: movieId })
+    return status === 409 ? 'limit' : 'ok'
+  } catch {
+    return 'ok'
+  }
 }
 
 export async function deleteAccount(): Promise<boolean> {

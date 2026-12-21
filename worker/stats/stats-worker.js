@@ -16,10 +16,12 @@
 //   POST /account/verify {email, code}               with the right code: a session token and the profile
 //   GET  /account   POST /account {name, avatar, photo?, genres, favorites, notify}   (Authorization: Bearer <token>)
 //   POST /account/logout   POST /account/delete       (Bearer <token>)
+//   POST /account/watch {device, movie|null}  (Bearer <token>)  this player is open (every minute) or closed;
+//        409 when the profile already has two other players open
 //   GET  /photo?u=UID&v=N                            a profile photo (public, cached)
 //   GET  /unsubscribe?u=TOKEN&t=requests|weekly|new|all   the link at the bottom of every mail
 //   POST /account/photo/remove {uid}  (admin password)  take down a profile photo
-//   cron (wrangler.toml): daily, mails new releases to whoever asked; on Fridays, the weekly digest
+//   cron (wrangler.toml): daily, mails new releases to whoever asked, and the weekly digest to a seventh of the profiles
 //   POST /sync   {id, code?, data}                   save a device's progress and list; without code, makes a new one
 //   GET  /sync?code=XXXXXXXX                         what was saved under that code
 //   POST /party/create {movie}  (Bearer <token>)    a "Ver juntos" room for that movie: its 6-character code
@@ -491,6 +493,9 @@ const ACCOUNT_SCHEMA = [
   // the notices off; only deleting the profile removes it.
   `CREATE TABLE IF NOT EXISTS email_log (email TEXT PRIMARY KEY, first_requested INTEGER NOT NULL, last_requested INTEGER NOT NULL,
      verified_at INTEGER)`,
+  // The players open now with each profile, one row per device: at most MAX_SCREENS at once.
+  `CREATE TABLE IF NOT EXISTS screens (uid TEXT NOT NULL, device TEXT NOT NULL, movie TEXT NOT NULL, last INTEGER NOT NULL,
+     PRIMARY KEY (uid, device)) WITHOUT ROWID`,
 ]
 const ACCOUNT_MIGRATIONS = [
   `ALTER TABLE comments ADD COLUMN uid TEXT`,
@@ -499,6 +504,8 @@ const ACCOUNT_MIGRATIONS = [
   `ALTER TABLE accounts ADD COLUMN prefs TEXT NOT NULL DEFAULT '{}'`,
   // The sync code (progress, "Mi lista", seen) that goes with the profile to every device it signs in on.
   `ALTER TABLE accounts ADD COLUMN sync_code TEXT`,
+  // When this profile last got the weekly digest (each one has its own day of the week).
+  `ALTER TABLE accounts ADD COLUMN weekly_last INTEGER`,
 ]
 
 const hex = (buf) => Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('')
@@ -622,11 +629,18 @@ async function sendResend(env, to, subject, html) {
   return ok
 }
 
+// MAIL_KINDS = "weekly": the sign-in codes plus the kinds listed (request, new, weekly). Without it,
+// MAIL_ONLY_CODES = "1" sends only the codes, and with neither, everything goes out.
+function mailAllowed(env, kind) {
+  if (kind === 'code') return true
+  if (env.MAIL_KINDS !== undefined) return env.MAIL_KINDS.split(',').map((k) => k.trim()).includes(kind)
+  return env.MAIL_ONLY_CODES !== '1'
+}
+
 // to: [{email, unsub}] — one message per person, each with their own unsubscribe link.
 async function sendMail(env, db, kind, to, subject, html) {
   if (!env.MAIL_FROM || !to.length) return false
-  // MAIL_ONLY_CODES = "1": only the sign-in codes go out (the notices and the digest wait).
-  if (env.MAIL_ONLY_CODES === '1' && kind !== 'code') return false
+  if (!mailAllowed(env, kind)) return false
   // MAIL_PROVIDER = "resend": skip Brevo altogether (if it accepts mails but doesn't deliver them).
   let ok = !!env.BREVO_API_KEY && env.MAIL_PROVIDER !== 'resend'
   for (let i = 0; ok && i < to.length; i += 500) {
@@ -763,10 +777,40 @@ async function deleteAccount(db, uid) {
     // Deleting the profile also forgets the email, as the privacy note promises.
     db.prepare(`DELETE FROM email_log WHERE email = ?1`).bind(a?.email ?? ''),
     db.prepare(`DELETE FROM sessions WHERE uid = ?1`).bind(uid),
+    db.prepare(`DELETE FROM screens WHERE uid = ?1`).bind(uid),
     db.prepare(`UPDATE comments SET uid = NULL WHERE uid = ?1`).bind(uid),
     db.prepare(`UPDATE suggestions SET uid = NULL WHERE uid = ?1`).bind(uid),
     db.prepare(`DELETE FROM accounts WHERE uid = ?1`).bind(uid),
   ])
+}
+
+// At most two players open at once per profile (a movie, an episode or a "Ver juntos" room). Each
+// player renews its claim every minute while open; a closed one stops counting after SCREEN_TTL_S.
+const MAX_SCREENS = 2
+const SCREEN_TTL_S = 150
+const SCREEN_ITEM = /^kps?_\d{1,6}(_s\d{1,3}e\d{1,4})?$/
+
+async function claimScreen(db, account, body) {
+  const device = body.device
+  if (!UUID.test(device ?? '')) return { status: 400, error: 'device' }
+  if (body.movie === null) {
+    await db.prepare(`DELETE FROM screens WHERE uid = ?1 AND device = ?2`).bind(account.uid, device).run()
+    return { status: 204 }
+  }
+  if (!SCREEN_ITEM.test(body.movie ?? '')) return { status: 400, error: 'movie' }
+  const ts = now()
+  const { n } = await db
+    .prepare(`SELECT COUNT(*) AS n FROM screens WHERE uid = ?1 AND device != ?2 AND last >= ?3`)
+    .bind(account.uid, device, ts - SCREEN_TTL_S)
+    .first()
+  if (n >= MAX_SCREENS) return { status: 409, error: 'screens', max: MAX_SCREENS }
+  await db.batch([
+    db.prepare(`DELETE FROM screens WHERE uid = ?1 AND last < ?2`).bind(account.uid, ts - SCREEN_TTL_S),
+    db
+      .prepare(`INSERT INTO screens (uid, device, movie, last) VALUES (?1, ?2, ?3, ?4) ON CONFLICT (uid, device) DO UPDATE SET movie = ?3, last = ?4`)
+      .bind(account.uid, device, body.movie, ts),
+  ])
+  return { status: 200, ok: true }
 }
 
 async function photo(db, uid) {
@@ -845,15 +889,40 @@ async function dailyNotices(db, env) {
   }
   if (fresh.length) await db.prepare(`UPDATE known_movies SET announced = 1 WHERE announced = 0`).run()
 
-  // Weekly digest on Fridays: everything that arrived in the last seven days.
-  if (new Date((ts + offsetS) * 1000).getUTCDay() === 5) {
-    const week = (await db.prepare(`SELECT * FROM known_movies WHERE first_seen >= ?1 ORDER BY first_seen DESC`).bind(ts - 7 * DAY_S).all()).results
-    if (week.length) {
-      const to = (await db.prepare(`SELECT email, unsub FROM accounts WHERE n_weekly = 1`).all()).results
-      const html = mailPage(env, `Esta semana llegaron ${week.length} películas`, `<p>Lo nuevo en KinoPulse:</p>${movieList(env, week.slice(0, 20))}${week.length > 20 ? `<p>…y ${week.length - 20} más en la app.</p>` : ''}`, 'weekly')
-      await sendMail(env, db, 'weekly', to, `Lo nuevo de la semana en KinoPulse (${week.length})`, html)
-    }
-  }
+  await weeklyDigest(db, env, ts)
+}
+
+// The mail provider's daily allowance (Resend free plan: 100), sign-in codes included.
+const MAIL_PER_DAY = 100
+// Kept free for the sign-in codes of the next 24 hours.
+const MAIL_KEEP_FOR_CODES = 20
+// After this long without the digest, a profile is due for it again.
+const WEEKLY_DUE_S = 6.5 * DAY_S
+// Missed their day by up to this much (the split moved as profiles joined, or the day was full): sent the next day.
+const WEEKLY_LATE_S = 10 * DAY_S
+
+// Weekly digest, a seventh of the profiles each day: sorted by email, A… on Sunday through …Z on
+// Saturday, so nobody's inbox and no day's mail allowance gets it all at once. Each one gets what
+// arrived in the seven days before their own day.
+async function weeklyDigest(db, env, ts) {
+  if (!mailAllowed(env, 'weekly')) return
+  const week = (await db.prepare(`SELECT * FROM known_movies WHERE first_seen >= ?1 ORDER BY first_seen DESC`).bind(ts - 7 * DAY_S).all()).results
+  if (!week.length) return
+  // email is UNIQUE and always stored lowercase: one mail per address.
+  const all = (await db.prepare(`SELECT uid, email, unsub, weekly_last FROM accounts WHERE n_weekly = 1 ORDER BY email`).all()).results
+  const today = new Date((ts + offsetS) * 1000).getUTCDay()
+  const dayOfIndex = (i) => Math.floor((i * 7) / all.length)
+  const due = (a) => !a.weekly_last || a.weekly_last < ts - WEEKLY_DUE_S
+  const mine = all.filter((a, i) => dayOfIndex(i) === today && due(a))
+  const late = all.filter((a, i) => dayOfIndex(i) !== today && a.weekly_last && a.weekly_last >= ts - WEEKLY_LATE_S && due(a))
+  const { sent } = await db.prepare(`SELECT COALESCE(SUM(n), 0) AS sent FROM mail_log WHERE ts >= ?1 AND ok = 1`).bind(ts - DAY_S).first()
+  const room = Math.max(0, MAIL_PER_DAY - MAIL_KEEP_FOR_CODES - sent)
+  const to = [...mine, ...late].slice(0, room)
+  if (!to.length) return
+  const html = mailPage(env, `Esta semana llegaron ${week.length} películas`, `<p>Lo nuevo en KinoPulse:</p>${movieList(env, week.slice(0, 20))}${week.length > 20 ? `<p>…y ${week.length - 20} más en la app.</p>` : ''}`, 'weekly')
+  if (!(await sendMail(env, db, 'weekly', to, `Lo nuevo de la semana en KinoPulse (${week.length})`, html))) return
+  const stmts = to.map((a) => db.prepare(`UPDATE accounts SET weekly_last = ?2 WHERE uid = ?1`).bind(a.uid, ts))
+  for (let i = 0; i < stmts.length; i += 100) await db.batch(stmts.slice(i, i + 100))
 }
 
 async function stats(db) {
@@ -1119,9 +1188,14 @@ export default {
         const r = body ? await verifyCode(env.DB, env, body) : { status: 400 }
         return reply(r.status, r)
       }
-      if (pathname === '/account' || pathname === '/account/logout' || pathname === '/account/delete' || pathname === '/account/sync') {
+      if (pathname === '/account' || pathname === '/account/logout' || pathname === '/account/delete' || pathname === '/account/sync' || pathname === '/account/watch') {
         const account = await accountFrom(request, env.DB)
         if (!account) return reply(401, { error: 401 })
+        if (request.method === 'POST' && pathname === '/account/watch') {
+          const body = await readBody(request)
+          const r = body ? await claimScreen(env.DB, account, body) : { status: 400 }
+          return reply(r.status, r.status === 204 ? undefined : r)
+        }
         if (request.method === 'GET' && pathname === '/account') return reply(200, { profile: profileOf(account, env) })
         if (request.method === 'POST' && pathname === '/account') {
           const body = await readBody(request, MAX_PHOTO_CHARS + 5000)

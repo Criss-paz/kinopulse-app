@@ -10,6 +10,7 @@ import { Orientation } from '../lib/orientation'
 import { Pip } from '../lib/pip'
 import { isEpisodeId } from '../lib/series'
 import { useParty } from '../lib/party'
+import { claimScreen, MAX_SCREENS } from '../lib/account'
 import PartyOverlay, { actNote } from './PartyOverlay'
 
 const HIDE_AFTER = 3000
@@ -29,6 +30,8 @@ const PROBE_TIMEOUT_MS = 8000
 // and how long it must be stuck loading before the others wait for it.
 const PARTY_DRIFT_S = 2
 const PARTY_LOADING_MS = 1500
+// How often an open player renews its place among the profile's screens (the server forgets it after 150 s).
+const SCREEN_RENEW_MS = 60 * 1000
 
 // What actually went wrong, in words the viewer can act on. Only the first one is about their internet.
 const FAILURES: Record<'err_network' | 'err_decode' | 'err_format', string> = {
@@ -119,10 +122,13 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit, party
   const [nextIn, setNextIn] = useState<number | null>(null)
   // Android's floating window (picture-in-picture), when the viewer leaves the app mid-movie.
   const [pip, setPip] = useState(false)
+  // This profile already has MAX_SCREENS other players open: this one waits.
+  const [screensFull, setScreensFull] = useState(false)
+  const screensFullRef = useRef(false)
   const lastTimeRef = useRef(0)
   // With the error or "next movie" card up, its buttons own the keys, not the player shortcuts.
   const overlayRef = useRef(false)
-  overlayRef.current = error !== '' || nextIn !== null || panelOpen || !!room.ended
+  overlayRef.current = error !== '' || nextIn !== null || panelOpen || !!room.ended || screensFull
   const subs = movie.subtitles ?? []
 
   const setScrub = (t: number | null) => {
@@ -207,13 +213,33 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit, party
   }, [movie])
 
   useEffect(() => {
-    setWatching(movie.id)
     const played = window.setTimeout(() => trackPlay(movie.id), PLAY_AFTER_MS)
-    return () => {
-      window.clearTimeout(played)
-      setWatching(null)
-    }
+    return () => window.clearTimeout(played)
   }, [movie.id])
+
+  // "Viendo ahora" in the stats: only while the movie plays (loading or jumping included), not paused.
+  useEffect(() => {
+    setWatching(playing ? movie.id : null)
+  }, [playing, movie.id])
+  useEffect(() => () => setWatching(null), [])
+
+  // Two players at most per profile: this one claims its place every minute while open. Over the
+  // limit, it stops and says why; "Reintentar" claims again (e.g. after closing it on another device).
+  const claim = useCallback(async () => {
+    const full = (await claimScreen(movie.id)) === 'limit'
+    screensFullRef.current = full
+    setScreensFull(full)
+    if (full) videoRef.current?.pause()
+    return full
+  }, [movie.id])
+  useEffect(() => {
+    claim()
+    const timer = window.setInterval(claim, SCREEN_RENEW_MS)
+    return () => {
+      window.clearInterval(timer)
+      claimScreen(null)
+    }
+  }, [claim])
 
   useEffect(() => {
     const v = videoRef.current
@@ -230,7 +256,7 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit, party
     const v = videoRef.current
     const s = partySync.current
     const want = partyExpected()
-    if (!party || !v || !s || want === null || !(v.duration > 0)) return
+    if (!party || !v || !s || want === null || !(v.duration > 0) || screensFullRef.current) return
     const running = s.playing && !s.hold
     const target = Math.min(want, v.duration - 0.5)
     if (Math.abs(v.currentTime - target) > (running ? PARTY_DRIFT_S : 0.5)) v.currentTime = target
@@ -292,7 +318,7 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit, party
     if (!overlayRef.current) return
     const first = rootRef.current?.querySelector<HTMLElement>('[data-overlay] [data-nav]')
     if (first) focusEl(first)
-  }, [error, nextIn === null])
+  }, [error, nextIn === null, screensFull])
 
   // A failed load says little by itself: "network" and "format not supported" are both what a
   // browser reports when the server can't be reached. So the server is asked directly.
@@ -582,7 +608,11 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit, party
             appliedStartRef.current = true
           }
         }}
-        onPlay={() => {
+        onPlay={(e) => {
+          if (screensFullRef.current) {
+            e.currentTarget.pause()
+            return
+          }
           setPlaying(true)
           poke()
         }}
@@ -711,6 +741,33 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit, party
                 </button>
               )}
               <button data-nav className={`kp-btn ${movie.type === 'mp4' ? '' : 'kp-btn-primary'}`} onClick={onExit}>
+                ← Volver
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {screensFull && !error && (
+        <div data-overlay className="absolute inset-0 z-40 grid place-items-center bg-black/90 p-6 text-center">
+          <div className="flex max-w-xl flex-col items-center gap-5">
+            <p className="text-4xl">📺📺</p>
+            <p className="text-xl font-bold text-white md:text-2xl">Tu cuenta ya se está usando en {MAX_SCREENS} pantallas</p>
+            <p className="text-white/70">
+              Con un mismo correo se puede ver en {MAX_SCREENS} dispositivos a la vez (películas, series o salas de Ver juntos). Cierra la película en
+              alguno de ellos y vuelve a intentarlo.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <button
+                data-nav
+                data-nav-autofocus
+                className="kp-btn kp-btn-primary"
+                onClick={async () => {
+                  if (!(await claim()) && !party) videoRef.current?.play().catch(() => setPlaying(false))
+                }}
+              >
+                ⟳ Reintentar
+              </button>
+              <button data-nav className="kp-btn" onClick={onExit}>
                 ← Volver
               </button>
             </div>
