@@ -8,7 +8,7 @@ import { getLibrary, hideSeen, setHideSeen } from '../lib/library'
 import { getAllProgress } from '../lib/progress'
 import { categoryOrder, doomsdayPath, nextInSaga, sagaOf, similarTo } from '../lib/sagas'
 import { cachedRatings, ratingScore, refreshRatings } from '../lib/social'
-import { cachedProfile } from '../lib/account'
+import { accountToken, cachedProfile } from '../lib/account'
 import { focusFirst } from '../lib/spatial'
 import { cachedTop, refreshTop, sendSuggestion, statsEnabled } from '../lib/stats'
 import { makeSearch } from '../lib/search'
@@ -22,6 +22,8 @@ interface Props {
   selectedCategory: string
   onSelectCategory: (id: string) => void
   onOpenMore: () => void
+  /** Abre «Mi perfil» para entrar con el correo (pedir películas lo necesita). */
+  onSignIn: () => void
   onOpenSeries: (s: Series) => void
   /** Película que se abrió por última vez: al volver, el foco regresa a su tarjeta. */
   lastOpenedId?: string
@@ -119,10 +121,33 @@ function heroPicks(): { picks: Movie[]; personal: boolean } {
 }
 
 // A search that didn't find the movie: instead of a dead end, a button to ask for it.
-function RequestMovie({ query, none, small = false }: { query: string; none: boolean; small?: boolean }) {
+function RequestMovie({ query, none, small = false, onSignIn }: { query: string; none: boolean; small?: boolean; onSignIn: () => void }) {
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
   if (!statsEnabled() || kidsMode() || query.length < 2) {
     return none ? <p className="py-12 text-center text-white/60">No encontramos «{query}» en el catálogo.</p> : null
+  }
+  // Pedir películas es solo para perfiles con correo.
+  if (!accountToken()) {
+    const signIn = (
+      <button data-nav className={`kp-btn ${small ? 'kp-btn-sm' : 'kp-btn-primary'}`} onClick={onSignIn}>
+        ✉ Entrar con mi correo para pedirla
+      </button>
+    )
+    return small ? (
+      <div data-nav-group="request-movie" className="flex flex-wrap items-center gap-3 pt-6 text-white/60">
+        <span>¿No es la que buscabas?</span>
+        {signIn}
+      </div>
+    ) : (
+      <div data-nav-group="request-movie" className="mx-auto my-6 flex max-w-xl flex-col items-center gap-4 rounded-2xl bg-white/5 p-6 text-center ring-1 ring-white/10">
+        <span className="text-4xl">🎬</span>
+        <p className="text-lg text-white">
+          {none ? <>Lo sentimos, «{query}» todavía no está en KinoPulse.</> : <>No encontramos una película llamada «{query}».</>}
+        </p>
+        <p className="text-white/60">Crea tu perfil gratis con tu correo y pídela: te avisamos cuando la subamos.</p>
+        {signIn}
+      </div>
+    )
   }
   const ask = async () => {
     setState('sending')
@@ -158,7 +183,7 @@ function RequestMovie({ query, none, small = false }: { query: string; none: boo
   )
 }
 
-export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, onSelectCategory, onOpenMore, onOpenSeries, lastOpenedId }: Props) {
+export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, onSelectCategory, onOpenMore, onSignIn, onOpenSeries, lastOpenedId }: Props) {
   const [, setTick] = useState(0)
   const [carousel, setCarousel] = useState(heroPicks)
   const [heroIndex, setHeroIndex] = useState(0)
@@ -488,7 +513,7 @@ export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, on
             {selectedCategory === SERIES && !canWatchSeries() && (
               <p className="py-3 text-white/70">🔒 Para ver series entra con tu correo en <b>Más → Mi perfil</b>. Es gratis y toma un minuto.</p>
             )}
-            {q !== '' && seriesHits.length === 0 && (filteredMovies.length === 0 || onlyLoose) && <RequestMovie key={q} query={searchQuery.trim()} none={filteredMovies.length === 0} />}
+            {q !== '' && seriesHits.length === 0 && (filteredMovies.length === 0 || onlyLoose) && <RequestMovie key={q} query={searchQuery.trim()} none={filteredMovies.length === 0} onSignIn={onSignIn} />}
             {filteredMovies.length === 0 ? (
               q === '' && selectedCategory !== SERIES && (
                 <p className="py-12 text-center text-white/60">
@@ -502,7 +527,7 @@ export default function Home({ onOpen, onPlay, searchQuery, selectedCategory, on
                 {filteredMovies.map((m) => renderCard(m))}
               </div>
             )}
-            {q !== '' && filteredMovies.length > 0 && !onlyLoose && <RequestMovie key={q} query={searchQuery.trim()} none={false} small />}
+            {q !== '' && filteredMovies.length > 0 && !onlyLoose && <RequestMovie key={q} query={searchQuery.trim()} none={false} small onSignIn={onSignIn} />}
           </section>
         ) : (
           <>

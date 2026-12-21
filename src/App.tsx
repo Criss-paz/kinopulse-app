@@ -273,6 +273,7 @@ export default function App() {
           selectedCategory={selectedCategory}
           onSelectCategory={setSelectedCategory}
           onOpenMore={() => setView('more')}
+          onSignIn={() => setView('profile')}
           onOpenSeries={openSeries}
           lastOpenedId={selectedMovie?.id}
         />

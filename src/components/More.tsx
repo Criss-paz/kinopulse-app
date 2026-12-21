@@ -166,6 +166,16 @@ export default function More({ onBack, onOpenProfile, onAddProfile }: { onBack: 
             <section className="kp-panel md:col-span-2">
               <h2 className="kp-panel-title">🎬 ¿Qué película quieres ver aquí?</h2>
               <p className="text-white/70">Escribe el nombre de la película (y el año, si lo sabes) que te gustaría que agreguemos. Leemos todas las sugerencias.</p>
+              {/* Pedir películas es solo para perfiles con correo. */}
+              {!profile && (
+                <>
+                  <p className="text-white/70">Para pedir películas necesitas tu perfil con correo (es gratis y toma un minuto). Te avisamos cuando la subamos.</p>
+                  <button data-nav className="kp-btn kp-btn-primary" onClick={onOpenProfile}>
+                    ✉ Entrar con mi correo
+                  </button>
+                </>
+              )}
+              {profile && (
               <form
                 className="flex w-full flex-wrap items-center gap-3"
                 onSubmit={(e) => {
@@ -193,6 +203,7 @@ export default function More({ onBack, onOpenProfile, onAddProfile }: { onBack: 
                   {ideaState === 'sending' ? 'Enviando…' : 'Enviar sugerencia'}
                 </button>
               </form>
+              )}
               {ideaState === 'sent' && <p className="font-medium text-pulse-cyan">¡Gracias! Recibimos tu sugerencia. Puedes enviar otra cuando quieras.</p>}
               {ideaState === 'failed' && (
                 <p className="text-pulse-amber">No se pudo enviar. Revisa tu conexión o inténtalo mañana (hay un límite de 5 sugerencias por día).</p>

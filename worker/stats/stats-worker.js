@@ -4,7 +4,7 @@
 //   POST /play   {id, movie}                         a movie was actually watched (not just opened)
 //   POST /report {id, movie, kind, platform}         a movie failed to play, or the viewer reported a problem with it
 //   GET  /top                                        ids of the most watched movies of the last 30 days (public, no counts)
-//   POST /suggest {id, text}                         a movie a viewer would like added (a few per device and day)
+//   POST /suggest {id, text}  (Bearer <token>)       a movie a signed-in viewer would like added (a few per device and day)
 //   POST /suggest/done {sid}  (admin password)       mark a suggestion as handled, so it leaves the list
 //   POST /rate   {id, movie, stars}                  this device's 1-5 stars for a movie (0 takes them back)
 //   GET  /ratings                                    average and count of every rated movie (public)
@@ -210,12 +210,14 @@ async function suggest(db, body, ua, request) {
   // Plain text only: control characters out, spaces collapsed.
   const clean = text.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, MAX_SUGGESTION_CHARS)
   if (clean.length < 2) return false
+  // Only profiles with an email may ask for movies.
+  const account = await accountFrom(request, db)
+  if (!account) return false
   const ts = now()
   const day = dayOf(ts)
   const { n } = await db.prepare(`SELECT COUNT(*) AS n FROM suggestions WHERE day = ?1 AND id = ?2`).bind(day, id).first()
   if (n >= MAX_SUGGESTIONS_PER_DAY) return false
-  const account = await accountFrom(request, db)
-  await db.prepare(`INSERT INTO suggestions (day, id, text, created, uid) VALUES (?1, ?2, ?3, ?4, ?5)`).bind(day, id, clean, ts, account?.uid ?? null).run()
+  await db.prepare(`INSERT INTO suggestions (day, id, text, created, uid) VALUES (?1, ?2, ?3, ?4, ?5)`).bind(day, id, clean, ts, account.uid).run()
   return true
 }
 
