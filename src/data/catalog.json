@@ -18658,6 +18658,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_d097eb5032.mp4",
               "type": "mp4",
               "synopsis": "Jesús da un último sermón en Pascua, y los líderes religiosos intentan usar sus palabras contra él."
+            },
+            {
+              "n": 4,
+              "title": "La misma moneda",
+              "duration": 55,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_262754ba13.mp4",
+              "type": "mp4",
+              "synopsis": "Con temor a las protestas públicas y a pasar más vergüenzas, Caifás decide arrestar a Jesús en la noche. El único problema es que nadie sabe dónde está."
             }
           ]
         }
