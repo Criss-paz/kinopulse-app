@@ -16839,6 +16839,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_721",
+      "title": "Doctor Sueño",
+      "year": 2019,
+      "duration": 152,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Años después de los horrores del hotel Overlook, Dan Torrance lucha contra sus traumas hasta que conoce a Abra, una niña con su mismo don, y juntos deben enfrentar a un culto que se alimenta de niños con el resplandor.",
+      "poster": "https://image.tmdb.org/t/p/w780/jgXQPs0FaWWxsRadFN7VBDTxwC.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/ap6Zc5NDOfbZaMhkRDyghbGeLf0.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_fa9bcbdc82.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
