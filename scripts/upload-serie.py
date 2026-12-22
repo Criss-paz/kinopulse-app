@@ -72,6 +72,11 @@ SERIES = {
         "category": "suspenso", "rating": "+18",
         "synopsis": "Diez años después de fingir su muerte, Dexter Morgan vive con otro nombre en un pequeño pueblo nevado de Nueva York, pero la llegada inesperada de su hijo Harrison y un crimen local despiertan al Pasajero Oscuro.",
     },
+    "los-elegidos": {
+        "id": "kps_007", "title": "Los elegidos", "archivo": r"the.chosen", "tmdb": "tmdb:85077", "year": 2019,
+        "category": "drama", "rating": "+13",
+        "synopsis": "La vida de Jesús contada a través de quienes lo conocieron: pescadores, recaudadores de impuestos, marginados y líderes religiosos cuyas vidas cambian para siempre al cruzarse con él.",
+    },
 }
 
 MARCA = re.compile(r"(?:s(\d{1,2})[ ._-]*e(\d{1,3})|(\d{1,2})x(\d{2,3})|t(?:emporada)?[ ._-]*(\d{1,2})[ ._-]*(?:e|cap(?:itulo)?)[ ._-]*(\d{1,3}))", re.I)
