@@ -18650,6 +18650,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4ac5dbdefa.mp4",
               "type": "mp4",
               "synopsis": "¿Para qué matar a Jesús si Roma puede hacerlo por ti? Mientras el sumo sacerdote judío conspira para derrotarlo, Jesús voltea el juego y ataca primero."
+            },
+            {
+              "n": 3,
+              "title": "Desgracias",
+              "duration": 59,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_d097eb5032.mp4",
+              "type": "mp4",
+              "synopsis": "Jesús da un último sermón en Pascua, y los líderes religiosos intentan usar sus palabras contra él."
             }
           ]
         }
