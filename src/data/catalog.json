@@ -16854,6 +16854,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_722",
+      "title": "El gato con sombrero",
+      "year": 2026,
+      "duration": 109,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "Un día de lluvia, dos hermanos aburridos reciben la visita de un gato con sombrero que llega dispuesto a divertirlos, aunque su caos amenaza con poner la casa patas arriba antes de que vuelva su madre.",
+      "poster": "https://image.tmdb.org/t/p/w780/s1ROQLMLPUzED76XqBdgG6ymGrf.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/9y9o686DsQg0KzPtERzcW7Cf8IE.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_34213944ab.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
