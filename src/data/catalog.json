@@ -18666,6 +18666,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_262754ba13.mp4",
               "type": "mp4",
               "synopsis": "Con temor a las protestas públicas y a pasar más vergüenzas, Caifás decide arrestar a Jesús en la noche. El único problema es que nadie sabe dónde está."
+            },
+            {
+              "n": 5,
+              "title": "Por mi culpa",
+              "duration": 47,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6ddd27ff99.mp4",
+              "type": "mp4",
+              "synopsis": "La decisión de arrestar a Jesús resulta en un debate intenso. Los soldados romanos rastrean a una multitud revoltosa. Samuel obtiene ayuda de alguien inesperado."
             }
           ]
         }
