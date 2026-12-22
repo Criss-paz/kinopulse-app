@@ -18106,6 +18106,103 @@
           ]
         }
       ]
+    },
+    {
+      "id": "kps_006",
+      "title": "Dexter: New Blood",
+      "year": 2021,
+      "category": "suspenso",
+      "rating": "+18",
+      "synopsis": "Diez años después de fingir su muerte, Dexter Morgan vive con otro nombre en un pequeño pueblo nevado de Nueva York, pero la llegada inesperada de su hijo Harrison y un crimen local despiertan al Pasajero Oscuro.",
+      "poster": "https://image.tmdb.org/t/p/w780/9EBKgrFIsCFSV1RZKWhYUdbtGiv.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/e6v08948EZVvLrx0sWpmglguY9e.jpg",
+      "seasons": [
+        {
+          "n": 1,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Ola de frío",
+              "duration": 58,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a55ebccd65.mp4",
+              "type": "mp4",
+              "synopsis": "En la última década, Dexter ha estado viviendo una vida en un pueblo pequeño con una nueva identidad. Cuando un personaje local importante se comporta imprudentemente, y un extraño aparece, él se pregunta si puede reprimir los impulsos asesinos."
+            },
+            {
+              "n": 2,
+              "title": "Las peores circunstancias",
+              "duration": 53,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_3aaab620c5.mp4",
+              "type": "mp4",
+              "synopsis": "La cabaña de Dexter se convierte en la base de operaciones cuando un caso de una persona desaparecida se convierte en una escena del crimen. Mientras tanto, Dexter está tratando de reunirse con su hijo, Harrison."
+            },
+            {
+              "n": 3,
+              "title": "Señales de humo",
+              "duration": 52,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_5bc18a74a2.mp4",
+              "type": "mp4",
+              "synopsis": "La investigación que Dexter ha causado le está dificultando hacer las cosas bien con Harrison, quien se ha vuelto reconocido en la escuela como un miembro del equipo de lucha. Una creadora de podcasts se hace amiga de la novia del jefe de policía."
+            },
+            {
+              "n": 4,
+              "title": "Héroe se escribe con Hache",
+              "duration": 45,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f0ad505a90.mp4",
+              "type": "mp4",
+              "synopsis": "El padre de la persona que mató Dexter hace un anuncio sorprendente. Mientras tanto, Harrison es considerado un héroe para toda la ciudad después de estar involucrado en un incidente en la escuela. Angela ahonda en un caso de personas desaparecidas."
+            },
+            {
+              "n": 5,
+              "title": "Huida",
+              "duration": 58,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1b5145fbea.mp4",
+              "type": "mp4",
+              "synopsis": "La forma en que Dexter protege a su hijo de las drogas desata a su Pasajero Oscuro."
+            },
+            {
+              "n": 6,
+              "title": "Demasiados sándwiches de atún",
+              "duration": 59,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_032385049c.mp4",
+              "type": "mp4",
+              "synopsis": "Alguien ha descubierto la identidad secreta de Jim Lindsay en Iron Lake."
+            },
+            {
+              "n": 7,
+              "title": "La piel en sus dientes",
+              "duration": 46,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0307a41459.mp4",
+              "type": "mp4",
+              "synopsis": "Un asesino en serie hace que Dexter se convierta de depredador en protector."
+            },
+            {
+              "n": 8,
+              "title": "El gran juego",
+              "duration": 44,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_51bdc4cefd.mp4",
+              "type": "mp4",
+              "synopsis": "Dexter lucha por su vida en los bosques de Iron Lake."
+            },
+            {
+              "n": 9,
+              "title": "El negocio familiar",
+              "duration": 58,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_2a11928781.mp4",
+              "type": "mp4",
+              "synopsis": "Dexter y Harrison están más unidos que nunca durante las fiestas navideñas, poniéndolos en la mira de un asesino en serie. Angela comienza a preguntarse si Iron Lake es el lugar acogedor y seguro que siempre pensó que era."
+            },
+            {
+              "n": 10,
+              "title": "Pecados del Padre",
+              "duration": 58,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0ef23489dc.mp4",
+              "type": "mp4",
+              "synopsis": "Dexter y Harrison intentan vivir una vida normal en un lugar que han descubierto que no es tan normal como pensaban. ¿Vivirán felices para siempre, a pesar de todas las amenazas que se les presenten? Final de temporada."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
