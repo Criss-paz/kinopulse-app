@@ -77,6 +77,11 @@ SERIES = {
         "category": "drama", "rating": "+13",
         "synopsis": "La vida de Jesús contada a través de quienes lo conocieron: pescadores, recaudadores de impuestos, marginados y líderes religiosos cuyas vidas cambian para siempre al cruzarse con él.",
     },
+    "juego-de-tronos": {
+        "id": "kps_008", "title": "Juego de tronos", "archivo": r"juego.de.tronos|game.of.thrones", "tmdb": "tmdb:1399", "year": 2011,
+        "category": "fantasia", "rating": "+18",
+        "synopsis": "Nueve familias nobles luchan por el control del Trono de Hierro en los Siete Reinos de Poniente, mientras un antiguo enemigo despierta más allá del Muro y una joven exiliada planea recuperar el trono de su dinastía.",
+    },
 }
 
 MARCA = re.compile(r"(?:s(\d{1,2})[ ._-]*e(\d{1,3})|(\d{1,2})x(\d{2,3})|t(?:emporada)?[ ._-]*(\d{1,2})[ ._-]*(?:e|cap(?:itulo)?)[ ._-]*(\d{1,3}))", re.I)
