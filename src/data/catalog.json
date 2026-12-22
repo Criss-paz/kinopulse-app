@@ -18203,6 +18203,172 @@
           ]
         }
       ]
+    },
+    {
+      "id": "kps_005",
+      "title": "Dexter: Resurrección",
+      "year": 2025,
+      "category": "suspenso",
+      "rating": "+18",
+      "synopsis": "Dexter Morgan despierta de un coma y, al descubrir que su hijo Harrison huyó, viaja a Nueva York para encontrarlo antes de que la policía llegue a él. Allí se topa con un misterioso multimillonario que reúne a los asesinos en serie más peligrosos del país.",
+      "poster": "https://image.tmdb.org/t/p/w780/9g3aBbdil24htceqmx7xLdFISOj.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/vcpj6rRDS93ImHCLPY8bwBuFGjR.jpg",
+      "seasons": [
+        {
+          "n": 1,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Latido",
+              "duration": 52,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f133f8b5f4.mp4",
+              "type": "mp4",
+              "synopsis": "Dexter Morgan despierta de un coma de diez semanas. Durante una dolorosa recuperación se entera que su hijo huyo a Nueva York."
+            },
+            {
+              "n": 2,
+              "title": "Tímido Ante La Cámara",
+              "duration": 48,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_e5c7e9d846.mp4",
+              "type": "mp4",
+              "synopsis": "En Nueva York, Dexter se integra a la comunidad de viajes compartidos para rastrear a un asesino en serie. Harrison se ve arrastrado por la culpa de un arrebato violento."
+            },
+            {
+              "n": 3,
+              "title": "Órdenes De Copiloto",
+              "duration": 52,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6c85344e08.mp4",
+              "type": "mp4",
+              "synopsis": "Siguiendo buscando al asesino en serie, Dexter debe equilibrar cuidadosamente los intentos de Blessing Kamara de ayudarlo a aclimatarse. Mientras tanto, Harrison se involucra más profundamente en la investigación policial."
+            },
+            {
+              "n": 4,
+              "title": "Llámame \"Red\"",
+              "duration": 67,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_eb6ec3c476.mp4",
+              "type": "mp4",
+              "synopsis": "Dexter asiste a una misteriosa reunión, organizada por una figura muy influyente con ambiciones macabras. Harrison continúa luchando con la creciente culpa y presión en el trabajo."
+            },
+            {
+              "n": 5,
+              "title": "Hormona asesina",
+              "duration": 50,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_16fc29222c.mp4",
+              "type": "mp4",
+              "synopsis": "Un encuentro empuja a Harrison aún más hacia su propia oscuridad, aumentando su miedo a ser arrestado. Mientras tanto, Batista se acerca y Dexter persigue una peligrosa conexión con un seductor asesino, creyendo que operan bajo un código similar."
+            },
+            {
+              "n": 6,
+              "title": "El gato y el ratón",
+              "duration": 57,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_181f122822.mp4",
+              "type": "mp4",
+              "synopsis": "Mientras Dexter se acerca a un asesino narcisista, Harrison enfrenta una crisis de identidad al intentar encontrar su lugar en el mundo. Batista persigue la conexión entre el Carnicero de la Bahía y los recientes asesinatos en Nueva York."
+            },
+            {
+              "n": 7,
+              "title": "Corrección de Rumbo",
+              "duration": 54,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c9248c7188.mp4",
+              "type": "mp4",
+              "synopsis": "Dexter descubre información inquietante y Harrison contempla su futuro."
+            },
+            {
+              "n": 8,
+              "title": "La Sala de Asesinatos Donde Sucede",
+              "duration": 46,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1f06a255b7.mp4",
+              "type": "mp4",
+              "synopsis": "Dexter redirige su atención para ser un mejor padre. Claudette investiga el pasado tumultuoso de Miami Metro, acercándose a la verdad. Mientras, Prater descubre información que podría poner a Harrison en grave peligro."
+            },
+            {
+              "n": 9,
+              "title": "Tocado por Angel",
+              "duration": 48,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_da8fa7dd57.mp4",
+              "type": "mp4",
+              "synopsis": "Prater y Charley revelan que conocen una información crucial, lo que obliga a Dexter a tomar medidas extremas. Sin embargo, mientras Dexter intenta concertar una reunión con Prater, Harrison se ve cada vez más envuelto en la trama."
+            },
+            {
+              "n": 10,
+              "title": "Y Justicia para Todos...",
+              "duration": 47,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_79ef76c8b9.mp4",
+              "type": "mp4",
+              "synopsis": "La lealtad de Charley hacia Prater llega al límite, lo que le obliga a tomar una decisión. Dexter y Harrison se enfrentan en una confrontación final, asumiendo las consecuencias de su oscuridad. Final de temporada."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Negocio arriesgado",
+              "duration": 52,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_25f8e9e49f.mp4",
+              "type": "mp4",
+              "synopsis": "Dexter lucha por encontrar un propósito más allá de la caza mientras Harrison comienza su carrera en el NYPD. Un nuevo asesino descarado pone a la ciudad en alerta."
+            },
+            {
+              "n": 2,
+              "title": "Caído",
+              "duration": 59,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1f43ac5fa5.mp4",
+              "type": "mp4",
+              "synopsis": "Mientras afronta su crisis de mediana edad, Dexter no encuentra consuelo alguno, ya que el «Asesino de los Cinco Distritos» tiene en vilo a la ciudad de Nueva York. Por su parte, su hijo Harrison empieza a trabajar en la Unidad de Homicidios de la Policía de Nueva York."
+            },
+            {
+              "n": 3,
+              "title": "Vive libre y muere",
+              "duration": 57,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_d46a2662ee.mp4",
+              "type": "mp4",
+              "synopsis": "Dexter se acerca cada vez más a un asesino despiadado que aterroriza a la ciudad, pero solo cuenta con una pista fugaz como punto de partida. Harrison se va acostumbrando a su nuevo puesto en la Policía de Nueva York."
+            },
+            {
+              "n": 4,
+              "title": "Sangre joven",
+              "duration": 62,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0b2d9f9948.mp4",
+              "type": "mp4",
+              "synopsis": "Harrison se ve envuelto en una espiral de errores de principiante y presión por parte de las autoridades cuando la investigación policial oficial y la propia caza de Dexter se cruzan de forma peligrosa."
+            },
+            {
+              "n": 5,
+              "title": "Cosas del pasado",
+              "duration": 55,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_bdb4e8d527.mp4",
+              "type": "mp4",
+              "synopsis": "Las viejas amenazas y los nuevos enemigos obligan a Dexter a tomar una decisión radical para ocultar su identidad."
+            },
+            {
+              "n": 6,
+              "title": "Ataqué de pánico",
+              "duration": 65,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_598cfe2028.mp4",
+              "type": "mp4",
+              "synopsis": "Dexter plays a dangerous game as The Five Borough Killer strikes again."
+            },
+            {
+              "n": 7,
+              "title": "Que empiece el juego",
+              "duration": 57,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_ce834b3726.mp4",
+              "type": "mp4",
+              "synopsis": "Dexter sparks a dangerous game of cat & mouse with The Five Borough Killer."
+            },
+            {
+              "n": 8,
+              "title": "Regla número uno",
+              "duration": 55,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_89d91c3d6b.mp4",
+              "type": "mp4",
+              "synopsis": "Dexter and The Five Borough Killer escalate their dangerous rivalry."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
