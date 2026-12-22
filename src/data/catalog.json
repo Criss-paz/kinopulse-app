@@ -18369,6 +18369,291 @@
           ]
         }
       ]
+    },
+    {
+      "id": "kps_007",
+      "title": "Los elegidos",
+      "year": 2019,
+      "category": "drama",
+      "rating": "+13",
+      "synopsis": "La vida de Jesús contada a través de quienes lo conocieron: pescadores, recaudadores de impuestos, marginados y líderes religiosos cuyas vidas cambian para siempre al cruzarse con él.",
+      "poster": "https://image.tmdb.org/t/p/w780/8HxCkZUk93WqP1J2naEewnjoRmN.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/2YQFwn9aF7huTFHxn9lFTAn14F.jpg",
+      "seasons": [
+        {
+          "n": 1,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Te he llamado por tu nombre",
+              "duration": 55,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a6cc57c57d.mp4",
+              "type": "mp4",
+              "synopsis": "Dos hermanos luchan con sus deudas fiscales con Roma mientras una mujer en el Barrio Rojo lucha con sus demonios."
+            },
+            {
+              "n": 2,
+              "title": "Shabat",
+              "duration": 39,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c48d478760.mp4",
+              "type": "mp4",
+              "synopsis": "Matthew valida las afirmaciones de Simon con Praetor Quintus, Nicodemo investiga el milagro reportado en el Barrio Rojo y Mary recibe invitados sorpresa en su cena de Shabat."
+            },
+            {
+              "n": 3,
+              "title": "Jesús ama a los niños pequeños",
+              "duration": 30,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_35a5b7e26b.mp4",
+              "type": "mp4",
+              "synopsis": "Jesús se hace amigo y enseña al grupo de niños que descubren su campamento en las afueras de Capernaum."
+            },
+            {
+              "n": 4,
+              "title": "La roca sobre la que está construida",
+              "duration": 55,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a30e2e74a6.mp4",
+              "type": "mp4",
+              "synopsis": "Con su vida y su familia amenazados por Roma, Simon pasa una última noche pescando en un intento desesperado por saldar sus deudas. Andrew ve un rostro familiar esperándolos en las costas de Galilea."
+            },
+            {
+              "n": 5,
+              "title": "El regalo de boda",
+              "duration": 55,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_312db40257.mp4",
+              "type": "mp4",
+              "synopsis": "Nicodemo interroga a Juan el Bautista mientras Jesús y sus alumnos se dirigen a la celebración de una boda en Caná. Cuando el vino se acaba, María le pide a su hijo que intervenga en nombre de la familia del novio."
+            },
+            {
+              "n": 6,
+              "title": "Compasión indescriptible",
+              "duration": 52,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c185d725bb.mp4",
+              "type": "mp4",
+              "synopsis": "Después de presenciar la curación de un leproso en el camino a Capernaum, una mujer obliga a su amigo paralítico a través de la multitud a encontrarse con Jesús."
+            },
+            {
+              "n": 8,
+              "title": "Soy él",
+              "duration": 60,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_7b9492cd2b.mp4",
+              "type": "mp4",
+              "synopsis": "Jesús y sus alumnos completan sus preparativos y parten de Capernaum hacia Samaria. Jesús se encuentra con una mujer que sufre en el pozo de Jacob y le anuncia que Él es el Mesías."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "episodes": [
+            {
+              "n": 2,
+              "title": "Te vi",
+              "duration": 53,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_ac4099b5d2.mp4",
+              "type": "mp4",
+              "synopsis": "Una persona misteriosa desea conocer a Jesús; pero sus discípulos tienen dudas. La tensión aumenta entre Simón y Mateo. El grupo se dirige a una nueva ciudad; y se propaga la noticia de que la fama de Jesús aumenta."
+            },
+            {
+              "n": 3,
+              "title": "Mateo 4:24",
+              "duration": 37,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_cf8116d904.mp4",
+              "type": "mp4",
+              "synopsis": "Llega la noche tras un largo día; y los discípulos ayudan a Jesús a lidiar con la multitud que espera ser sanada. En la fogata; durante la cena; el grupo intenta conocerse mejor; pero la tensión explota."
+            },
+            {
+              "n": 4,
+              "title": "La oportunidad perfecta",
+              "duration": 59,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b19ee5d5ba.mp4",
+              "type": "mp4",
+              "synopsis": "Jesús y sus discípulos se dirigen a Jerusalén para celebrar la Fiesta de los Tabernáculos. Un nuevo enemigo los sigue; y un enemigo familiar espera."
+            },
+            {
+              "n": 5,
+              "title": "Espíritu",
+              "duration": 48,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_acecb274f9.mp4",
+              "type": "mp4",
+              "synopsis": "Tras agitar las aguas; Simón el Cananeo; Atticus y Samuel persiguen a Jesús. Juan el Bautista visita al grupo le dice a Jesús su peligrosa misión. Mientras tanto; en el campamento; María Magdalena queda devastada tras el encuentro con un extraño misterioso y peligroso."
+            },
+            {
+              "n": 6,
+              "title": "Ilegal",
+              "duration": 45,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1f45789eb8.mp4",
+              "type": "mp4",
+              "synopsis": "Mateo y Simón intentan llevarse bien mientras buscan a María en lugares oscuros. El grupo teme por María mientras lidia con la falta de comida y las noticias negativas sobre Juan el Bautista. Jesús sigue perturbando a los fariseos en numerosas regiones."
+            },
+            {
+              "n": 7,
+              "title": "Enfrentamiento",
+              "duration": 43,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_5f0715b5c4.mp4",
+              "type": "mp4",
+              "synopsis": "Quinto descubre el paradero de Jesús y envía a Gaius para arrestarlo. Los discípulos pierden el control al discutir sobre cómo responder. Andrés y Felipe se encuentran con viejos amigos mientras buscan información sobre el lugar a donde llevaron a Jesús."
+            },
+            {
+              "n": 8,
+              "title": "Más allá de las montañas",
+              "duration": 57,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_e002763c0a.mp4",
+              "type": "mp4",
+              "synopsis": "Jesús y Mateo preparan el gran sermón; y los discípulos difunden la palabra mientras se pelean entre sí. Un miembro de alto rango del sanedrín queda impactado con los informes de Samuel sobre Jesús. Miles de personas llegan para el sermón; entre los que se encuentran rostros familiares."
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Bienvenida",
+              "duration": 61,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a6e178f68b.mp4",
+              "type": "mp4",
+              "synopsis": "Jesús brinda el sermón más revolucionario de la historia. ¿El resultado? Más seguidores; más enemigos y discípulos listos para seguir a Jesús a donde sea. Simón y Edén se reencuentran; Mateo enfrenta su pasado; y Andrés visita a Juan el Bautista en prisión."
+            },
+            {
+              "n": 3,
+              "title": "Médico; sánate a ti mismo",
+              "duration": 53,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_68b1646ce7.mp4",
+              "type": "mp4",
+              "synopsis": "Jesús regresa al hogar de su infancia para celebrar el Año Nuevo judío. Sus amigos de la infancia y su familia están entusiasmados por lo que han escuchado sobre Jesús; hasta que Él les dice la verdad de quién es."
+            },
+            {
+              "n": 4,
+              "title": "Limpios (parte 1)",
+              "duration": 59,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_7e4c03c9a2.mp4",
+              "type": "mp4",
+              "synopsis": "En parejas; los discípulos llevan a cabo la misión de Jesús de sanar; exorcizar demonios y predicar su palabra. Pero al regresar; tienen problemas para entender lo que ha sucedido; mientras que Simón y Edén tienen problemas para revincularse."
+            },
+            {
+              "n": 5,
+              "title": "Limpios (parte 2)",
+              "duration": 56,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_65dea6be38.mp4",
+              "type": "mp4",
+              "synopsis": "Las tensiones aumentan; y Simón y Gaius trabajan juntos para solucionar el problema del agua en Cafarnaúm. Jairo y Verónica buscan desesperados a Jesús; ya que es su única esperanza para su crisis."
+            },
+            {
+              "n": 6,
+              "title": "Intensidad en el campamento",
+              "duration": 72,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_d2bcbe43b8.mp4",
+              "type": "mp4",
+              "synopsis": "Andrés y Felipe descubren que su misión anterior provocó un desastre que los obliga a regresar. Simón el Cananeo debe enfrentar su pasado; pero dos discípulos de Juan el Bautista llegan a Cafarnaúm con una pregunta importante para Jesús."
+            },
+            {
+              "n": 7,
+              "title": "Oídos para oír",
+              "duration": 65,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_ebc031b7da.mp4",
+              "type": "mp4",
+              "synopsis": "Andrés y Felipe regresan de su viaje con noticias desesperadas: necesitan la ayuda de Jesús para resolver una enorme crisis en la Decápolis. Jesús los guía en un viaje a la región peligrosa."
+            },
+            {
+              "n": 8,
+              "title": "Sustento",
+              "duration": 100,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_5494585abe.mp4",
+              "type": "mp4",
+              "synopsis": "La gente que llega para discutir con Jesús termina escuchando su prédica. Samuel y Atticus se enteran de lo que sucede y se dirigen a la Decápolis para atrapar a Jesús en una posible revuelta. La prédica sigue el día siguiente; y los discípulos se dan cuenta de que tienen un gran problema: miles de personas tienen hambre; pero no hay comida."
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Promesas",
+              "duration": 56,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c7fdd5b982.mp4",
+              "type": "mp4",
+              "synopsis": "Un baile embriagador lleva a Herodes a ponerle fin a la vida de Juan el Bautista; pero nadie puede detener a quien acaba de llegar."
+            },
+            {
+              "n": 2,
+              "title": "Confesiones",
+              "duration": 81,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f19bf11b73.mp4",
+              "type": "mp4",
+              "synopsis": "Jesús funda su iglesia en suelo profano. Simón revela la verdadera identidad de Jesús y recibe un nombre nuevo. Pero ¿podrá el nuevo \"Pedro\" perdonar los errores del pasado?"
+            },
+            {
+              "n": 3,
+              "title": "Luna y sangre",
+              "duration": 58,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_31addf3fb7.mp4",
+              "type": "mp4",
+              "synopsis": "Jesús sana a un hombre ciego en el Sabbat; y los líderes religiosos lo confrontan; lo cual atrae a una multitud. Cayo desafía una orden; y Quinto toma cartas en el asunto."
+            },
+            {
+              "n": 4,
+              "title": "La calma previa",
+              "duration": 66,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c08707e07d.mp4",
+              "type": "mp4",
+              "synopsis": "Un cortejo fúnebre marca el inicio de los últimos días del ministerio de Jesús. Mientras los discípulos buscan tener un buen estatus social; un gobernante romano llega con un humilde pedido."
+            },
+            {
+              "n": 5,
+              "title": "Sentarse; servir; confabular",
+              "duration": 68,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_2347eb9f90.mp4",
+              "type": "mp4",
+              "synopsis": "Soldados romanos les exigen a los discípulos que carguen sus armaduras; pero Jesús va más allá. Frustrado por el ministerio de Jesús; Judas visita a un viejo amigo para pedirle consejos."
+            },
+            {
+              "n": 6,
+              "title": "Dedicación",
+              "duration": 64,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_75bc8ddc9d.mp4",
+              "type": "mp4",
+              "synopsis": "Jesús y los discípulos celebran Janucá. Cuando la festividad se transforma en una pelea; los discípulos escapan con vida; pero descubren que un amigo no tuvo tanta suerte."
+            },
+            {
+              "n": 7,
+              "title": "La última señal",
+              "duration": 74,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c3a29b3647.mp4",
+              "type": "mp4",
+              "synopsis": "Jesús revive a Lázaro y desencadena una secuencia de eventos que culmina con su propia muerte."
+            },
+            {
+              "n": 8,
+              "title": "Humildad",
+              "duration": 85,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f869025c71.mp4",
+              "type": "mp4",
+              "synopsis": "Jesús no quiere verse ni actuar como el Mesías que todos esperan; por lo que llega como un cordero en vez de un león; montado sobre un burro en vez de un caballo de batalla."
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Llegada",
+              "duration": 63,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_38f79c6ff4.mp4",
+              "type": "mp4",
+              "synopsis": "Jesús entra a la ciudad santa como rey, pero descubre que los gobernantes convirtieron la casa de su Padre de un lugar para orar a un mercado corrupto."
+            },
+            {
+              "n": 2,
+              "title": "Juego de poder",
+              "duration": 52,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4ac5dbdefa.mp4",
+              "type": "mp4",
+              "synopsis": "¿Para qué matar a Jesús si Roma puede hacerlo por ti? Mientras el sumo sacerdote judío conspira para derrotarlo, Jesús voltea el juego y ataca primero."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
