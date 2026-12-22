@@ -62,6 +62,16 @@ SERIES = {
         "category": "superheroes", "rating": "+13",
         "synopsis": "Una versión reiniciada de Visión se esconde de quienes quieren usarlo como arma y, mientras permanece oculto, consulta a las inteligencias artificiales de su programación, entre ellas el infame Ultrón, para descubrir su verdadero propósito.",
     },
+    "dexter-resurreccion": {
+        "id": "kps_005", "title": "Dexter: Resurrección", "archivo": r"dexter.*resurrec", "tmdb": "tmdb:259909", "year": 2025,
+        "category": "suspenso", "rating": "+18",
+        "synopsis": "Dexter Morgan despierta de un coma y, al descubrir que su hijo Harrison huyó, viaja a Nueva York para encontrarlo antes de que la policía llegue a él. Allí se topa con un misterioso multimillonario que reúne a los asesinos en serie más peligrosos del país.",
+    },
+    "dexter-new-blood": {
+        "id": "kps_006", "title": "Dexter: New Blood", "archivo": r"dexter.*new.blood", "tmdb": "tmdb:131927", "year": 2021,
+        "category": "suspenso", "rating": "+18",
+        "synopsis": "Diez años después de fingir su muerte, Dexter Morgan vive con otro nombre en un pequeño pueblo nevado de Nueva York, pero la llegada inesperada de su hijo Harrison y un crimen local despiertan al Pasajero Oscuro.",
+    },
 }
 
 MARCA = re.compile(r"(?:s(\d{1,2})[ ._-]*e(\d{1,3})|(\d{1,2})x(\d{2,3})|t(?:emporada)?[ ._-]*(\d{1,2})[ ._-]*(?:e|cap(?:itulo)?)[ ._-]*(\d{1,3}))", re.I)
