@@ -16824,6 +16824,21 @@
       "aka": [
         "Big Daddy"
       ]
+    },
+    {
+      "id": "kp_720",
+      "title": "Al diablo con el diablo",
+      "year": 2000,
+      "duration": 93,
+      "category": "comedia",
+      "rating": "+16",
+      "synopsis": "Elliot, un torpe empleado enamorado de una compañera que ni lo nota, recibe siete deseos del mismísimo Diablo a cambio de su alma, pero cada deseo sale peor que el anterior.",
+      "poster": "https://image.tmdb.org/t/p/w780/hEVi7Z5YKY1fwhHCQKjgba2Ald6.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/aovcN2yyeWCymB6uAY3DMkVxZeY.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_eece6feed1.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
