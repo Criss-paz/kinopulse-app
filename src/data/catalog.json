@@ -16869,6 +16869,21 @@
       "type": "mp4",
       "license": "Private Stream",
       "source": "HuggingFace CDN"
+    },
+    {
+      "id": "kp_723",
+      "title": "El efecto mariposa",
+      "year": 2004,
+      "duration": 114,
+      "category": "suspenso",
+      "rating": "+16",
+      "synopsis": "Evan descubre que puede viajar al pasado leyendo sus diarios de infancia, pero cada intento de cambiar lo que les pasó a él y a sus amigos crea un presente todavía peor.",
+      "poster": "https://image.tmdb.org/t/p/w780/vtqJkVTvrxbk2BehGO6e6izsUBa.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/75UPGUm2Zm6M60szq1gQisDF4g.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_826edbaeb6.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
