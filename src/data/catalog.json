@@ -16838,7 +16838,14 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_eece6feed1.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_720.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_721",
@@ -16853,7 +16860,14 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_fa9bcbdc82.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_721.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_722",
@@ -16868,7 +16882,20 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_34213944ab.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es-forzados",
+          "label": "Español (solo otros idiomas)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_722.forzados.vtt",
+          "default": true
+        },
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_722.es.vtt"
+        }
+      ]
     },
     {
       "id": "kp_723",
@@ -16883,7 +16910,42 @@
       "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_826edbaeb6.mp4",
       "type": "mp4",
       "license": "Private Stream",
-      "source": "HuggingFace CDN"
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_723.es.vtt"
+        }
+      ]
+    },
+    {
+      "id": "kp_724",
+      "title": "La profecía",
+      "year": 2006,
+      "duration": 110,
+      "category": "terror",
+      "rating": "+16",
+      "synopsis": "Un diplomático estadounidense adopta en secreto a un bebé tras la muerte de su hijo recién nacido, pero a medida que el niño crece, una serie de muertes extrañas revela que podría ser el Anticristo.",
+      "poster": "https://image.tmdb.org/t/p/w780/5wMi5EwkjbcBzMFa7xyBZOKs5WI.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/cIdt86pqHfSZQRduKh0xFvnqtwE.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_bf1d92ee4f.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es-forzados",
+          "label": "Español (solo otros idiomas)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_724.forzados.vtt",
+          "default": true
+        },
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_724.es.vtt"
+        }
+      ]
     }
   ],
   "series": [
