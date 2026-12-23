@@ -19193,6 +19193,30 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1c2aaeca8a.mp4",
               "type": "mp4",
               "synopsis": "Tras los últimos acontecimientos, Daenerys decide imponerse en Meereen. En el Muro, Jon recurre a un inesperado aliado en busca de ayuda. Brienne busca a Sansa, que ahora está sola en Invernalia, donde Theon sigue bajo el control de Ramsay."
+            },
+            {
+              "n": 6,
+              "title": "Nunca doblegado, nunca roto",
+              "duration": 54,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_8ac3fea415.mp4",
+              "type": "mp4",
+              "synopsis": "Arya entrena. Jorah y Tyrion se encuentran con esclavistas. Trystane y Myrcella hacen planes. Jaime y Bronn alcanzan su destino. Las Serpientes de Arena atacan."
+            },
+            {
+              "n": 7,
+              "title": "El regalo",
+              "duration": 59,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_789ea1a6e3.mp4",
+              "type": "mp4",
+              "synopsis": "En el Muro, Sam se enfrenta a problemas cuando Jon emprende su viaje, mientras en Invernalia Sansa intenta persuadir a Theon. No muy lejos de allí, Brienne aguarda una señal y Stannis avanza por el frío con su ejército, convencido de su decisión. En Desembarco del Rey, las cosas no pintan bien para los Tyrell."
+            },
+            {
+              "n": 8,
+              "title": "Casa Austera",
+              "duration": 60,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0df1d7045e.mp4",
+              "type": "mp4",
+              "synopsis": "Daenerys decide escuchar a Tyrion. En Braavos, Arya hace progresos en su peculiar entrenamiento, mientras su hermana Sansa se enfrenta otra vez a Theon en la fría Invernalia. Todavía encerrada, Cersei habla con Qyburn. Jon desembarca en Casa Austera para negociar con los salvajes."
             }
           ]
         }
