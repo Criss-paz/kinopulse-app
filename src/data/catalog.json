@@ -18410,6 +18410,19 @@
       "backdrop": "https://image.tmdb.org/t/p/w1280/2YQFwn9aF7huTFHxn9lFTAn14F.jpg",
       "seasons": [
         {
+          "n": 0,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "The Shepherd: A Story of the First Christmas",
+              "duration": 61,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6d6e8e2ce8.mp4",
+              "type": "mp4",
+              "synopsis": "A take on the birth of Jesus Christ through the eyes of some local shepherds: simple working men. But these simple men, particularly a devout young cripple, had a world-shaking visit--which began to change this world forever."
+            }
+          ]
+        },
+        {
           "n": 1,
           "episodes": [
             {
