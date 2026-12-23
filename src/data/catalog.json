@@ -18914,6 +18914,30 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4d6b6465cc.mp4",
               "type": "mp4",
               "synopsis": "Tyrion acusa a Cersei de ganarse la antipatía de sus súbditos y destierra al Muro a Janos Slynt, comandante de la guardia de Desembarco del Rey, quien seguía las órdenes de la reina. Arya le revela a Gendry su verdadera identidad. Theon regresa a Pyke y descubre los planes de su padre para nombrarse Rey de las Islas del Hierro. Davos recluta al pirata Salladhor Saan para la causa de Stannis. Sam intenta ayudar a Gilly, una de las esposas e hijas de Craster."
+            },
+            {
+              "n": 3,
+              "title": "Lo que está muerto no puede morir",
+              "duration": 53,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_8673f7b700.mp4",
+              "type": "mp4",
+              "synopsis": "Tyrion planea varias alianzas matrimoniales. Catelyn va al campamento de Renly y trata forjar una alianza. El maestre Luwin intenta descifrar los sueños de Bran."
+            },
+            {
+              "n": 4,
+              "title": "Jardín de huesos",
+              "duration": 51,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_324cd0bfc0.mp4",
+              "type": "mp4",
+              "synopsis": "Joffrey castiga a Sansa por las victorias de su hermano Robb y Tyrion manda espiar a Cersei. Catelyn pide a Stannis y Renly que se unan en contra de los Lannister. Daenerys y su khalasar llegan a la ciudad de Qarth. Arya llega a Harrenhal."
+            },
+            {
+              "n": 5,
+              "title": "El fantasma de Harrenhal",
+              "duration": 54,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_e1b690e512.mp4",
+              "type": "mp4",
+              "synopsis": "Tyrion descubre un arma secreta para defender Desembarco del Rey. Theon dirige un ejército de hombres del hierro hasta la Costa Pedregosa. Jaqen H'ghar le hace una promesa a Arya. Jon y los hermanos de la Guardia de la Noche que partieron a las tierra de más allá del Muro llegan a la fortaleza conocida como Puño de los Primeros Hombres e intentan detener el avance de los salvajes."
             }
           ]
         }
