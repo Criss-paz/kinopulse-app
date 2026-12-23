@@ -18970,6 +18970,35 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_ba05ed99b4.mp4",
               "type": "mp4",
               "synopsis": "Stannis llega con su flota a la bahía de Desembarco del Rey. Cersei, en medio del asedio, muestra una faceta oculta de su personalidad. Stannis supera a las tropas de Joffrey en diez hombres a uno. Tyrion se las arregla para acortar su desventaja con fuego valyrio. En el clímax de la situación, Tyrion descubre que los hombres de Stannis no son sus únicos enemigos."
+            },
+            {
+              "n": 10,
+              "title": "Valar Morghulis",
+              "duration": 63,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a35f763bfc.mp4",
+              "type": "mp4",
+              "synopsis": "Tyrion despierta y se da cuenta de que ya no es Mano del Rey y que muchas cosas cambiarán. Sansa deja de ser la prometida de Joffrey. Robb se casa a escondidas. Invernalia es rodeada por los soldados de Robb y los caballeros de Theon lo traicionan y queman Invernalia. Rickon, Bran y Osha escapan al Muro para resguardarse de cualquier enemigo. Arya y los demás se topan con Jaqen H'ghar y se enteran de algo impactante. Daenerys va en busca de sus dragones y en su búsqueda la magia oscura le muestra a Drogo y a su bebé, pero prefiere encontrar a sus dragones. Se enfrenta con el hombre de magia oscura quien es quemado por los dragones. Daenerys aprende una lección y obtiene mucha riqueza. Jon Nieve \"se une\" a los salvajes. El capítulo finaliza cuando Sam se queda atrás y se topa con un enorme ejército de los \"no-vivos\", dirigiéndose hacia el Sur."
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Valar Dohaeris",
+              "duration": 55,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_ea4c2fec0e.mp4",
+              "type": "mp4",
+              "synopsis": "Tras la batalla del Aguasnegras, los reyes de Poniente recolocan sus piezas. Tyrion exige una recompensa por su labor en la batalla. Daenerys busca un ejército a su medida. Más allá del Muro, Jon Nieve conoce a Mance Rayder."
+            },
+            {
+              "n": 2,
+              "title": "Alas negras, palabras negras",
+              "duration": 57,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a38735cc4e.mp4",
+              "type": "mp4",
+              "synopsis": "Mientras Sansa gana confianza con la familia Tyrell, su hermana Arya sigue huyendo para sobrevivir, como Bran y Rickon, que vivirán un encuentro inesperado en su largo camino al Muro. Por su parte, Catelyn recibe malas noticias de su familia."
             }
           ]
         }
