@@ -19555,6 +19555,30 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_786ec51685.mp4",
               "type": "mp4",
               "synopsis": "Seis meses después de las desapariciones, la policía forma un grupo de trabajo. En el año 2052, Jonas se entera de que muchas muertes se dieron en un evento apocalíptico."
+            },
+            {
+              "n": 2,
+              "title": "Materia oscura",
+              "duration": 55,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_491ca824d3.mp4",
+              "type": "mp4",
+              "synopsis": "Clausen y Charlotte entrevistan a Regina. Un extraño lleva a Hannah a 1987, donde Claudia tiene un encuentro desconcertante y Egon visita a un antiguo némesis."
+            },
+            {
+              "n": 3,
+              "title": "Fantasmas",
+              "duration": 56,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1fdef6a317.mp4",
+              "type": "mp4",
+              "synopsis": "En 1954, Helge reaparece, pero solo habla con Noah. En 1987, Claudia le lleva la máquina del tiempo a Tannhaus. Egon interroga a Ulrich de nuevo"
+            },
+            {
+              "n": 4,
+              "title": "Los viajeros",
+              "duration": 61,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_ed881355c0.mp4",
+              "type": "mp4",
+              "synopsis": "Jonas se encuentra con una figura inquietante. Mientras los chicos buscan respuestas en la cueva, los adultos se reúnen en el búnker para hablar de los viajeros."
             }
           ]
         }
