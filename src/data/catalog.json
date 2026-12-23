@@ -19605,6 +19605,19 @@
               "synopsis": "El día del apocalipsis, Clausen ejecuta una orden de allanamiento en la planta. Jonas y Claudia usan la máquina del tiempo para conectar el pasado y el futuro."
             }
           ]
+        },
+        {
+          "n": 3,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Déjà vu",
+              "duration": 62,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_2ab029acb6.mp4",
+              "type": "mp4",
+              "synopsis": "En 2019, Jonas sale de la cueva y entra en un mundo extraño pero conocido: el pueblo de Winden, estremecido por la desaparición de uno de sus jóvenes."
+            }
+          ]
         }
       ]
     }
