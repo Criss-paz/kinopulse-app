@@ -19310,6 +19310,27 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_46a93f7a45.mp4",
               "type": "mp4",
               "synopsis": "Jon y Sansa se preparan para la batalla por recuperar el Norte."
+            },
+            {
+              "n": 10,
+              "title": "Vientos de invierno",
+              "duration": 68,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_e6d06fb093.mp4",
+              "type": "mp4",
+              "synopsis": "Final de temporada. Cersei y Loras se preparan para el juicio definitivo en el septo de Baelor."
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Rocadragón",
+              "duration": 59,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_646042296e.mp4",
+              "type": "mp4",
+              "synopsis": "Jon organiza la defensa del Norte. Mientras, Cersei intenta equilibrar la balanza. Daenerys llega a casa."
             }
           ]
         }
