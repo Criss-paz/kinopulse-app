@@ -19494,6 +19494,30 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_9e20ad77df.mp4",
               "type": "mp4",
               "synopsis": "1986. Mads, el hermano de Ulrich, está desaparecido desde hace un mes. La confusión se apodera de la situación cuando el pasado y el presente se entrecruzan."
+            },
+            {
+              "n": 4,
+              "title": "Dobles vidas",
+              "duration": 48,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4b1bc54b79.mp4",
+              "type": "mp4",
+              "synopsis": "Charlotte siente un déjà vu tras una serie de sucesos inquietantes y sospecha que Peter oculta algo. Franziska se quiebra cuando Magnus la confronta."
+            },
+            {
+              "n": 5,
+              "title": "Verdades",
+              "duration": 46,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_afae913a1a.mp4",
+              "type": "mp4",
+              "synopsis": "Hannah lleva demasiado lejos su obsesión con Ulrich. El extraño le pide a Regina que entregue un paquete importante. Jonas y Bartosz ponen a Martha en un dilema."
+            },
+            {
+              "n": 7,
+              "title": "Encrucijadas",
+              "duration": 52,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4248a16e15.mp4",
+              "type": "mp4",
+              "synopsis": "En el asilo, Ulrich interroga a Helge, que está frágil y asustado. Jonas busca a Mikkel, pero el extraño le advierte que no se meta con el pasado."
             }
           ]
         }
