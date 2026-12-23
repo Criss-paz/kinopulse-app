@@ -19363,6 +19363,22 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_5bc992caeb.mp4",
               "type": "mp4",
               "synopsis": "Tras la batalla, Cersei jura destruir a todo aquel que se ponga en su camino, mientras Daenerys demanda lealtad a los soldados Lannister que han sobrevivido: pueden unirse a ella o morir. De vuelta en Invernalia, Jon presta atención a una nueva visión de Bran."
+            },
+            {
+              "n": 6,
+              "title": "Más allá del Muro",
+              "duration": 70,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_814aa68deb.mp4",
+              "type": "mp4",
+              "synopsis": "Al otro lado del Muro, en compañía de Beric, Thoros, Tormund, Gendry, el Perro y Jorah Mormont, Jon se abre paso a través del frío hacia un destino impredecible. En Invernalia, Arya desconfía de las intenciones de Sansa tras encontrar el pergamino. Daenerys sopesa sus decisiones junto a Tyrion en Rocadragón."
+            },
+            {
+              "n": 7,
+              "title": "El dragón y el lobo",
+              "duration": 80,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_17eaf5edf3.mp4",
+              "type": "mp4",
+              "synopsis": "Final de temporada. Daenerys, Tyrion y Jon se dirigen a Desembarco del Rey con el objetivo de parlamentar con Cersei y convencerla de unirse a la lucha contra el Rey de la Noche. Sansa toma una decisión drástica para defender su honor."
             }
           ]
         }
