@@ -16966,6 +16966,34 @@
       "aka": [
         "The Omen"
       ]
+    },
+    {
+      "id": "kp_725",
+      "title": "Ray Gunn",
+      "year": 2026,
+      "duration": 120,
+      "category": "animacion",
+      "rating": "ATP",
+      "synopsis": "En Metropia, una enorme ciudad del futuro imaginada desde 1939, el detective privado Ray Gunn y su compañera alienígena Eyera aceptan vigilar a la estrella pop Venus Nova, pero el trabajo los arrastra a un misterio de asesinato como ningún otro.",
+      "poster": "https://image.tmdb.org/t/p/w780/qSQsLCVSl3vRJhb3rOHr91eD8Z4.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/un5fEbM3dDqe4V5i0z7VjKX6kmA.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4804140576.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN",
+      "subtitles": [
+        {
+          "lang": "es-forzados",
+          "label": "Español (solo otros idiomas)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_725.forzados.vtt",
+          "default": true
+        },
+        {
+          "lang": "es",
+          "label": "Español (completos)",
+          "src": "https://raw.githubusercontent.com/Criss-paz/kinopulse-app/main/subs/kp_725.es.vtt"
+        }
+      ]
     }
   ],
   "series": [
