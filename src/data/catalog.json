@@ -19595,6 +19595,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_387ab2d83c.mp4",
               "type": "mp4",
               "synopsis": "Jonas viaja al año 2019 con un plan para prevenir el apocalipsis. Durante su fiesta de aniversario, Ulrich se escapa con Hannah."
+            },
+            {
+              "n": 8,
+              "title": "Finales e inicios",
+              "duration": 58,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b95f25c6af.mp4",
+              "type": "mp4",
+              "synopsis": "El día del apocalipsis, Clausen ejecuta una orden de allanamiento en la planta. Jonas y Claudia usan la máquina del tiempo para conectar el pasado y el futuro."
             }
           ]
         }
