@@ -19150,6 +19150,27 @@
               "synopsis": "Jon Nieve y Mance Rayder exponen términos de paz entre su pueblo y los Siete Reinos cuando son sorprendidos por un contingente de caballería. En Desembarco de rey, Tywin insiste a Cersei con sus planes de matrimonio. En Meereen, Daenerys debe lidiar con los peligrosos instintos de sus dragones. Bran y su grupo llegan hasta su destino, pero son atacados por espectros. Brienne cruza su camino con el Perro y Arya. Jaime libera a Tyrion, quien antes de partir de Desembarco del Rey visita a dos personas y arregla su situación."
             }
           ]
+        },
+        {
+          "n": 5,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Las guerras venideras",
+              "duration": 52,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_193ddd51b4.mp4",
+              "type": "mp4",
+              "synopsis": "Rodeados por los Tyrell, Cersei y Jaime se adaptan a una nueva etapa sin Tywin Lannister en Desembarco del Rey, mientras Jon trata de cumplir las condiciones de Stannis. Al otro lado del Mar Angosto, Dany afronta una nueva amenaza en Meereen y Varys hace una revelación a Tyrion en Pentos."
+            },
+            {
+              "n": 2,
+              "title": "La casa de negro y blanco",
+              "duration": 56,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f96820cb40.mp4",
+              "type": "mp4",
+              "synopsis": "Cersei teme por la seguridad de su hija Myrcella en Dorne, ahora que Ellaria Arena reclama venganza por la muerte de Oberyn. En el Muro, Stannis tienta a Jon, y en Meereen un consejero tienta a Dany. Mientras tanto, Arya desembarca en Braavos."
+            }
+          ]
         }
       ]
     }
