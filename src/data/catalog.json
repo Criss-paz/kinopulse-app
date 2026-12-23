@@ -18877,6 +18877,43 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a89198600e.mp4",
               "type": "mp4",
               "synopsis": "Tras la captura de Ned, Syrio y Arya se enfrentan a los guardias Lannister, mientras la reina Cersei trata de manipular a Sansa para sus propios fines. Robb conduce a los aliados de su padre a la guerra contra Tywin Lannister. Tyrion se alía con las tribus de las montañas y se reune con su padre. Jon se enfrenta a Ser Allister Thorne y tiene que combatir una amenaza que proviene de más allá del Muro. Dany tiene problemas para compaginar su visión de la conquista de Poniente con la brutalidad de los dothraki."
+            },
+            {
+              "n": 9,
+              "title": "Baelor",
+              "duration": 56,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b358c033e0.mp4",
+              "type": "mp4",
+              "synopsis": "Cuando la vida de Sansa corre peligro, Ned toma una decisión complicada. Catelyn cierra un trato poco agradable con Walder Frey. Tyrion compra a una mujer y es obligado a luchar en primera línea de batalla. Robb obtiene su primera gran victoria y captura a un prisionero crucial. Jon es premiado por su valor y descubre un oscuro secreto del Maestre Aemon. El estado de salud de Drogo empeora, y Daenerys pone todas sus esperanzas en la hechicera Mirri Maz Duur."
+            },
+            {
+              "n": 10,
+              "title": "Fuego y sangre",
+              "duration": 53,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_adf4bac15c.mp4",
+              "type": "mp4",
+              "synopsis": "Las trágicas noticias corren por los Siete Reinos, y Bran y Rickon comparten un sueño profético. Catelyn interroga a Jaime, y el destino de Robb cambia para siempre. Después de una sorprendente decisión de su padre, Tyrion se encamina al sur. Arya adopta una nueva personalidad en un intento por escapar de Desembarco del Rey, mientras su hermana Sansa es aterrorizada por Joffrey. En el Muro, Jon tiene que decidir entre la Guardia y su familia. Más allá del mar, Dany paga un precio terrible por amor, pero encuentra nueva esperanza."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "El Norte no olvida",
+              "duration": 53,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b995316292.mp4",
+              "type": "mp4",
+              "synopsis": "Robb continúa su guerra contra los Lannister y su hermano Bran, quien gobierna Invernalia en su ausencia, comienza a tener sueños de lobo. Tyrion llega a Desembarco del Rey para ayudar al rey Joffrey como su Mano. Stannis se alía con la sacerdotisa Melisandre y reclama el trono de su fallecido hermano Robert. Daenerys y su khalasar recorren el desierto. Jon y sus hermanos juramentados llegan al Torreón de Craster para averiguar por qué los salvajes están abandonando sus aldeas."
+            },
+            {
+              "n": 2,
+              "title": "Las tierras de la noche",
+              "duration": 53,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4d6b6465cc.mp4",
+              "type": "mp4",
+              "synopsis": "Tyrion acusa a Cersei de ganarse la antipatía de sus súbditos y destierra al Muro a Janos Slynt, comandante de la guardia de Desembarco del Rey, quien seguía las órdenes de la reina. Arya le revela a Gendry su verdadera identidad. Theon regresa a Pyke y descubre los planes de su padre para nombrarse Rey de las Islas del Hierro. Davos recluta al pirata Salladhor Saan para la causa de Stannis. Sam intenta ayudar a Gilly, una de las esposas e hijas de Craster."
             }
           ]
         }
