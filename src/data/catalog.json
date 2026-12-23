@@ -19616,6 +19616,22 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_2ab029acb6.mp4",
               "type": "mp4",
               "synopsis": "En 2019, Jonas sale de la cueva y entra en un mundo extraño pero conocido: el pueblo de Winden, estremecido por la desaparición de uno de sus jóvenes."
+            },
+            {
+              "n": 2,
+              "title": "Los sobrevivientes",
+              "duration": 60,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b69e2e6bd5.mp4",
+              "type": "mp4",
+              "synopsis": "Martha viaja a 1888 para alertar a sus amigos sobre el desastre de 2020. Los habitantes presentes y pasados de Winden buscan a sus seres queridos desaparecidos."
+            },
+            {
+              "n": 5,
+              "title": "Vida y muerte",
+              "duration": 64,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b98aa389b7.mp4",
+              "type": "mp4",
+              "synopsis": "En 2020, una visita le hace una advertencia a Claudia. El día anterior al apocalipsis, Jonas comienza a dudar de los motivos de Eva."
             }
           ]
         }
