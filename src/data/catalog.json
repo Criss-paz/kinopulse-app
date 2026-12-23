@@ -18743,6 +18743,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b76842af11.mp4",
               "type": "mp4",
               "synopsis": "No tenemos un resumen traducido a tu idioma. Ayúdanos agregando uno."
+            },
+            {
+              "n": 6,
+              "title": "7:00am - 8:30am",
+              "duration": 72,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c276850b11.mp4",
+              "type": "mp4",
+              "synopsis": "No tenemos un resumen traducido a tu idioma. Ayúdanos agregando uno."
             }
           ]
         }
