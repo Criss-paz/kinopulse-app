@@ -18938,6 +18938,38 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_e1b690e512.mp4",
               "type": "mp4",
               "synopsis": "Tyrion descubre un arma secreta para defender Desembarco del Rey. Theon dirige un ejército de hombres del hierro hasta la Costa Pedregosa. Jaqen H'ghar le hace una promesa a Arya. Jon y los hermanos de la Guardia de la Noche que partieron a las tierra de más allá del Muro llegan a la fortaleza conocida como Puño de los Primeros Hombres e intentan detener el avance de los salvajes."
+            },
+            {
+              "n": 6,
+              "title": "Los dioses antiguos y nuevos",
+              "duration": 54,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4ab36198d0.mp4",
+              "type": "mp4",
+              "synopsis": "Theon irrumpe en Invernalia declarándose su príncipe. Arya recibe una sorpresa inesperada y elige a su segunda víctima. Jon encuentra dificultades al intentar ejecutar a una salvaje. Sansa, Tyrion y otros miembros de la corte despiden a la princesa Myrcella, al regreso son sorprendidos por una multitud con sed de sangre. Daenerys lleva a cabo fallidas negociaciones con los señores adinerados de Qarth y descubre que tiene más enemigos de los que suponía."
+            },
+            {
+              "n": 7,
+              "title": "Un hombre sin honor",
+              "duration": 55,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_04d2a78bc1.mp4",
+              "type": "mp4",
+              "synopsis": "Theon organiza una partida de caza en busca de Bran y Rickon. Jon recibe varias sorpresas de parte de Ygritte. Tywin Lannister comienza la busqueda del asesisno de Ser Amory Lorch. Daenerys descubre quien robó sus dragones. Tyrion presencia un momento de debilidad de Cercei. Jaime Lannister intenta escapar del campamento de los Stark."
+            },
+            {
+              "n": 8,
+              "title": "Un príncipe de Invernalia",
+              "duration": 53,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c188fc6e3f.mp4",
+              "type": "mp4",
+              "synopsis": "Theon trata de conservar Invernalia tras la llegada de su hermana. Jon se reencuentra con Qhorin en una situación desesperada. Sam, Grenn y Edd hacen un descubrimiento. Arya reclama a Jaqen que pague su deuda. Robb recibe noticias desconcertantes sobre un prisionero vital. Stannis y Davos se aproximan a su destino."
+            },
+            {
+              "n": 9,
+              "title": "Aguasnegras",
+              "duration": 54,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_ba05ed99b4.mp4",
+              "type": "mp4",
+              "synopsis": "Stannis llega con su flota a la bahía de Desembarco del Rey. Cersei, en medio del asedio, muestra una faceta oculta de su personalidad. Stannis supera a las tropas de Joffrey en diez hombres a uno. Tyrion se las arregla para acortar su desventaja con fuego valyrio. En el clímax de la situación, Tyrion descubre que los hombres de Stannis no son sus únicos enemigos."
             }
           ]
         }
