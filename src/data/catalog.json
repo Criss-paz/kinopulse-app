@@ -19518,6 +19518,22 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4248a16e15.mp4",
               "type": "mp4",
               "synopsis": "En el asilo, Ulrich interroga a Helge, que está frágil y asustado. Jonas busca a Mikkel, pero el extraño le advierte que no se meta con el pasado."
+            },
+            {
+              "n": 8,
+              "title": "Cosechas lo que siembras",
+              "duration": 50,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_87bc965796.mp4",
+              "type": "mp4",
+              "synopsis": "1953. En una obra en construcción, se exhuman los restos desfigurados de dos niños. Se trata del mismo lugar donde estará la planta nuclear de Winden."
+            },
+            {
+              "n": 9,
+              "title": "Todo es ahora",
+              "duration": 55,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_3a6bd92a25.mp4",
+              "type": "mp4",
+              "synopsis": "Ulrich se desvía del camino de la ley, Helge intenta esquivar a Egon Tiedemann, Claudia usa los poderes de la cueva, y Katharina se desquita con Hannah."
             }
           ]
         }
