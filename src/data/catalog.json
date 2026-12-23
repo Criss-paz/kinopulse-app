@@ -18414,11 +18414,11 @@
           "episodes": [
             {
               "n": 1,
-              "title": "The Shepherd: A Story of the First Christmas",
+              "title": "Los tres reyes",
               "duration": 61,
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6d6e8e2ce8.mp4",
               "type": "mp4",
-              "synopsis": "A take on the birth of Jesus Christ through the eyes of some local shepherds: simple working men. But these simple men, particularly a devout young cripple, had a world-shaking visit--which began to change this world forever."
+              "synopsis": "Una luz extraordinaria sobre Belén asombra a tres reyes de tierras lejanas, que la reconocen como la señal de una antigua profecía: ha nacido un nuevo rey. Juntos emprenden un largo viaje para rendirle tributo, sin saber que conocerlo cambiará sus vidas y el mundo para siempre."
             }
           ]
         },
@@ -18570,6 +18570,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a6e178f68b.mp4",
               "type": "mp4",
               "synopsis": "Jesús brinda el sermón más revolucionario de la historia. ¿El resultado? Más seguidores; más enemigos y discípulos listos para seguir a Jesús a donde sea. Simón y Edén se reencuentran; Mateo enfrenta su pasado; y Andrés visita a Juan el Bautista en prisión."
+            },
+            {
+              "n": 2,
+              "title": "De dos en dos",
+              "duration": 71,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_8f8886f50d.mp4",
+              "type": "mp4",
+              "synopsis": "Jesús es un problema para los romanos, ya que envía oficialmente a los doce apóstoles en una misión emocionante pero peligrosa, lo que hace que el Pequeño Santiago pregunte por qué no ha sido sanado."
             },
             {
               "n": 3,
