@@ -19057,6 +19057,19 @@
               "synopsis": "Joffrey desafia a su abuelo Tywin. Bran cuenta una historia de fantasmas. En Piedradragon, la misericordia proviene de barrios extraños. Dany espera para ver si ella es una conquistadora o un libertadora."
             }
           ]
+        },
+        {
+          "n": 4,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Dos espadas",
+              "duration": 58,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_04cb12e5c9.mp4",
+              "type": "mp4",
+              "synopsis": "Tywin Lannister regala a su hijo Jaime, nuevo comandante de la Guardia Real, una espada de acero valyrio. Tyrion y Bronn reciben al díscolo príncipe Oberyn Martell, que busca venganza por las afrentas pasadas a su casa. Sansa, mientras tanto, recibe un regalo inesperado de Dontos Hollard. En el norte, Ygritte y Tormund se reúnen con nuevos refuerzos. En el Castillo Negro, Jon Nieve es sometido a juicio por su tiempo entre los salvajes. En su camino a Meereen, Daenerys descubre que no será bien recibida. En las Tierras de los Ríos, el Perro y Arya Stark tienen un encontronazo con soldados Lannister en una taberna."
+            }
+          ]
         }
       ]
     }
