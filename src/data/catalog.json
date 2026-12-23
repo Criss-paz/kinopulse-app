@@ -19381,6 +19381,35 @@
               "synopsis": "Final de temporada. Daenerys, Tyrion y Jon se dirigen a Desembarco del Rey con el objetivo de parlamentar con Cersei y convencerla de unirse a la lucha contra el Rey de la Noche. Sansa toma una decisión drástica para defender su honor."
             }
           ]
+        },
+        {
+          "n": 8,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Invernalia",
+              "duration": 56,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0ec57fe7c3.mp4",
+              "type": "mp4",
+              "synopsis": "El Norte recibe con escepticismo la llegada de Jon y Daenerys a Invernalia. Cersei negocia con Euron la recompensa que éste ansiaba. Sam recibe una noticia inesperada sobre su familia."
+            },
+            {
+              "n": 2,
+              "title": "El caballero de los Siete Reinos",
+              "duration": 59,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_201d06c21f.mp4",
+              "type": "mp4",
+              "synopsis": "Jaime trata de defender su honor ante los que fueron sus enemigos, mientras Invernalia se prepara para la que puede ser su última noche antes de la gran guerra. Daenerys intenta estrechar lazos con Sansa."
+            },
+            {
+              "n": 3,
+              "title": "La larga noche",
+              "duration": 82,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_fd6ed37b3d.mp4",
+              "type": "mp4",
+              "synopsis": "Brienne y Jaime preparan al ejército para la batalla. Arya desea demostrar su valor como guerrera mientras la muerte se acerca."
+            }
+          ]
         }
       ]
     }
