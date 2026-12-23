@@ -19254,6 +19254,30 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f954d2d8a7.mp4",
               "type": "mp4",
               "synopsis": "Bran se entrena con el Cuervo de Tres Ojos. En Desembarco del Rey, Jaime aconseja a Tommen. Tyrion quiere buenas noticias, pero debe conseguirlas él mismo. En el Castillo Negro, la Guardia de la Noche apoya a Thorne. Ramsay Bolton propone un plan, y Balon Greyjoy analiza otras propuestas."
+            },
+            {
+              "n": 3,
+              "title": "Perjurio",
+              "duration": 52,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_3c428f3563.mp4",
+              "type": "mp4",
+              "synopsis": "Daenerys conoce su futuro. Bran conoce el pasado. Tommen se enfrenta al Gorrión Supremo. Arya entrena para ser Nadie. Varys encuentra respuestas. Ramsay recibe un regalo."
+            },
+            {
+              "n": 4,
+              "title": "Libro del Desconocido",
+              "duration": 59,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_32500631ad.mp4",
+              "type": "mp4",
+              "synopsis": "Tyrion logra un acuerdo. Jorah y Daario se enfrentan a una tarea difícil. Jaime y Cersei intentan mejorar su situación."
+            },
+            {
+              "n": 5,
+              "title": "El portón",
+              "duration": 57,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0bd883a7ab.mp4",
+              "type": "mp4",
+              "synopsis": "Tyrion pide ayuda a una extraña aliada. Bran hace un gran descubrimiento. Brienne lleva a cabo una misión. Arya tiene una oportunidad de demostrar su valía."
             }
           ]
         }
