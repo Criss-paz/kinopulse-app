@@ -19587,6 +19587,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_74e875ee79.mp4",
               "type": "mp4",
               "synopsis": "En 1987, Ulrich aprovecha una oportunidad. Los chicos regresan a la cueva con la máquina del tiempo. Jonas descubre algo que podría cambiar el futuro."
+            },
+            {
+              "n": 6,
+              "title": "Un ciclo sin fin",
+              "duration": 55,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_387ab2d83c.mp4",
+              "type": "mp4",
+              "synopsis": "Jonas viaja al año 2019 con un plan para prevenir el apocalipsis. Durante su fiesta de aniversario, Ulrich se escapa con Hannah."
             }
           ]
         }
