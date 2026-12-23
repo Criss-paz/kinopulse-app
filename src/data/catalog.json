@@ -19331,6 +19331,38 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_646042296e.mp4",
               "type": "mp4",
               "synopsis": "Jon organiza la defensa del Norte. Mientras, Cersei intenta equilibrar la balanza. Daenerys llega a casa."
+            },
+            {
+              "n": 2,
+              "title": "Bajo la tormenta",
+              "duration": 58,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b21e4da128.mp4",
+              "type": "mp4",
+              "synopsis": "Daenerys recibe una visita inesperada. Jon se enfrenta a una revuelta."
+            },
+            {
+              "n": 3,
+              "title": "La justicia de la reina",
+              "duration": 62,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_5546d03ecd.mp4",
+              "type": "mp4",
+              "synopsis": "Daenerys celebra audiencia. Cercei devuelve un regalo."
+            },
+            {
+              "n": 4,
+              "title": "Botines de guerra",
+              "duration": 49,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_cdc361927d.mp4",
+              "type": "mp4",
+              "synopsis": "Acompañados de los Tarly y lo que queda del ejército Lannister, Jaime y Bronn escoltan lo saqueado en Altojardín rumbo a Desembarco del Rey. En Rocadragón, Jon sigue intentando disuadir a Daenerys, quien recibe malas noticias. Invernalia recibe una visita inesperada."
+            },
+            {
+              "n": 5,
+              "title": "Guardaoriente",
+              "duration": 59,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_5bc992caeb.mp4",
+              "type": "mp4",
+              "synopsis": "Tras la batalla, Cersei jura destruir a todo aquel que se ponga en su camino, mientras Daenerys demanda lealtad a los soldados Lannister que han sobrevivido: pueden unirse a ella o morir. De vuelta en Invernalia, Jon presta atención a una nueva visión de Bran."
             }
           ]
         }
