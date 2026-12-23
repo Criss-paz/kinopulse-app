@@ -18800,6 +18800,55 @@
           ]
         }
       ]
+    },
+    {
+      "id": "kps_008",
+      "title": "Juego de tronos",
+      "year": 2011,
+      "category": "fantasia",
+      "rating": "+18",
+      "synopsis": "Nueve familias nobles luchan por el control del Trono de Hierro en los Siete Reinos de Poniente, mientras un antiguo enemigo despierta más allá del Muro y una joven exiliada planea recuperar el trono de su dinastía.",
+      "poster": "https://image.tmdb.org/t/p/w780/6eEYfJtcJQ6e6J2lzkgzUDShR6V.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/zZqpAXxVSBtxV9qPBcscfXBcL2w.jpg",
+      "seasons": [
+        {
+          "n": 1,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Se acerca el invierno",
+              "duration": 62,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_bd6ac52d30.mp4",
+              "type": "mp4",
+              "synopsis": "Un desertor de Guardia de la Noche es encontrado fuera de Invernalia, lo que provoca una justicia rápida por parte de Lord Eddard \"Ned\" Stark. Al regresar a casa, Ned se entera por su esposa Catelyn que su mentor, Jon Arryn, ha muerto, y que el rey Robert se encuentra camino hacia el norte para ofrecerle ser Mano del Rey. Mientras tanto, al otro lado del Mar Angosto, Viserys Targaryen idea un plan para recuperar el trono, lo que implica forjar una alianza con los nómadas guerreros dothrakis dando a su líder, Khal Drogo, la mano de su encantadora hermana Daenerys en matrimonio. Robert llega a Invernalia con su esposa, la reina Cersei, y otros miembros de la familia Lannister: su hermano gemelo, Jaime, su otro hermano apodado el enano o el gnomo, Tyrion y su hijo y heredero al trono, de 12 años de edad, Joffrey."
+            },
+            {
+              "n": 2,
+              "title": "El Camino Real",
+              "duration": 55,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4629ae4c4f.mp4",
+              "type": "mp4",
+              "synopsis": "Después de haber aceptado ser la Mano del Rey, Ned parte de Invernalia con sus hijas Sansa y Arya. Jon Nieve se dirige hacia el norte para unirse a la Guardia de la Noche. Mientras que Daenerys centra su atención en el aprendizaje de cómo agradar a su nuevo marido, Drogo."
+            },
+            {
+              "n": 3,
+              "title": "Lord Nieve",
+              "duration": 57,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_9e949dca65.mp4",
+              "type": "mp4",
+              "synopsis": "Tras llegar a Desembarco del Rey, Ned se sorprende de los excesos que tienen lugar en la capital. En el Castillo Negro, Jon Nieve impresiona a Tyrion a costa de reclutas menos entrenados. Impulsada por la sospecha, Catelyn decide seguir a su marido a Desembarco del Rey."
+            },
+            {
+              "n": 4,
+              "title": "Tullidos, bastardos y cosas rotas",
+              "duration": 56,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_58a4336a78.mp4",
+              "type": "mp4",
+              "synopsis": "Ned encuentra en un libro claves sobre la muerte de su predecesor, que le llevan a un hijo bastardo del rey. Robert decide celebrar un torneo en honor a su amigo Ned. Jon trata de proteger a Samwell. Tyrion se encuentra en el lugar equivocado en el momento equivocado."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
