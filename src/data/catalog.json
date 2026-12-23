@@ -18682,6 +18682,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_63c1404d85.mp4",
               "type": "mp4",
               "synopsis": "Mientras los seguidores de Jesús se reúnen para la cena de Pascua, sus enemigos se unen para ir de cacería. Judas tiene una reunión secreta."
+            },
+            {
+              "n": 7,
+              "title": "La habitación de arriba: Parte I",
+              "duration": 62,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_d50d47b376.mp4",
+              "type": "mp4",
+              "synopsis": "Jesús llega a la Última Cena. Los discípulos temen por su seguridad mientras sus enemigos se ciernen sobre él."
             }
           ]
         }
