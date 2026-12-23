@@ -19217,6 +19217,43 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0df1d7045e.mp4",
               "type": "mp4",
               "synopsis": "Daenerys decide escuchar a Tyrion. En Braavos, Arya hace progresos en su peculiar entrenamiento, mientras su hermana Sansa se enfrenta otra vez a Theon en la fría Invernalia. Todavía encerrada, Cersei habla con Qyburn. Jon desembarca en Casa Austera para negociar con los salvajes."
+            },
+            {
+              "n": 9,
+              "title": "Danza de dragones",
+              "duration": 52,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_9789ceaad9.mp4",
+              "type": "mp4",
+              "synopsis": "Stannis afronta una decisión complicada en mitad del frío, mientras Jon regresa con los salvajes al Muro. Mace Tyrell visita el Banco de Hierro en Braavos. Arya se reencuentra con alguien de su pasado. En Meereen, muy a su pesar, Dany asiste como anfitriona al espectáculo del Gran Reñidero, donde Jorah pretende luchar una vez más para recuperar su confianza."
+            },
+            {
+              "n": 10,
+              "title": "Misericordia",
+              "duration": 60,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_4f67e77692.mp4",
+              "type": "mp4",
+              "synopsis": "Stannis marcha hacia Invernalia, mientras Jon afronta un desafío en el Muro. En Desembarco del Rey, Cersei busca recibir el perdón del Gorrión Supremo. Tyrion, Jorah y Daario Naharis se plantean qué hacer en Meereen sin recibir noticias de Daenerys."
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "La mujer roja",
+              "duration": 50,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_5f55887ca6.mp4",
+              "type": "mp4",
+              "synopsis": "Jon Snow ha muerto. Daenerys se encuentra con un hombre fuerte. Cersei ve a su hija de nuevo."
+            },
+            {
+              "n": 2,
+              "title": "A casa",
+              "duration": 54,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f954d2d8a7.mp4",
+              "type": "mp4",
+              "synopsis": "Bran se entrena con el Cuervo de Tres Ojos. En Desembarco del Rey, Jaime aconseja a Tommen. Tyrion quiere buenas noticias, pero debe conseguirlas él mismo. En el Castillo Negro, la Guardia de la Noche apoya a Thorne. Ramsay Bolton propone un plan, y Balon Greyjoy analiza otras propuestas."
             }
           ]
         }
