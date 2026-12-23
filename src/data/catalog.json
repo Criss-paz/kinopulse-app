@@ -19015,6 +19015,22 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_e68b24357b.mp4",
               "type": "mp4",
               "synopsis": "El perro es juzgado por los dioses. Jaime es juzgado por los hombres. Jon se prueba asi mismo. Robb es traicionado. Tyrion aprende lo costoso que pueden ser los matrimonios."
+            },
+            {
+              "n": 6,
+              "title": "El ascenso",
+              "duration": 53,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_503a6e12b0.mp4",
+              "type": "mp4",
+              "synopsis": "Tywin planea uniones estrategicas para los Lannisters. Melisandre visita Riverlands. Roob evalua su compromiso para reparar su alianza con la casa Frey. Roose Bolton decide lo que hara con Jaime Lannister."
+            },
+            {
+              "n": 7,
+              "title": "El oso y la doncella",
+              "duration": 58,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c546f45276.mp4",
+              "type": "mp4",
+              "synopsis": "Dany intercambia regalos con un capataz en las afueras de Yunkai. Mientras,Sansa se preocupa por sus propectos, Shae se molesta con la nueva situacion de Tyrion.Tywin aconseja al rey, Melisandre revela un secreto a Gendry."
             }
           ]
         }
