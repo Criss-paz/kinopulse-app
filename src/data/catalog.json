@@ -19169,6 +19169,30 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f96820cb40.mp4",
               "type": "mp4",
               "synopsis": "Cersei teme por la seguridad de su hija Myrcella en Dorne, ahora que Ellaria Arena reclama venganza por la muerte de Oberyn. En el Muro, Stannis tienta a Jon, y en Meereen un consejero tienta a Dany. Mientras tanto, Arya desembarca en Braavos."
+            },
+            {
+              "n": 3,
+              "title": "Gorrión Supremo",
+              "duration": 60,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_d397404399.mp4",
+              "type": "mp4",
+              "synopsis": "En Braavos, Arya se encuentra con el Dios de Muchos Rostros. No muy lejos de allí, Tyrion y Varys recorren el Puente Largo de la ciudad de Volantis. En Desembarco del Rey, la reina Margaery disfruta de la compañía de su nuevo marido."
+            },
+            {
+              "n": 4,
+              "title": "Hijos de la arpía",
+              "duration": 50,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_493eae15eb.mp4",
+              "type": "mp4",
+              "synopsis": "La Fe Militante empieza a crecer de manera agresiva en Desembarco del Rey, mientras Jaime y Bronn se dirigen al sur a negociar con Dorne, desde donde Ellaria y las Serpientes de Arena juran venganza por la muerte de Oberyn."
+            },
+            {
+              "n": 5,
+              "title": "Maten al chico",
+              "duration": 57,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1c2aaeca8a.mp4",
+              "type": "mp4",
+              "synopsis": "Tras los últimos acontecimientos, Daenerys decide imponerse en Meereen. En el Muro, Jon recurre a un inesperado aliado en busca de ayuda. Brienne busca a Sansa, que ahora está sola en Invernalia, donde Theon sigue bajo el control de Ramsay."
             }
           ]
         }
