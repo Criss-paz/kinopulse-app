@@ -19278,6 +19278,38 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0bd883a7ab.mp4",
               "type": "mp4",
               "synopsis": "Tyrion pide ayuda a una extraña aliada. Bran hace un gran descubrimiento. Brienne lleva a cabo una misión. Arya tiene una oportunidad de demostrar su valía."
+            },
+            {
+              "n": 6,
+              "title": "Sangre de mi sangre",
+              "duration": 51,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a5b519d99d.mp4",
+              "type": "mp4",
+              "synopsis": "Gilly conoce a la familia de Sam. Arya afronta una difícil decisión. Jaime planta cara al Gorrión Supremo. Un viejo enemigo vuelve a entrar en juego."
+            },
+            {
+              "n": 7,
+              "title": "El hombre destrozado",
+              "duration": 50,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_9cd2f6077f.mp4",
+              "type": "mp4",
+              "synopsis": "El Gorrión Supremo orienta sus miras hacia otro objetivo. Jaime negocia con Brynden Tully. Arya urde un plan. El Norte por fin recuerda."
+            },
+            {
+              "n": 8,
+              "title": "Nadie",
+              "duration": 58,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_2fc8d241d1.mp4",
+              "type": "mp4",
+              "synopsis": "Jaime sopesa sus opciones. Cersei responde a una petición. Los planes de Tyrion empiezan a dar frutos. Arya afronta un nuevo reto."
+            },
+            {
+              "n": 9,
+              "title": "La batalla de los bastardos",
+              "duration": 59,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_46a93f7a45.mp4",
+              "type": "mp4",
+              "synopsis": "Jon y Sansa se preparan para la batalla por recuperar el Norte."
             }
           ]
         }
