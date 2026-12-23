@@ -18845,6 +18845,38 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_58a4336a78.mp4",
               "type": "mp4",
               "synopsis": "Ned encuentra en un libro claves sobre la muerte de su predecesor, que le llevan a un hijo bastardo del rey. Robert decide celebrar un torneo en honor a su amigo Ned. Jon trata de proteger a Samwell. Tyrion se encuentra en el lugar equivocado en el momento equivocado."
+            },
+            {
+              "n": 5,
+              "title": "El lobo y el león",
+              "duration": 54,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_61a0aa4a7a.mp4",
+              "type": "mp4",
+              "synopsis": "Indignado por la noticia la unión de Daenerys con los dothraki, Robert toma una decisión que provoca un enfrentamiento con Ned. Tyrion recibe una gélida acogida por parte de Lysa Arryn, viuda de Jon Arryn y hermana de Catelyn. Sansa está maravillada ante Ser Loras Tyrell, el Caballero de las Flores. Arya se entera por casualidad de un complot contra su padre."
+            },
+            {
+              "n": 6,
+              "title": "Una corona de oro",
+              "duration": 53,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_715ce2d17b.mp4",
+              "type": "mp4",
+              "synopsis": "Ocupando de nuevo el puesto de Mano del Rey, Ned se ve obligado a hacerse cargo de las responsabilidades de Robert mientras éste está de caza, y emite un decreto con consecuencias en los Siete Reinos. En el Nido de Águilas, Tyrion pide a Lysa que le dé la oportunidad de defenderse a través de un juicio por combate. Joffrey pide perdón a Sansa, y Viserys recibe su pago de parte de Khal Drogo."
+            },
+            {
+              "n": 7,
+              "title": "Ganas o mueres",
+              "duration": 58,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_19f31acc15.mp4",
+              "type": "mp4",
+              "synopsis": "Ned se enfrenta a Cersei por los secretos que costaron la muerte a Jon Arryn. Jon Nieve pronuncia el juramento de la Guardia de la Noche, aunque no se le asigna la tarea que siempre había tenido en mente. Después de que la vida de Daenerys corra peligro, Drogo se decide a llevar a su pueblo al lugar al que jamás han ido. Robert, herido, intenta asegurar el futuro de Desembarco del Rey."
+            },
+            {
+              "n": 8,
+              "title": "Por el lado de la punta",
+              "duration": 58,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a89198600e.mp4",
+              "type": "mp4",
+              "synopsis": "Tras la captura de Ned, Syrio y Arya se enfrentan a los guardias Lannister, mientras la reina Cersei trata de manipular a Sansa para sus propios fines. Robb conduce a los aliados de su padre a la guerra contra Tywin Lannister. Tyrion se alía con las tribus de las montañas y se reune con su padre. Jon se enfrenta a Ser Allister Thorne y tiene que combatir una amenaza que proviene de más allá del Muro. Dany tiene problemas para compaginar su visión de la conquista de Poniente con la brutalidad de los dothraki."
             }
           ]
         }
