@@ -19632,6 +19632,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b98aa389b7.mp4",
               "type": "mp4",
               "synopsis": "En 2020, una visita le hace una advertencia a Claudia. El día anterior al apocalipsis, Jonas comienza a dudar de los motivos de Eva."
+            },
+            {
+              "n": 8,
+              "title": "El paraíso",
+              "duration": 73,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_dd47e6911b.mp4",
+              "type": "mp4",
+              "synopsis": "Claudia le revela a Adán cómo se interconecta todo... y cómo él puede destruir el nudo."
             }
           ]
         }
