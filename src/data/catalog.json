@@ -18551,14 +18551,6 @@
               "synopsis": "Jesús brinda el sermón más revolucionario de la historia. ¿El resultado? Más seguidores; más enemigos y discípulos listos para seguir a Jesús a donde sea. Simón y Edén se reencuentran; Mateo enfrenta su pasado; y Andrés visita a Juan el Bautista en prisión."
             },
             {
-              "n": 2,
-              "title": "De dos en dos",
-              "duration": 70,
-              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_8f8886f50d.mp4",
-              "type": "mp4",
-              "synopsis": "Jesús es un problema para los romanos, ya que envía oficialmente a los doce apóstoles en una misión emocionante pero peligrosa, lo que hace que el Pequeño Santiago pregunte por qué no ha sido sanado."
-            },
-            {
               "n": 3,
               "title": "Médico; sánate a ti mismo",
               "duration": 53,
@@ -18751,51 +18743,51 @@
           "episodes": [
             {
               "n": 1,
-              "title": "Dawning",
+              "title": "Amanecer",
               "duration": 53,
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_7da7a24739.mp4",
               "type": "mp4",
-              "synopsis": "Fear and confusion reign as the disciples struggle to make sense of Jesus' arrest-and Judas' betrayal. While they fight to stay together, Nicodemus stands alone against the High Priest in a heated showdown that throws the council into disorder."
+              "synopsis": "El miedo y la confusión se apoderan de los discípulos, que intentan entender el arresto de Jesús y la traición de Judas. Mientras luchan por mantenerse unidos, Nicodemo enfrenta solo al sumo sacerdote en un choque acalorado que deja al sanedrín en desorden."
             },
             {
               "n": 2,
-              "title": "2:30am - 4:00am",
+              "title": "2:30 a. m. - 4:00 a. m.",
               "duration": 43,
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_2d22f02cdd.mp4",
               "type": "mp4",
-              "synopsis": "Jesus refuses to defend Himself when interrogated by the former High Priest Annas, whose verdict could sway public opinion. Meanwhile, the women make a mad dash for Jerusalem, and Judas tries to rationalize his betrayal to John."
+              "synopsis": "Jesús se niega a defenderse cuando lo interroga Anás, el antiguo sumo sacerdote, cuyo veredicto podría inclinar a la opinión pública. Mientras tanto, las mujeres corren hacia Jerusalén y Judas intenta justificar ante Juan su traición."
             },
             {
               "n": 3,
-              "title": "4:00am - 5:00am",
+              "title": "4:00 a. m. - 5:00 a. m.",
               "duration": 45,
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_2c9a729b01.mp4",
               "type": "mp4",
-              "synopsis": "Tension mounts as Caiaphas stages a daring nighttime show trial before an eager jury of Jesus' enemies. As Peter denies Jesus not once, but three times, Judas attempts to set the record straight. Nicodemus prepares his defense-but will he be too late?"
+              "synopsis": "La tensión crece cuando Caifás monta un juicio nocturno ante un jurado de enemigos de Jesús. Mientras Pedro lo niega no una, sino tres veces, Judas intenta aclarar las cosas y Nicodemo prepara su defensa, pero ¿llegará demasiado tarde?"
             },
             {
               "n": 4,
-              "title": "5:00am - 6:00am",
+              "title": "5:00 a. m. - 6:00 a. m.",
               "duration": 62,
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_819d32881d.mp4",
               "type": "mp4",
-              "synopsis": "Nicodemus and Caiaphas both want the truth from Jesus, but for different reasons. After hours of silence, Jesus finally speaks-and seals His fate. The disciples realize they are now hunted men, and guilt drives Judas to make a final, tragic decision."
+              "synopsis": "Nicodemo y Caifás quieren la verdad de Jesús, aunque por razones distintas. Tras horas de silencio, Jesús por fin habla y sella su destino. Los discípulos se saben perseguidos, y la culpa empuja a Judas a una última y trágica decisión."
             },
             {
               "n": 5,
-              "title": "6:00am - 7:00am",
+              "title": "6:00 a. m. - 7:00 a. m.",
               "duration": 64,
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b76842af11.mp4",
               "type": "mp4",
-              "synopsis": "No tenemos un resumen traducido a tu idioma. Ayúdanos agregando uno."
+              "synopsis": "Atormentada por un sueño, Claudia le hace prometer a Pilato que no le hará daño a Jesús. Al amanecer, Caifás lleva al prisionero ante el gobernador acusándolo de traición contra el César, pero Pilato no encuentra culpa en él y, al saber que es galileo, lo envía con Herodes."
             },
             {
               "n": 6,
-              "title": "7:00am - 8:30am",
+              "title": "7:00 a. m. - 8:30 a. m.",
               "duration": 72,
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c276850b11.mp4",
               "type": "mp4",
-              "synopsis": "No tenemos un resumen traducido a tu idioma. Ayúdanos agregando uno."
+              "synopsis": "Un centurión aprende el brutal oficio de la crucifixión romana. Mientras tanto, los discípulos ponen a salvo a Simón el Zelote, herido, con la ayuda de un médico gentil llamado Lucas, y María decide estar al lado de su hijo cueste lo que cueste."
             }
           ]
         }
@@ -18999,6 +18991,22 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a38735cc4e.mp4",
               "type": "mp4",
               "synopsis": "Mientras Sansa gana confianza con la familia Tyrell, su hermana Arya sigue huyendo para sobrevivir, como Bran y Rickon, que vivirán un encuentro inesperado en su largo camino al Muro. Por su parte, Catelyn recibe malas noticias de su familia."
+            },
+            {
+              "n": 3,
+              "title": "El camino del castigo",
+              "duration": 53,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_2b80a4753f.mp4",
+              "type": "mp4",
+              "synopsis": "Mientras Catelyn acude con su hijo a Aguasdulces para el funeral de su padre, Tywin Lannister sigue planeando sus movimientos como Mano del Rey. Brienne y Jaime no lo tendrán fácil para seguir su camino, Daenerys llega a un acuerdo sobre los Inmaculados."
+            },
+            {
+              "n": 4,
+              "title": "Y ahora su guardia ha terminado",
+              "duration": 53,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_e04e439926.mp4",
+              "type": "mp4",
+              "synopsis": "Con los nervios de punta y los estómagos vacíos, la Guardia de la Noche se pone a prueba con Craster. Mientras tanto, Margaery saca a Joffrey de su lugarcito cómodo y le da a Sansa un vistazo del futuro. Arya se encuentra con el líder de la Hermandad sin Estandartes. Varys trama venganza de un antiguo enemigo. Daenerys dispone su salida de Astapor con destreza."
             }
           ]
         }
