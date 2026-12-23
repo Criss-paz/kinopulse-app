@@ -19457,6 +19457,47 @@
           ]
         }
       ]
+    },
+    {
+      "id": "kps_009",
+      "title": "Dark",
+      "year": 2017,
+      "category": "ciencia_ficcion",
+      "rating": "+16",
+      "synopsis": "La desaparición de dos niños en el pequeño pueblo alemán de Winden destapa los secretos de cuatro familias y un misterio de viajes en el tiempo que abarca varias generaciones.",
+      "poster": "https://image.tmdb.org/t/p/w780/wiiyc3m6HKaQhFBYeuM7ySCNQsG.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/3jDXL4Xvj3AzDOF6UH1xeyHW8MH.jpg",
+      "seasons": [
+        {
+          "n": 1,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Secretos",
+              "duration": 52,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1f94ec905c.mp4",
+              "type": "mp4",
+              "synopsis": "2019. La desaparición de un niño local aterroriza a los habitantes de Winden, un pueblito alemán con una historia tan trágica como extraña."
+            },
+            {
+              "n": 2,
+              "title": "Mentiras",
+              "duration": 45,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1444fdb111.mp4",
+              "type": "mp4",
+              "synopsis": "La policía queda desconcertada tras un descubrimiento macabro, y Ulrich busca una orden de allanamiento para la planta de energía. Un extraño se registra en el hotel."
+            },
+            {
+              "n": 3,
+              "title": "Pasado y presente",
+              "duration": 46,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_9e20ad77df.mp4",
+              "type": "mp4",
+              "synopsis": "1986. Mads, el hermano de Ulrich, está desaparecido desde hace un mes. La confusión se apodera de la situación cuando el pasado y el presente se entrecruzan."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
