@@ -19579,6 +19579,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_ed881355c0.mp4",
               "type": "mp4",
               "synopsis": "Jonas se encuentra con una figura inquietante. Mientras los chicos buscan respuestas en la cueva, los adultos se reúnen en el búnker para hablar de los viajeros."
+            },
+            {
+              "n": 5,
+              "title": "Perdido y encontrado",
+              "duration": 56,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_74e875ee79.mp4",
+              "type": "mp4",
+              "synopsis": "En 1987, Ulrich aprovecha una oportunidad. Los chicos regresan a la cueva con la máquina del tiempo. Jonas descubre algo que podría cambiar el futuro."
             }
           ]
         }
