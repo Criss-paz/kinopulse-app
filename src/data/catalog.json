@@ -18711,6 +18711,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_7da7a24739.mp4",
               "type": "mp4",
               "synopsis": "Fear and confusion reign as the disciples struggle to make sense of Jesus' arrest-and Judas' betrayal. While they fight to stay together, Nicodemus stands alone against the High Priest in a heated showdown that throws the council into disorder."
+            },
+            {
+              "n": 2,
+              "title": "2:30am - 4:00am",
+              "duration": 43,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_2d22f02cdd.mp4",
+              "type": "mp4",
+              "synopsis": "Jesus refuses to defend Himself when interrogated by the former High Priest Annas, whose verdict could sway public opinion. Meanwhile, the women make a mad dash for Jerusalem, and Judas tries to rationalize his betrayal to John."
             }
           ]
         }
