@@ -19124,6 +19124,30 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_afd2bc85eb.mp4",
               "type": "mp4",
               "synopsis": "En Desembarco del Rey, Tyrion recibe ayuda de un inesperado aliado. En el Muro, Jon Nieve solicita a la Guardia bloquear el paso a través del Muro para evitar que el ejército de Mance Rayder lo atraviese. En el Camino Real, Brienne y Pod reciben noticias del paradero de Arya Stark, que continua su viaje con el Perro. En el Valle, Petyr Baelish da a conocer sus verdaderos motivos respecto a Sansa."
+            },
+            {
+              "n": 8,
+              "title": "La montaña y la víbora",
+              "duration": 52,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6caf4c1e9d.mp4",
+              "type": "mp4",
+              "synopsis": "Sansa es interrogada por el asesinato de su tía Lysa Arryn. Ramsay Nieve pone en marcha un plan para recuperar Foso Cailin. La noticia sobre el pasado de ser Jorah llega a Danaerys, que toma medidas drásticas. En Desembarco del Rey, acontece la resolución del juicio de Tyrion Lannister mediante un combate singular."
+            },
+            {
+              "n": 9,
+              "title": "Los vigilantes del muro",
+              "duration": 51,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_94b37c419f.mp4",
+              "type": "mp4",
+              "synopsis": "La Guardia de la Noche defiende el Muro, en dos frentes, del ataque de los salvajes liderados por Mance Rayder, cuyo objetivo es pasar a través de este."
+            },
+            {
+              "n": 10,
+              "title": "Los niños",
+              "duration": 65,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_48511a6743.mp4",
+              "type": "mp4",
+              "synopsis": "Jon Nieve y Mance Rayder exponen términos de paz entre su pueblo y los Siete Reinos cuando son sorprendidos por un contingente de caballería. En Desembarco de rey, Tywin insiste a Cersei con sus planes de matrimonio. En Meereen, Daenerys debe lidiar con los peligrosos instintos de sus dragones. Bran y su grupo llegan hasta su destino, pero son atacados por espectros. Brienne cruza su camino con el Perro y Arya. Jaime libera a Tyrion, quien antes de partir de Desembarco del Rey visita a dos personas y arregla su situación."
             }
           ]
         }
