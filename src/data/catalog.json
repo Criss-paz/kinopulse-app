@@ -19534,6 +19534,27 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_3a6bd92a25.mp4",
               "type": "mp4",
               "synopsis": "Ulrich se desvía del camino de la ley, Helge intenta esquivar a Egon Tiedemann, Claudia usa los poderes de la cueva, y Katharina se desquita con Hannah."
+            },
+            {
+              "n": 10,
+              "title": "Alfa y omega",
+              "duration": 57,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_8167b35042.mp4",
+              "type": "mp4",
+              "synopsis": "Peter queda conmocionado. Jonas descubre la verdad acerca de su familia, pero todavía quedan sorpresas. Helge hace un sacrificio."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Principios y finales",
+              "duration": 54,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_786ec51685.mp4",
+              "type": "mp4",
+              "synopsis": "Seis meses después de las desapariciones, la policía forma un grupo de trabajo. En el año 2052, Jonas se entera de que muchas muertes se dieron en un evento apocalíptico."
             }
           ]
         }
