@@ -3,7 +3,7 @@ import type { Movie, Series } from '../types'
 import { formatDuration } from '../lib/catalog'
 import { getAllProgress, formatTimeMMSS } from '../lib/progress'
 import { focusFirst } from '../lib/spatial'
-import { canWatchSeries, epLabel, episodeId, episodeMovie, resumePoint } from '../lib/series'
+import { bySeason, canWatchSeries, epLabel, episodeId, episodeMovie, resumePoint, seasonName } from '../lib/series'
 import { refreshProfile } from '../lib/account'
 
 interface Props {
@@ -16,13 +16,14 @@ interface Props {
 
 export default function SeriesDetails({ series: s, onBack, onPlay, onSignIn }: Props) {
   const scrollRef = useRef<HTMLDivElement>(null)
-  const seasons = [...s.seasons].filter((t) => t.episodes.length).sort((a, b) => a.n - b.n)
+  const seasons = [...s.seasons].filter((t) => t.episodes.length).sort(bySeason)
   const resume = resumePoint(s)
   const [seasonN, setSeasonN] = useState(resume?.season.n ?? seasons[0]?.n ?? 1)
   const season = seasons.find((t) => t.n === seasonN) ?? seasons[0]
   const progress = getAllProgress()
   const allowed = canWatchSeries()
   const total = seasons.reduce((n, t) => n + t.episodes.length, 0)
+  const numbered = seasons.filter((t) => t.n > 0).length
 
   useEffect(() => {
     scrollRef.current?.scrollTo(0, 0)
@@ -58,7 +59,7 @@ export default function SeriesDetails({ series: s, onBack, onPlay, onSignIn }: P
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-pulse-cyan">📺 Serie</p>
             <h1 className="text-4xl font-black text-white md:text-6xl">{s.title}</h1>
             <p className="text-white/70">
-              {s.year} · {seasons.length} {seasons.length === 1 ? 'temporada' : 'temporadas'} · {total} episodios · {s.rating}
+              {s.year} · {numbered} {numbered === 1 ? 'temporada' : 'temporadas'} · {total} episodios · {s.rating}
             </p>
             <p className="max-w-2xl text-lg leading-relaxed text-white/90">{s.synopsis}</p>
             {allowed ? (
@@ -86,7 +87,7 @@ export default function SeriesDetails({ series: s, onBack, onPlay, onSignIn }: P
           <div data-nav-group="series-seasons" className="mt-10 flex flex-wrap gap-2">
             {seasons.map((t) => (
               <button key={t.n} data-nav className={`kp-btn kp-btn-sm ${t.n === season?.n ? 'kp-btn-primary' : ''}`} onClick={() => setSeasonN(t.n)} aria-pressed={t.n === season?.n}>
-                Temporada {t.n}
+                {seasonName(t.n)}
               </button>
             ))}
           </div>
@@ -94,7 +95,7 @@ export default function SeriesDetails({ series: s, onBack, onPlay, onSignIn }: P
 
         {season && (
           <section className="mt-6">
-            <h2 className="mb-3 text-xl font-bold text-white md:text-2xl">Temporada {season.n}</h2>
+            <h2 className="mb-3 text-xl font-bold text-white md:text-2xl">{seasonName(season.n)}</h2>
             <div data-nav-group="series-episodes" className="flex flex-col gap-3">
               {[...season.episodes]
                 .sort((a, b) => a.n - b.n)

@@ -11,7 +11,13 @@ export const episodeId = (s: Series, season: number, ep: number) => `${s.id}_s${
 const EPISODE = /^(kps_\d+)_s(\d+)e(\d+)$/
 
 export const isEpisodeId = (id: string) => EPISODE.test(id)
-export const epLabel = (season: number, ep: number) => `T${season}:E${ep}`
+export const epLabel = (season: number, ep: number) => (season === 0 ? 'Especial' : `T${season}:E${ep}`)
+
+// Season 0 holds the specials (as in TMDB): shown as "Especiales" and after the last season, so
+// "siguiente episodio" goes on to them once the series is over.
+export const seasonName = (n: number) => (n === 0 ? 'Especiales' : `Temporada ${n}`)
+const seasonKey = (n: number) => (n === 0 ? Infinity : n)
+export const bySeason = (a: Season, b: Season) => seasonKey(a.n) - seasonKey(b.n)
 
 /** Series are for profiles signed in with an email. */
 export const canWatchSeries = () => !!cachedProfile()
@@ -47,7 +53,7 @@ export function findEpisode(id: string): { series: Series; season: Season; ep: E
 
 /** Every episode in order: season by season. */
 export const allEpisodes = (s: Series) =>
-  [...s.seasons].sort((a, b) => a.n - b.n).flatMap((t) => [...t.episodes].sort((a, b) => a.n - b.n).map((ep) => ({ season: t, ep })))
+  [...s.seasons].sort(bySeason).flatMap((t) => [...t.episodes].sort((a, b) => a.n - b.n).map((ep) => ({ season: t, ep })))
 
 export function nextEpisode(id: string): Movie | null {
   const at = findEpisode(id)
