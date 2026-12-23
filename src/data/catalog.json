@@ -18690,6 +18690,27 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_d50d47b376.mp4",
               "type": "mp4",
               "synopsis": "Jesús llega a la Última Cena. Los discípulos temen por su seguridad mientras sus enemigos se ciernen sobre él."
+            },
+            {
+              "n": 8,
+              "title": "La habitación de arriba: Parte II",
+              "duration": 66,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_9a5349b370.mp4",
+              "type": "mp4",
+              "synopsis": "Pilatos llama a Ático para leerle la cartilla. En el sanedrín están enfurecidos. La Última Cena termina."
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Dawning",
+              "duration": 53,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_7da7a24739.mp4",
+              "type": "mp4",
+              "synopsis": "Fear and confusion reign as the disciples struggle to make sense of Jesus' arrest-and Judas' betrayal. While they fight to stay together, Nicodemus stands alone against the High Priest in a heated showdown that throws the council into disorder."
             }
           ]
         }
