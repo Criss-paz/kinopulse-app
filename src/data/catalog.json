@@ -19408,6 +19408,22 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_fd6ed37b3d.mp4",
               "type": "mp4",
               "synopsis": "Brienne y Jaime preparan al ejército para la batalla. Arya desea demostrar su valor como guerrera mientras la muerte se acerca."
+            },
+            {
+              "n": 4,
+              "title": "Los últimos Stark",
+              "duration": 79,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0ffd869807.mp4",
+              "type": "mp4",
+              "synopsis": "Daenerys y Jon se preparan para su viaje al sur en busca de liberar el trono de los Siete Reinos. No todos están de acuerdo en las decisiones generando más tensiones."
+            },
+            {
+              "n": 5,
+              "title": "Las campanas",
+              "duration": 80,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6318f9ee55.mp4",
+              "type": "mp4",
+              "synopsis": "Las mermadas tropas de Jon y Daenerys plantan cara a Cersei a las puertas de Desembarco del Rey para la que podría ser la batalla final por el Trono de Hierro."
             }
           ]
         }
