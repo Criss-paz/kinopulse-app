@@ -18719,6 +18719,22 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_2d22f02cdd.mp4",
               "type": "mp4",
               "synopsis": "Jesus refuses to defend Himself when interrogated by the former High Priest Annas, whose verdict could sway public opinion. Meanwhile, the women make a mad dash for Jerusalem, and Judas tries to rationalize his betrayal to John."
+            },
+            {
+              "n": 3,
+              "title": "4:00am - 5:00am",
+              "duration": 45,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_2c9a729b01.mp4",
+              "type": "mp4",
+              "synopsis": "Tension mounts as Caiaphas stages a daring nighttime show trial before an eager jury of Jesus' enemies. As Peter denies Jesus not once, but three times, Judas attempts to set the record straight. Nicodemus prepares his defense-but will he be too late?"
+            },
+            {
+              "n": 4,
+              "title": "5:00am - 6:00am",
+              "duration": 62,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_819d32881d.mp4",
+              "type": "mp4",
+              "synopsis": "Nicodemus and Caiaphas both want the truth from Jesus, but for different reasons. After hours of silence, Jesus finally speaks-and seals His fate. The disciples realize they are now hunted men, and guilt drives Judas to make a final, tragic decision."
             }
           ]
         }
