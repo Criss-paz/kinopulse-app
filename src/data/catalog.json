@@ -19424,6 +19424,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6318f9ee55.mp4",
               "type": "mp4",
               "synopsis": "Las mermadas tropas de Jon y Daenerys plantan cara a Cersei a las puertas de Desembarco del Rey para la que podría ser la batalla final por el Trono de Hierro."
+            },
+            {
+              "n": 6,
+              "title": "El trono de hierro",
+              "duration": 79,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f7ef014f9c.mp4",
+              "type": "mp4",
+              "synopsis": "El destino de los Siete Reinos está en juego en el último capítulo de la historia."
             }
           ]
         }
