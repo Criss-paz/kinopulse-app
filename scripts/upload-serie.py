@@ -82,6 +82,11 @@ SERIES = {
         "category": "fantasia", "rating": "+18",
         "synopsis": "Nueve familias nobles luchan por el control del Trono de Hierro en los Siete Reinos de Poniente, mientras un antiguo enemigo despierta más allá del Muro y una joven exiliada planea recuperar el trono de su dinastía.",
     },
+    "dark": {
+        "id": "kps_009", "title": "Dark", "archivo": r"^dark\.\d", "tmdb": "tmdb:70523", "year": 2017,
+        "category": "ciencia_ficcion", "rating": "+16",
+        "synopsis": "La desaparición de dos niños en el pequeño pueblo alemán de Winden destapa los secretos de cuatro familias y un misterio de viajes en el tiempo que abarca varias generaciones.",
+    },
 }
 
 MARCA = re.compile(r"(?:s(\d{1,2})[ ._-]*e(\d{1,3})|(\d{1,2})x(\d{2,3})|t(?:emporada)?[ ._-]*(\d{1,2})[ ._-]*(?:e|cap(?:itulo)?)[ ._-]*(\d{1,3}))", re.I)
