@@ -87,6 +87,11 @@ SERIES = {
         "category": "ciencia_ficcion", "rating": "+16",
         "synopsis": "La desaparición de dos niños en el pequeño pueblo alemán de Winden destapa los secretos de cuatro familias y un misterio de viajes en el tiempo que abarca varias generaciones.",
     },
+    "you": {
+        "id": "kps_010", "title": "You", "archivo": r"^you\.\d", "tmdb": "tmdb:78191", "year": 2018,
+        "category": "suspenso", "rating": "+18",
+        "synopsis": "Joe Goldberg, un encantador librero de Nueva York, se obsesiona con las mujeres de las que se enamora y está dispuesto a todo, incluso a matar, para eliminar cualquier obstáculo que se interponga entre ellos.",
+    },
 }
 
 MARCA = re.compile(r"(?:s(\d{1,2})[ ._-]*e(\d{1,3})|(\d{1,2})x(\d{2,3})|t(?:emporada)?[ ._-]*(\d{1,2})[ ._-]*(?:e|cap(?:itulo)?)[ ._-]*(\d{1,3}))", re.I)
