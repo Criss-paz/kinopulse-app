@@ -19846,6 +19846,51 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b189e10a1e.mp4",
               "type": "mp4",
               "synopsis": "Joe tiene cosas más importantes que hacer, pero Forty insiste con el guion. El proceso creativo es largo, aunque la mente siempre encuentra atajos."
+            },
+            {
+              "n": 9,
+              "title": "Detective Joe",
+              "duration": 45,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_744ae42c51.mp4",
+              "type": "mp4",
+              "synopsis": "Love cuida a Ellie, que está cada vez más inquieta, mientras Joe trata de reconstruir el viaje abstracto de la noche anterior sin mucho éxito."
+            },
+            {
+              "n": 10,
+              "title": "Realmente amor",
+              "duration": 51,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b8aba6267f.mp4",
+              "type": "mp4",
+              "synopsis": "Joe es un abismo de sorpresas, pero Love también tiene sus secretos. ¿Será el principio del fin? ¿O hay gato encerrado?"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Y vivieron felices para siempre",
+              "duration": 52,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c40fc3cd4b.mp4",
+              "type": "mp4",
+              "synopsis": "Después de una sorpresa en la sala de parto, el flamante papá tiene problemas para conectarse con su bebé, pero no tiene reparos en dar rienda suelta a su nueva obsesión."
+            },
+            {
+              "n": 2,
+              "title": "Me casé con una asesina",
+              "duration": 51,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a779132f65.mp4",
+              "type": "mp4",
+              "synopsis": "Joe y Love van a terapia de pareja, pero sus problemas podrían necesitar un poco más que eso, y las fricciones entre ellos no son lo único que quieren hacer desaparecer."
+            },
+            {
+              "n": 3,
+              "title": "Síndrome de la mujer blanca desaparecida",
+              "duration": 45,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_3a7c3f563b.mp4",
+              "type": "mp4",
+              "synopsis": "Love se irrita por el incesante escrutinio de la prensa en la casa de al lado. Una enfermedad despierta en Joe viejos recuerdos y algo más."
             }
           ]
         }
