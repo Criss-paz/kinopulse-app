@@ -19684,6 +19684,47 @@
           ]
         }
       ]
+    },
+    {
+      "id": "kps_010",
+      "title": "You",
+      "year": 2018,
+      "category": "suspenso",
+      "rating": "+18",
+      "synopsis": "Joe Goldberg, un encantador librero de Nueva York, se obsesiona con las mujeres de las que se enamora y está dispuesto a todo, incluso a matar, para eliminar cualquier obstáculo que se interponga entre ellos.",
+      "poster": "https://image.tmdb.org/t/p/w780/30vdq2GJKUgYW3utQnXDOiE6tvn.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/wY1US9I51xxkwDJXQp6ktmhfh2Z.jpg",
+      "seasons": [
+        {
+          "n": 1,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Piloto",
+              "duration": 49,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_787619abc4.mp4",
+              "type": "mp4",
+              "synopsis": "Un primer encuentro soñado pronto se convierte en pesadilla luego de que el encargado de una librería se interesa demasiado por una estudiante de posgrado."
+            },
+            {
+              "n": 2,
+              "title": "El último tipo agradable de Nueva York",
+              "duration": 46,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a8e9771431.mp4",
+              "type": "mp4",
+              "synopsis": "Beck esquiva las insinuaciones que le hace su asesor de tesis y lleva a Joe a una fiesta de Peach para ricos. Joe intenta resolver el tema de Benji."
+            },
+            {
+              "n": 3,
+              "title": "Tal vez",
+              "duration": 44,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_7afee79105.mp4",
+              "type": "mp4",
+              "synopsis": "Joe no se esperaba los encuentros casuales de Beck y un enfrentamiento con la policía, y luego piensa que debe resolver una situación clave."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
