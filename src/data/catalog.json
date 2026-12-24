@@ -19642,12 +19642,36 @@
               "synopsis": "Martha viaja a 1888 para alertar a sus amigos sobre el desastre de 2020. Los habitantes presentes y pasados de Winden buscan a sus seres queridos desaparecidos."
             },
             {
+              "n": 3,
+              "title": "Adán y Eva",
+              "duration": 57,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_53780b5b9e.mp4",
+              "type": "mp4",
+              "synopsis": "Charlotte y Ulrich intentan descifrar lo que pasó en el búnker. En épocas y mundos distintos, Jonas y Martha se esfuerzan por ganarse el uno la confianza del otro"
+            },
+            {
+              "n": 4,
+              "title": "El origen",
+              "duration": 64,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_14ebee0150.mp4",
+              "type": "mp4",
+              "synopsis": "Martha y Jonas viajan a 2052 y entrevén un futuro desalentador. En 1954, desaparecen dos habitantes de Winden, y Hannah recibe noticias inesperadas"
+            },
+            {
               "n": 5,
               "title": "Vida y muerte",
               "duration": 64,
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b98aa389b7.mp4",
               "type": "mp4",
               "synopsis": "En 2020, una visita le hace una advertencia a Claudia. El día anterior al apocalipsis, Jonas comienza a dudar de los motivos de Eva."
+            },
+            {
+              "n": 6,
+              "title": "Luces y sombras",
+              "duration": 59,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_eb3dbe3ec4.mp4",
+              "type": "mp4",
+              "synopsis": "Martha es prisionera de Adán. Cada vez más desesperada, le ruega a Bartosz que la ayude a tan solo unas horas del apocalipsis."
             },
             {
               "n": 8,
