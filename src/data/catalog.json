@@ -19721,6 +19721,46 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_7afee79105.mp4",
               "type": "mp4",
               "synopsis": "Joe no se esperaba los encuentros casuales de Beck y un enfrentamiento con la policía, y luego piensa que debe resolver una situación clave."
+            },
+            {
+              "n": 4,
+              "title": "El Capitán",
+              "duration": 43,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_2b82cab6bc.mp4",
+              "type": "mp4",
+              "synopsis": "Tras pasar una tarde incómoda con Beck, Joe descubre que no es el único que esconde secretos. Peach se muestra cada vez más antipática con él."
+            },
+            {
+              "n": 5,
+              "title": "Viviendo con el enemigo",
+              "duration": 46,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_60984e5ed9.mp4",
+              "type": "mp4",
+              "synopsis": "Annika sufre por un video del pasado. Joe y Peach siguen sacándose chispas y todo explota cuando ella le presenta a Beck a un agente literario importante."
+            },
+            {
+              "n": 6,
+              "title": "Amour fou",
+              "duration": 46,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_8c3e64268e.mp4",
+              "type": "mp4",
+              "synopsis": "Beck se va a Connecticut con Peach, cuyos verdaderos motivos no son los que parecen. La cacería de Joe le trae viejos recuerdos y abre nuevas heridas."
+            },
+            {
+              "n": 7,
+              "title": "Todalidad",
+              "duration": 43,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_71ebc86bdd.mp4",
+              "type": "mp4",
+              "synopsis": "Beck va a terapia para atravesar el duelo, y Joe hace lo mismo, pero por otras razones. Mientras tanto, sus planes para el cumpleaños de Beck no salen como quería."
+            },
+            {
+              "n": 8,
+              "title": "Soy tuyo",
+              "duration": 46,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_843ecc068f.mp4",
+              "type": "mp4",
+              "synopsis": "Después de tres meses de separados, la vida les sonríe a Joe y Beck, pero una serie de encuentros podrían perjudicar la relación actual de él."
             }
           ]
         }
