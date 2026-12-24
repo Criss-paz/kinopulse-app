@@ -19798,6 +19798,54 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_e2cc2e26c8.mp4",
               "type": "mp4",
               "synopsis": "Joe se da cuenta de que Will Bettelheim no es todo lo que prometía ser y podría arruinar su nueva relación con Love, pero el amor es más fuerte."
+            },
+            {
+              "n": 3,
+              "title": "Amigos son los amigos",
+              "duration": 50,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_135a27ad63.mp4",
+              "type": "mp4",
+              "synopsis": "Joe le da una oportunidad al amor platónico y trata de no meterse en los asuntos de Ellie. Después de todo, la intención es lo que cuenta."
+            },
+            {
+              "n": 4,
+              "title": "El bueno, el malo y Hendy",
+              "duration": 50,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_34128ea968.mp4",
+              "type": "mp4",
+              "synopsis": "Compartir a Love con Forty no es nada fácil, pero Joe siempre está dispuesto a cambiar y nunca rechaza nuevos desafíos. ¿Y Ellie qué estará haciendo?"
+            },
+            {
+              "n": 5,
+              "title": "¡Buen findelasalud, Joe!",
+              "duration": 50,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1898d24f98.mp4",
+              "type": "mp4",
+              "synopsis": "Love invita a Joe a un fin de semana de meditación y actividades saludables, y Forty llega con una sorpresa. Seguro que todos juntos alcanzan la iluminación."
+            },
+            {
+              "n": 6,
+              "title": "Adiós, mi conejito",
+              "duration": 46,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_cc85b9499e.mp4",
+              "type": "mp4",
+              "synopsis": "Joe sigue de cerca un problema, pero sospecha que hay alguien más dando vueltas. Love sigue luchando con los recuerdos traumáticos."
+            },
+            {
+              "n": 7,
+              "title": "Crisis existencial",
+              "duration": 51,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f0919283d4.mp4",
+              "type": "mp4",
+              "synopsis": "Joe recurre a todo para pasar el mal de amores: medicina alternativa, tecnología moderna y tragos con Delilah. A pesar de todo, termina contra la pared."
+            },
+            {
+              "n": 8,
+              "title": "Pánico y locura en Beverly Hills",
+              "duration": 49,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b189e10a1e.mp4",
+              "type": "mp4",
+              "synopsis": "Joe tiene cosas más importantes que hacer, pero Forty insiste con el guion. El proceso creativo es largo, aunque la mente siempre encuentra atajos."
             }
           ]
         }
