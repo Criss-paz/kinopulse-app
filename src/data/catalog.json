@@ -19891,6 +19891,46 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_3a7c3f563b.mp4",
               "type": "mp4",
               "synopsis": "Love se irrita por el incesante escrutinio de la prensa en la casa de al lado. Una enfermedad despierta en Joe viejos recuerdos y algo más."
+            },
+            {
+              "n": 4,
+              "title": "Unidos por Madre Linda",
+              "duration": 47,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_347ac7fea6.mp4",
+              "type": "mp4",
+              "synopsis": "Love actúa impulsivamente, y la pareja termina atada de manos. Aunque Joe intenta deshacer el problema de manera diferente a la habitual, el asunto lo supera."
+            },
+            {
+              "n": 5,
+              "title": "En el bosque",
+              "duration": 45,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f7738f9616.mp4",
+              "type": "mp4",
+              "synopsis": "Con cierta reticencia, Joe acepta ir de caza con algunos vecinos, mientras que Love intenta manejar la relación que tiene con Theo."
+            },
+            {
+              "n": 6,
+              "title": "Un nuevo emprendimiento",
+              "duration": 53,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_12a1ecca91.mp4",
+              "type": "mp4",
+              "synopsis": "Mientras su madre comienza un nuevo emprendimiento, a Love le preocupa un potencial cambio en su vida. Por su parte, Joe tiene una epifanía sobre sí mismo."
+            },
+            {
+              "n": 7,
+              "title": "Aquí todos estamos locos",
+              "duration": 51,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_2cfbda2c2a.mp4",
+              "type": "mp4",
+              "synopsis": "Mientras Dottie cae en un pozo emocional, Love busca obtener información sobre la investigación de Matthew. Joe se empeña en desestabilizar al ex de Marienne."
+            },
+            {
+              "n": 8,
+              "title": "Aventuras y desventuras",
+              "duration": 51,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a3d8e41bde.mp4",
+              "type": "mp4",
+              "synopsis": "Joe quiere imponerle a Love un cambio de vida, pero todo se descarrila rápidamente. Theo descubre hasta dónde llega la obsesión de Matthew."
             }
           ]
         }
