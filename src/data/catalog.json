@@ -19931,6 +19931,22 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_a3d8e41bde.mp4",
               "type": "mp4",
               "synopsis": "Joe quiere imponerle a Love un cambio de vida, pero todo se descarrila rápidamente. Theo descubre hasta dónde llega la obsesión de Matthew."
+            },
+            {
+              "n": 9,
+              "title": "Señales de alerta",
+              "duration": 49,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_453abac98c.mp4",
+              "type": "mp4",
+              "synopsis": "Mientras Love se ocupa de atender a unos invitados inesperados, Joe toma una decisión drástica para conseguir lo que él más desea."
+            },
+            {
+              "n": 10,
+              "title": "¿Qué es el amor?",
+              "duration": 60,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_8a38ae6924.mp4",
+              "type": "mp4",
+              "synopsis": "Mientras un asesinato reciente inunda las noticias, Joe sueña con su futuro junto a Marienne, pero el infierno parece un paraíso ante la furia que se desata en Love."
             }
           ]
         }
