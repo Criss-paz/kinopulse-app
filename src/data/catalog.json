@@ -19761,6 +19761,43 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_843ecc068f.mp4",
               "type": "mp4",
               "synopsis": "Después de tres meses de separados, la vida les sonríe a Joe y Beck, pero una serie de encuentros podrían perjudicar la relación actual de él."
+            },
+            {
+              "n": 9,
+              "title": "Candace",
+              "duration": 46,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_ecb70ce18b.mp4",
+              "type": "mp4",
+              "synopsis": "¿Y qué pasó con Candace exactamente? Beck se comporta como Joe para averiguarlo."
+            },
+            {
+              "n": 10,
+              "title": "El castillo de Barba Azul",
+              "duration": 50,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_348b182412.mp4",
+              "type": "mp4",
+              "synopsis": "Joe hace malabares entre los problemas que tiene con Paco y Beck, y encima tiene que lidiar con un detective privado. Pero, de una forma u otra, se acerca el final..."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "Borrón y cuenta nueva",
+              "duration": 50,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_147afecea4.mp4",
+              "type": "mp4",
+              "synopsis": "Joe se cambia el nombre y se muda a la ciudad más superficial de todas con el plan de abrir un nuevo capítulo. Además de romántico, es optimista."
+            },
+            {
+              "n": 2,
+              "title": "Solo la puntita",
+              "duration": 51,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_e2cc2e26c8.mp4",
+              "type": "mp4",
+              "synopsis": "Joe se da cuenta de que Will Bettelheim no es todo lo que prometía ser y podría arruinar su nueva relación con Love, pero el amor es más fuerte."
             }
           ]
         }
