@@ -19968,6 +19968,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_289c9a47c8.mp4",
               "type": "mp4",
               "synopsis": "Joe trata de pasar desapercibido en Londres y dejar viejos hábitos... hasta que se ve obligado a atar cabos sueltos y unirse a un círculo de gente rica."
+            },
+            {
+              "n": 2,
+              "title": "Retrato del artista",
+              "duration": 47,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_16586b139f.mp4",
+              "type": "mp4",
+              "synopsis": "Joe aprovecha sus habilidades —y la intuición de una estudiante— para atrapar a quien lo acosa. Una exhibición de arte revela un abanico de sospechosos y mucho más."
             }
           ]
         }
