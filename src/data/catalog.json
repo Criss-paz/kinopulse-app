@@ -20008,6 +20008,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_16586b139f.mp4",
               "type": "mp4",
               "synopsis": "Joe aprovecha sus habilidades —y la intuición de una estudiante— para atrapar a quien lo acosa. Una exhibición de arte revela un abanico de sospechosos y mucho más."
+            },
+            {
+              "n": 3,
+              "title": "El asesino de los ricos",
+              "duration": 44,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b0525f5804.mp4",
+              "type": "mp4",
+              "synopsis": "Mientras corre la noticia sobre un asesino de ricos, quien acosa a Joe se acerca peligrosamente a la verdad. Los esfuerzos de Joe por proteger a Kate dan un giro oscuro."
             }
           ]
         }
