@@ -17011,6 +17011,21 @@
       "license": "Private Stream",
       "source": "HuggingFace CDN",
       "trailer": "ygcH16d4v2w"
+    },
+    {
+      "id": "kp_727",
+      "title": "Godzilla Minus Zero",
+      "year": 2026,
+      "duration": 131,
+      "category": "accion",
+      "rating": "+16",
+      "synopsis": "Tras la devastación de la posguerra, Japón vuelve a enfrentarse a Godzilla, más poderoso que nunca, mientras Koichi Shikishima y los sobrevivientes buscan la forma de detenerlo antes de que lo arrase todo.",
+      "poster": "https://image.tmdb.org/t/p/w780/PqwtogA5wRRkboXSQQNuxtXwoy.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/rV6aarXKIRU5Nk5RfJdbrOLw05a.jpg",
+      "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_bfa214fc5d.mp4",
+      "type": "mp4",
+      "license": "Private Stream",
+      "source": "HuggingFace CDN"
     }
   ],
   "series": [
