@@ -20048,6 +20048,30 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_50ea65aa5c.mp4",
               "type": "mp4",
               "synopsis": "Los papeles se cambian para Joe cuando una figura influyente llega a la ciudad con una oferta tentadora. Nadia sigue una corazonada."
+            },
+            {
+              "n": 8,
+              "title": "¿A dónde vas? ¿Dónde has estado?",
+              "duration": 51,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_8af07de7c5.mp4",
+              "type": "mp4",
+              "synopsis": "A medida que le llegan imágenes del pasado, Joe trata de recordar un detalle importante. Phoebe comparte sus apresurados planes con Kate. Nadia busca una solución."
+            },
+            {
+              "n": 9,
+              "title": "Ella no está ahí",
+              "duration": 46,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0dbd78cc80.mp4",
+              "type": "mp4",
+              "synopsis": "Dividido entre su lado oscuro y sus buenas intenciones, Joe trata de enmendar sus errores. Después de intentar ayudar a Phoebe, Kate se enfrenta a su padre... y a la dura verdad."
+            },
+            {
+              "n": 10,
+              "title": "La muerte de Jonathan Moore",
+              "duration": 54,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_f30873eb1e.mp4",
+              "type": "mp4",
+              "synopsis": "Con la mente agobiada por el amor y la pérdida, Joe lleva a cabo un acto final con la esperanza de no volver a recorrer el mismo camino."
             }
           ]
         }
