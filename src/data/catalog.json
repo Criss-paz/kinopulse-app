@@ -20085,6 +20085,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1cc88d488d.mp4",
               "type": "mp4",
               "synopsis": "Joe y Kate se establecen en Nueva York con la intención de empezar de nuevo, pero su notorio matrimonio se tambalea cuando la traición los golpea desde muy cerca."
+            },
+            {
+              "n": 2,
+              "title": "Sangre con sangre se paga",
+              "duration": 52,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6f887b6d23.mp4",
+              "type": "mp4",
+              "synopsis": "Una cena familiar se convierte en un caos cuando Reagan, la hermana de Kate, lanza una impactante acusación. La curiosidad de Bronte la mete en problemas."
             }
           ]
         }
