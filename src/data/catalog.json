@@ -20101,6 +20101,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c0d6518cb6.mp4",
               "type": "mp4",
               "synopsis": "Joe llega a un punto muerto en el sótano de Mooney's, y la tensión aumenta en casa. Kate decide jugar rudo para proteger a Henry. Bronte es ridiculizada en un salón literario."
+            },
+            {
+              "n": 4,
+              "title": "Mi bella Maddie",
+              "duration": 54,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_73676df1dd.mp4",
+              "type": "mp4",
+              "synopsis": "Un revolucionario anuncio en Lockwood Corporation dispara las alarmas de Kate. Un invitado no deseado interrumpe la gran reinauguración de Mooney's."
             }
           ]
         }
