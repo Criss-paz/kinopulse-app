@@ -20109,6 +20109,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_73676df1dd.mp4",
               "type": "mp4",
               "synopsis": "Un revolucionario anuncio en Lockwood Corporation dispara las alarmas de Kate. Un invitado no deseado interrumpe la gran reinauguración de Mooney's."
+            },
+            {
+              "n": 5,
+              "title": "El último baile",
+              "duration": 51,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0bc94caa23.mp4",
+              "type": "mp4",
+              "synopsis": "Impulsada por el miedo, Kate recibe respuestas de una fuente inquietante. Una nota desconcertante en el trabajo lleva a Joe a buscar el paradero de una persona desaparecida."
             }
           ]
         }
