@@ -20117,6 +20117,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0bc94caa23.mp4",
               "type": "mp4",
               "synopsis": "Impulsada por el miedo, Kate recibe respuestas de una fuente inquietante. Una nota desconcertante en el trabajo lleva a Joe a buscar el paradero de una persona desaparecida."
+            },
+            {
+              "n": 6,
+              "title": "La cara oscura del amor",
+              "duration": 47,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_0546fa3473.mp4",
+              "type": "mp4",
+              "synopsis": "Un video viral complica los sueños de Joe de empezar de nuevo y obliga a Bronte a cuestionar sus lealtades. Kate hace cambios en casa."
             }
           ]
         }
