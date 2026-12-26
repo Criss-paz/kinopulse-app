@@ -20024,6 +20024,30 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6f39adbf7a.mp4",
               "type": "mp4",
               "synopsis": "Un lujoso viaje de fin de semana aumenta las probabilidades de que Joe atrape a la persona que lo acosa. Sin servicio de celular o wifi, Joe hace una conexión clave."
+            },
+            {
+              "n": 5,
+              "title": "El zorro y el perro",
+              "duration": 49,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c01823f2ff.mp4",
+              "type": "mp4",
+              "synopsis": "A medida que cae de nuevo en viejos hábitos, Joe se ve atrapado en un juego desafortunado, y los planes de los demás se frustran."
+            },
+            {
+              "n": 6,
+              "title": "Grandes amistades",
+              "duration": 54,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_9de4e91ce3.mp4",
+              "type": "mp4",
+              "synopsis": "Después de los asesinatos, Joe busca un chivo expiatorio y Rhys persigue sus grandes ambiciones. Entretanto, Kate y Phoebe reafirman su independencia."
+            },
+            {
+              "n": 7,
+              "title": "Hombre bueno, mundo cruel",
+              "duration": 46,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_50ea65aa5c.mp4",
+              "type": "mp4",
+              "synopsis": "Los papeles se cambian para Joe cuando una figura influyente llega a la ciudad con una oferta tentadora. Nadia sigue una corazonada."
             }
           ]
         }
