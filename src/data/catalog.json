@@ -20016,6 +20016,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_b0525f5804.mp4",
               "type": "mp4",
               "synopsis": "Mientras corre la noticia sobre un asesino de ricos, quien acosa a Joe se acerca peligrosamente a la verdad. Los esfuerzos de Joe por proteger a Kate dan un giro oscuro."
+            },
+            {
+              "n": 4,
+              "title": "Hampsy",
+              "duration": 54,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6f39adbf7a.mp4",
+              "type": "mp4",
+              "synopsis": "Un lujoso viaje de fin de semana aumenta las probabilidades de que Joe atrape a la persona que lo acosa. Sin servicio de celular o wifi, Joe hace una conexión clave."
             }
           ]
         }
