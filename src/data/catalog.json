@@ -20093,6 +20093,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6f887b6d23.mp4",
               "type": "mp4",
               "synopsis": "Una cena familiar se convierte en un caos cuando Reagan, la hermana de Kate, lanza una impactante acusación. La curiosidad de Bronte la mete en problemas."
+            },
+            {
+              "n": 3,
+              "title": "El síndrome del impostor",
+              "duration": 54,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_c0d6518cb6.mp4",
+              "type": "mp4",
+              "synopsis": "Joe llega a un punto muerto en el sótano de Mooney's, y la tensión aumenta en casa. Kate decide jugar rudo para proteger a Henry. Bronte es ridiculizada en un salón literario."
             }
           ]
         }
