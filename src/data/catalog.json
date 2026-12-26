@@ -20074,6 +20074,19 @@
               "synopsis": "Con la mente agobiada por el amor y la pérdida, Joe lleva a cabo un acto final con la esperanza de no volver a recorrer el mismo camino."
             }
           ]
+        },
+        {
+          "n": 5,
+          "episodes": [
+            {
+              "n": 1,
+              "title": "El tipo más afortunado de Nueva York",
+              "duration": 48,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_1cc88d488d.mp4",
+              "type": "mp4",
+              "synopsis": "Joe y Kate se establecen en Nueva York con la intención de empezar de nuevo, pero su notorio matrimonio se tambalea cuando la traición los golpea desde muy cerca."
+            }
+          ]
         }
       ]
     }
