@@ -4,6 +4,7 @@ import {
   cachedProfile,
   deleteAccount,
   logout,
+  MAX_DEVICES,
   refreshProfile,
   requestCode,
   saveProfile,
@@ -34,6 +35,8 @@ const CODE_ERRORS: Record<string, string> = {
   code: 'Ese código no es correcto.',
   expired: 'El código venció o no existe. Pide uno nuevo.',
   tries: 'Demasiados intentos. Pide un código nuevo.',
+  disabled: 'Esta cuenta está desactivada. Habla con el administrador de KinoPulse.',
+  devices: `Tu cuenta ya tiene la sesión abierta en ${MAX_DEVICES} dispositivos, que es el máximo. Cierra sesión en alguno (Más → Mi perfil) o pide al administrador que lo haga.`,
   network: 'No se pudo conectar. Revisa tu internet e inténtalo otra vez.',
 }
 
@@ -44,7 +47,8 @@ const SEND_ERRORS: Record<string, string> = {
   network: 'No se pudo conectar. Revisa tu internet e inténtalo otra vez.',
 }
 
-function SignIn({ adding }: { adding?: boolean }) {
+/** gate: the screen that opens the app (signing in is required), instead of the one in Más → Mi perfil. */
+export function SignIn({ adding, gate }: { adding?: boolean; gate?: boolean }) {
   const [email, setEmail] = useState('')
   const [code, setCode] = useState('')
   const [step, setStep] = useState<'email' | 'code'>('email')
@@ -69,7 +73,7 @@ function SignIn({ adding }: { adding?: boolean }) {
     setBusy(true)
     const r = await verifyCode(email.trim(), code)
     setBusy(false)
-    if (!('error' in r) && adding) {
+    if (!('error' in r) && (adding || gate)) {
       // The new profile is now the active one: restart so its own list and progress load.
       try {
         sessionStorage.setItem('kp_picked', '1')
@@ -85,11 +89,18 @@ function SignIn({ adding }: { adding?: boolean }) {
 
   return (
     <section className="kp-panel max-w-xl">
-      <h2 className="kp-panel-title">Crea tu perfil</h2>
-      <p className="text-white/70">
-        Con tu perfil eliges tu avatar o tu foto, tus géneros y películas favoritas, y te avisamos por correo cuando llegue la película que pediste o haya
-        estrenos. Solo necesitas confirmar tu correo con un código.
-      </p>
+      <h2 className="kp-panel-title">{gate ? 'Entra con tu correo' : 'Crea tu perfil'}</h2>
+      {gate ? (
+        <p className="text-white/70">
+          Para ver KinoPulse necesitas una cuenta. Escribe tu correo y te mandamos un código de 6 números para entrar; si es tu primera vez, la cuenta se crea
+          sola.
+        </p>
+      ) : (
+        <p className="text-white/70">
+          Con tu perfil eliges tu avatar o tu foto, tus géneros y películas favoritas, y te avisamos por correo cuando llegue la película que pediste o haya
+          estrenos. Solo necesitas confirmar tu correo con un código.
+        </p>
+      )}
       {step === 'email' ? (
         <div data-nav-group="signin" className="flex w-full flex-wrap gap-3">
           <input
@@ -226,6 +237,8 @@ function Editor({ profile }: { profile: ProfileData }) {
   const q = query.trim().toLowerCase()
   const results = q.length >= 2 ? movies.filter((m) => m.title.toLowerCase().includes(q) && !favorites.includes(m.id)).slice(0, 8) : []
   const favoriteMovies = favorites.map((id) => movies.find((m) => m.id === id)).filter((m) => !!m)
+  // The admin can leave the name, avatar, photo and colors out of a profile (the server keeps them as they are).
+  const canCustomize = profile.perms?.customize !== false
 
   return (
     <div className="space-y-6">
@@ -239,6 +252,7 @@ function Editor({ profile }: { profile: ProfileData }) {
             <input
               id="kp-profile-name"
               data-nav
+              disabled={!canCustomize}
               value={name}
               maxLength={NAME_MAX}
               onChange={(e) => setName(e.target.value)}
@@ -246,49 +260,52 @@ function Editor({ profile }: { profile: ProfileData }) {
             />
           </div>
           <p className="text-sm text-white/40">{profile.email}</p>
+          {!canCustomize && <p className="text-sm text-pulse-amber">Tu cuenta no permite cambiar el nombre, el avatar, la foto ni los colores.</p>}
         </div>
       </section>
 
-      <section className="kp-panel">
-        <h2 className="kp-panel-title">Tu avatar</h2>
-        <div data-nav-group="profile-photo" className="flex flex-wrap items-center gap-3">
-          <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => pickPhoto(e.target.files?.[0])} />
-          <button data-nav className={`kp-btn kp-btn-sm ${shownPhoto ? 'kp-btn-active' : ''}`} onClick={() => fileRef.current?.click()}>
-            📷 {shownPhoto ? 'Cambiar mi foto' : 'Subir mi foto'}
-          </button>
-          {shownPhoto && (
-            <button data-nav className="kp-btn kp-btn-sm" onClick={() => setPhoto(null)}>
-              Quitar foto y usar un avatar
+      {canCustomize && (
+        <section className="kp-panel">
+          <h2 className="kp-panel-title">Tu avatar</h2>
+          <div data-nav-group="profile-photo" className="flex flex-wrap items-center gap-3">
+            <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => pickPhoto(e.target.files?.[0])} />
+            <button data-nav className={`kp-btn kp-btn-sm ${shownPhoto ? 'kp-btn-active' : ''}`} onClick={() => fileRef.current?.click()}>
+              📷 {shownPhoto ? 'Cambiar mi foto' : 'Subir mi foto'}
             </button>
-          )}
-        </div>
-        {AVATAR_FAMILIES.map(([family, list]) => (
-          <div key={family} className="w-full">
-            <p className="mb-2 text-sm font-semibold text-white/60">{family}</p>
-            <div data-nav-group={`avatars-${family}`} className="flex flex-wrap gap-2">
-              {list.map(([id, label]) => {
-                const on = !shownPhoto && avatar === id
-                return (
-                  <button
-                    key={id}
-                    data-nav
-                    title={label}
-                    aria-label={label}
-                    aria-pressed={on}
-                    onClick={() => {
-                      setAvatar(id)
-                      if (shownPhoto) setPhoto(null)
-                    }}
-                    className={`rounded-2xl p-0.5 transition focus-visible:scale-110 focus-visible:ring-4 focus-visible:ring-pulse-cyan ${on ? 'ring-4 ring-pulse-red' : ''}`}
-                  >
-                    <img src={avatarUrl(id)} alt="" className="h-14 w-14 rounded-xl md:h-16 md:w-16" />
-                  </button>
-                )
-              })}
-            </div>
+            {shownPhoto && (
+              <button data-nav className="kp-btn kp-btn-sm" onClick={() => setPhoto(null)}>
+                Quitar foto y usar un avatar
+              </button>
+            )}
           </div>
-        ))}
-      </section>
+          {AVATAR_FAMILIES.map(([family, list]) => (
+            <div key={family} className="w-full">
+              <p className="mb-2 text-sm font-semibold text-white/60">{family}</p>
+              <div data-nav-group={`avatars-${family}`} className="flex flex-wrap gap-2">
+                {list.map(([id, label]) => {
+                  const on = !shownPhoto && avatar === id
+                  return (
+                    <button
+                      key={id}
+                      data-nav
+                      title={label}
+                      aria-label={label}
+                      aria-pressed={on}
+                      onClick={() => {
+                        setAvatar(id)
+                        if (shownPhoto) setPhoto(null)
+                      }}
+                      className={`rounded-2xl p-0.5 transition focus-visible:scale-110 focus-visible:ring-4 focus-visible:ring-pulse-cyan ${on ? 'ring-4 ring-pulse-red' : ''}`}
+                    >
+                      <img src={avatarUrl(id)} alt="" className="h-14 w-14 rounded-xl md:h-16 md:w-16" />
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
 
       <section className="kp-panel">
         <h2 className="kp-panel-title">Tus géneros favoritos</h2>
@@ -351,77 +368,79 @@ function Editor({ profile }: { profile: ProfileData }) {
         )}
       </section>
 
-      <section className="kp-panel">
-        <h2 className="kp-panel-title">Apariencia</h2>
-        <p className="text-sm text-white/60">Los cambios se ven al momento. La letra se mantiene clara para que siempre se lea bien.</p>
-        <p className="text-sm font-semibold text-white/60">Color</p>
-        <div data-nav-group="look-accent" className="flex flex-wrap gap-3">
-          {ACCENTS.map(([id, label, rgb]) => (
-            <button
-              key={id}
-              data-nav
-              title={label}
-              aria-label={label}
-              aria-pressed={prefs.accent === id}
-              onClick={() => look({ accent: id })}
-              className={`h-11 w-11 rounded-full transition focus-visible:scale-110 focus-visible:ring-4 focus-visible:ring-white ${prefs.accent === id ? 'ring-4 ring-white' : ''}`}
-              style={{ background: `rgb(${rgb})` }}
-            />
-          ))}
-        </div>
-        <p className="text-sm font-semibold text-white/60">Fondo de la pantalla principal</p>
-        <div data-nav-group="look-background" className="flex flex-wrap gap-3">
-          {BACKGROUNDS.filter(([id]) => id !== 'foto').map(([id, label, css]) => (
-            <button
-              key={id}
-              data-nav
-              aria-pressed={prefs.background === id}
-              onClick={() => look({ background: id })}
-              className={`flex h-20 w-28 items-end overflow-hidden rounded-xl border border-white/15 p-1.5 text-left text-xs font-semibold text-white transition focus-visible:scale-105 focus-visible:ring-4 focus-visible:ring-pulse-cyan md:h-24 md:w-36 ${prefs.background === id ? 'ring-4 ring-pulse-cyan' : ''}`}
-              style={{ background: css }}
-            >
-              {prefs.background === id && '✓ '}
-              {label}
+      {canCustomize && (
+        <section className="kp-panel">
+          <h2 className="kp-panel-title">Apariencia</h2>
+          <p className="text-sm text-white/60">Los cambios se ven al momento. La letra se mantiene clara para que siempre se lea bien.</p>
+          <p className="text-sm font-semibold text-white/60">Color</p>
+          <div data-nav-group="look-accent" className="flex flex-wrap gap-3">
+            {ACCENTS.map(([id, label, rgb]) => (
+              <button
+                key={id}
+                data-nav
+                title={label}
+                aria-label={label}
+                aria-pressed={prefs.accent === id}
+                onClick={() => look({ accent: id })}
+                className={`h-11 w-11 rounded-full transition focus-visible:scale-110 focus-visible:ring-4 focus-visible:ring-white ${prefs.accent === id ? 'ring-4 ring-white' : ''}`}
+                style={{ background: `rgb(${rgb})` }}
+              />
+            ))}
+          </div>
+          <p className="text-sm font-semibold text-white/60">Fondo de la pantalla principal</p>
+          <div data-nav-group="look-background" className="flex flex-wrap gap-3">
+            {BACKGROUNDS.filter(([id]) => id !== 'foto').map(([id, label, css]) => (
+              <button
+                key={id}
+                data-nav
+                aria-pressed={prefs.background === id}
+                onClick={() => look({ background: id })}
+                className={`flex h-20 w-28 items-end overflow-hidden rounded-xl border border-white/15 p-1.5 text-left text-xs font-semibold text-white transition focus-visible:scale-105 focus-visible:ring-4 focus-visible:ring-pulse-cyan md:h-24 md:w-36 ${prefs.background === id ? 'ring-4 ring-pulse-cyan' : ''}`}
+                style={{ background: css }}
+              >
+                {prefs.background === id && '✓ '}
+                {label}
+              </button>
+            ))}
+            {hasBgPhoto && (
+              <button
+                data-nav
+                aria-pressed={prefs.background === 'foto'}
+                onClick={() => look({ background: 'foto' })}
+                className={`flex h-20 w-28 items-end overflow-hidden rounded-xl border border-white/15 p-1.5 text-left text-xs font-semibold text-white transition focus-visible:scale-105 focus-visible:ring-4 focus-visible:ring-pulse-cyan md:h-24 md:w-36 ${prefs.background === 'foto' ? 'ring-4 ring-pulse-cyan' : ''}`}
+                style={{ background: `url("${backgroundPhoto()}") center / cover` }}
+              >
+                {prefs.background === 'foto' && '✓ '}Mi foto
+              </button>
+            )}
+          </div>
+          <div data-nav-group="look-photo" className="flex flex-wrap items-center gap-3">
+            <input ref={bgFileRef} type="file" accept="image/*" className="hidden" onChange={(e) => pickBackground(e.target.files?.[0])} />
+            <button data-nav className="kp-btn kp-btn-sm" onClick={() => bgFileRef.current?.click()}>
+              🖼️ {hasBgPhoto ? 'Cambiar mi foto de fondo' : 'Usar una foto mía de fondo'}
             </button>
-          ))}
-          {hasBgPhoto && (
-            <button
-              data-nav
-              aria-pressed={prefs.background === 'foto'}
-              onClick={() => look({ background: 'foto' })}
-              className={`flex h-20 w-28 items-end overflow-hidden rounded-xl border border-white/15 p-1.5 text-left text-xs font-semibold text-white transition focus-visible:scale-105 focus-visible:ring-4 focus-visible:ring-pulse-cyan md:h-24 md:w-36 ${prefs.background === 'foto' ? 'ring-4 ring-pulse-cyan' : ''}`}
-              style={{ background: `url("${backgroundPhoto()}") center / cover` }}
-            >
-              {prefs.background === 'foto' && '✓ '}Mi foto
-            </button>
-          )}
-        </div>
-        <div data-nav-group="look-photo" className="flex flex-wrap items-center gap-3">
-          <input ref={bgFileRef} type="file" accept="image/*" className="hidden" onChange={(e) => pickBackground(e.target.files?.[0])} />
-          <button data-nav className="kp-btn kp-btn-sm" onClick={() => bgFileRef.current?.click()}>
-            🖼️ {hasBgPhoto ? 'Cambiar mi foto de fondo' : 'Usar una foto mía de fondo'}
-          </button>
-          {hasBgPhoto && (
-            <button
-              data-nav
-              className="kp-btn kp-btn-sm"
-              onClick={() => {
-                setBackgroundPhoto(null)
-                setHasBgPhoto(false)
-                if (prefs.background === 'foto') look({ background: 'default' })
-              }}
-            >
-              Quitar mi foto
-            </button>
-          )}
-        </div>
-        <p className="text-xs text-white/40">
-          {wideScreen()
-            ? 'En esta pantalla conviene una foto horizontal (acostada). Se recorta sola para llenar la pantalla.'
-            : 'En el teléfono conviene una foto vertical (parada). Se recorta sola para llenar la pantalla.'}{' '}
-          La foto se guarda solo en este dispositivo, así cada uno tiene la que le queda mejor.
-        </p>
-      </section>
+            {hasBgPhoto && (
+              <button
+                data-nav
+                className="kp-btn kp-btn-sm"
+                onClick={() => {
+                  setBackgroundPhoto(null)
+                  setHasBgPhoto(false)
+                  if (prefs.background === 'foto') look({ background: 'default' })
+                }}
+              >
+                Quitar mi foto
+              </button>
+            )}
+          </div>
+          <p className="text-xs text-white/40">
+            {wideScreen()
+              ? 'En esta pantalla conviene una foto horizontal (acostada). Se recorta sola para llenar la pantalla.'
+              : 'En el teléfono conviene una foto vertical (parada). Se recorta sola para llenar la pantalla.'}{' '}
+            La foto se guarda solo en este dispositivo, así cada uno tiene la que le queda mejor.
+          </p>
+        </section>
+      )}
 
       <section className="kp-panel">
         <h2 className="kp-panel-title">Al abrir la app</h2>

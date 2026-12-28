@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { DONATE_URL } from '../lib/config'
 import { focusFirst } from '../lib/spatial'
-import { cachedProfile } from '../lib/account'
+import { cachedProfile, perms } from '../lib/account'
 import { profileImage } from './Profile'
 import DeviceProfiles from './DeviceProfiles'
 import { kidsMode } from '../lib/profiles'
@@ -162,7 +162,7 @@ export default function More({ onBack, onOpenProfile, onAddProfile }: { onBack: 
             </section>
           )}
 
-          {statsEnabled() && (
+          {statsEnabled() && perms().requests && (
             <section className="kp-panel md:col-span-2">
               <h2 className="kp-panel-title">🎬 ¿Qué película quieres ver aquí?</h2>
               <p className="text-white/70">Escribe el nombre de la película (y el año, si lo sabes) que te gustaría que agreguemos. Leemos todas las sugerencias.</p>

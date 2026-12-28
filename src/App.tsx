@@ -5,7 +5,7 @@ import Details from './components/Details'
 import Downloads from './components/Downloads'
 import Admin from './components/Admin'
 import More from './components/More'
-import Profile from './components/Profile'
+import Profile, { SignIn } from './components/Profile'
 import Welcome from './components/Welcome'
 import MoveNotice from './components/MoveNotice'
 import ProfilePicker from './components/ProfilePicker'
@@ -16,7 +16,7 @@ import type { Series } from './types'
 import { codeFromLink } from './lib/party'
 import { deviceProfiles } from './lib/profiles'
 import { applyAppearance, backgroundCss } from './lib/appearance'
-import { cachedProfile } from './lib/account'
+import { accountsEnabled, cachedProfile, refreshProfile, signedInOnDevice } from './lib/account'
 import UpdateModal from './components/UpdateModal'
 import DownloadButtons from './components/DownloadButtons'
 import TopBar, { ExitDialog, canExit } from './components/TopBar'
@@ -38,6 +38,7 @@ import { Movie } from './types'
 // The admin panel has no visible button. It opens from #/admin, by holding the logo, or — on a TV
 // remote, where neither is possible — by typing this in the search box.
 const ADMIN_HASH = '#/admin'
+const ACCOUNT_CHECK_MS = 10 * 60 * 1000
 const ADMIN_SEARCH = '/admin'
 
 export default function App() {
@@ -103,6 +104,23 @@ export default function App() {
     return () => {
       clearInterval(timer)
       resume.then((h) => h.remove())
+    }
+  }, [])
+
+  // Signing in is required: until someone does on this device, the app is only the sign-in screen.
+  // The session is checked again every few minutes, so a profile the admin turns off or signs out
+  // leaves the app, and permission changes arrive without restarting it.
+  const [signedIn, setSignedIn] = useState(() => !accountsEnabled() || signedInOnDevice())
+  useEffect(() => {
+    const update = () => setSignedIn(!accountsEnabled() || signedInOnDevice())
+    window.addEventListener('kp-account-updated', update)
+    window.addEventListener('kp-profiles-updated', update)
+    refreshProfile()
+    const timer = setInterval(refreshProfile, ACCOUNT_CHECK_MS)
+    return () => {
+      window.removeEventListener('kp-account-updated', update)
+      window.removeEventListener('kp-profiles-updated', update)
+      clearInterval(timer)
     }
   }, [])
 
@@ -228,8 +246,16 @@ export default function App() {
     <div className={`min-h-screen text-white selection:bg-pulse-cyan selection:text-obsidian-950 font-sans ${background ? '' : 'bg-obsidian-950'}`}>
       {background && <div aria-hidden className="fixed inset-0 -z-10" style={{ background, backgroundColor: '#090A0F' }} />}
       <MoveNotice />
-      {picking && <ProfilePicker onDone={() => setPicking(false)} />}
-      {!picking && !welcomed && <Welcome onDone={finishWelcome} skipSplash={session('kp_picked')} />}
+      {!signedIn && view !== 'admin' && (
+        <div data-nav-scope className="fixed inset-0 z-[90] flex flex-col items-center justify-center gap-8 overflow-y-auto bg-obsidian-950 p-6">
+          <p className="text-4xl font-black text-white md:text-5xl">
+            Kino<span className="text-pulse-cyan">Pulse</span>
+          </p>
+          <SignIn gate />
+        </div>
+      )}
+      {signedIn && picking && <ProfilePicker onDone={() => setPicking(false)} />}
+      {signedIn && !picking && !welcomed && <Welcome onDone={finishWelcome} skipSplash={session('kp_picked')} />}
       {updateRequired && <UpdateModal />}
 
       {view === 'home' && !isNativeApp() && (
@@ -261,11 +287,11 @@ export default function App() {
         />
       )}
 
-      {view === 'home' && (
+      {signedIn && view === 'home' && (
         <TopBar searchQuery={searchQuery} onSearch={setSearchQuery} onExit={() => setExitOpen(true)} onSecret={() => setView('admin')} onOpenMore={() => setView('more')} onOpenProfile={() => setView('profile')} onPickProfile={() => setPicking(true)} onJoinParty={() => setJoinOpen(true)} />
       )}
 
-      {view === 'home' && (
+      {signedIn && view === 'home' && (
         <Home
           onOpen={openDetails}
           onPlay={playMovie}

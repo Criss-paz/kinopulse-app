@@ -10,7 +10,7 @@ import { Orientation } from '../lib/orientation'
 import { Pip } from '../lib/pip'
 import { isEpisodeId } from '../lib/series'
 import { useParty } from '../lib/party'
-import { claimScreen, MAX_SCREENS } from '../lib/account'
+import { claimScreen, refreshProfile, type ScreenClaim } from '../lib/account'
 import PartyOverlay, { actNote } from './PartyOverlay'
 
 const HIDE_AFTER = 3000
@@ -122,8 +122,10 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit, party
   const [nextIn, setNextIn] = useState<number | null>(null)
   // Android's floating window (picture-in-picture), when the viewer leaves the app mid-movie.
   const [pip, setPip] = useState(false)
-  // This profile already has MAX_SCREENS other players open: this one waits.
-  const [screensFull, setScreensFull] = useState(false)
+  // Why this player may not play: another one is open with the profile, the profile may not watch
+  // this (movies or series), or its session was closed. null = it may.
+  const [blocked, setBlocked] = useState<Exclude<ScreenClaim, 'ok'> | null>(null)
+  const screensFull = blocked !== null
   const screensFullRef = useRef(false)
   const lastTimeRef = useRef(0)
   // With the error or "next movie" card up, its buttons own the keys, not the player shortcuts.
@@ -223,12 +225,13 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit, party
   }, [playing, movie.id])
   useEffect(() => () => setWatching(null), [])
 
-  // Two players at most per profile: this one claims its place every minute while open. Over the
+  // One player at a time per profile: this one claims its place every minute while open. Over the
   // limit, it stops and says why; "Reintentar" claims again (e.g. after closing it on another device).
   const claim = useCallback(async () => {
-    const full = (await claimScreen(movie.id)) === 'limit'
+    const r = await claimScreen(movie.id)
+    const full = r !== 'ok'
     screensFullRef.current = full
-    setScreensFull(full)
+    setBlocked(full ? r : null)
     if (full) videoRef.current?.pause()
     return full
   }, [movie.id])
@@ -750,24 +753,48 @@ export default function Player({ movie, startAt = 0, next, onNext, onExit, party
       {screensFull && !error && (
         <div data-overlay className="absolute inset-0 z-40 grid place-items-center bg-black/90 p-6 text-center">
           <div className="flex max-w-xl flex-col items-center gap-5">
-            <p className="text-4xl">📺📺</p>
-            <p className="text-xl font-bold text-white md:text-2xl">Tu cuenta ya se está usando en {MAX_SCREENS} pantallas</p>
-            <p className="text-white/70">
-              Con un mismo correo se puede ver en {MAX_SCREENS} dispositivos a la vez (películas, series o salas de Ver juntos). Cierra la película en
-              alguno de ellos y vuelve a intentarlo.
-            </p>
+            {blocked === 'limit' ? (
+              <>
+                <p className="text-4xl">📺</p>
+                <p className="text-xl font-bold text-white md:text-2xl">Tu cuenta ya se está viendo en otra pantalla</p>
+                <p className="text-white/70">
+                  Puedes tener la sesión abierta en varios dispositivos, pero solo ver una cosa a la vez (película, serie o sala de Ver juntos). Cierra lo
+                  que se esté viendo en el otro dispositivo y vuelve a intentarlo.
+                </p>
+              </>
+            ) : blocked === 'signedOut' ? (
+              <>
+                <p className="text-4xl">🔒</p>
+                <p className="text-xl font-bold text-white md:text-2xl">Tu sesión se cerró</p>
+                <p className="text-white/70">La sesión de este dispositivo ya no está activa. Vuelve a entrar con tu correo para seguir viendo.</p>
+              </>
+            ) : (
+              <>
+                <p className="text-4xl">🔒</p>
+                <p className="text-xl font-bold text-white md:text-2xl">Tu cuenta no tiene acceso a {blocked === 'series' ? 'las series' : 'las películas'}</p>
+                <p className="text-white/70">Si crees que es un error, habla con el administrador de KinoPulse.</p>
+              </>
+            )}
             <div className="flex flex-wrap justify-center gap-3">
-              <button
-                data-nav
-                data-nav-autofocus
-                className="kp-btn kp-btn-primary"
-                onClick={async () => {
-                  if (!(await claim()) && !party) videoRef.current?.play().catch(() => setPlaying(false))
-                }}
-              >
-                ⟳ Reintentar
-              </button>
-              <button data-nav className="kp-btn" onClick={onExit}>
+              {blocked === 'limit' && (
+                <button
+                  data-nav
+                  data-nav-autofocus
+                  className="kp-btn kp-btn-primary"
+                  onClick={async () => {
+                    if (!(await claim()) && !party) videoRef.current?.play().catch(() => setPlaying(false))
+                  }}
+                >
+                  ⟳ Reintentar
+                </button>
+              )}
+              {blocked === 'signedOut' && (
+                // The server no longer knows the session: this signs the device out, and the app shows the sign-in.
+                <button data-nav data-nav-autofocus className="kp-btn kp-btn-primary" onClick={() => refreshProfile()}>
+                  Entrar de nuevo
+                </button>
+              )}
+              <button data-nav data-nav-autofocus={blocked === 'movies' || blocked === 'series' || undefined} className="kp-btn" onClick={onExit}>
                 ← Volver
               </button>
             </div>

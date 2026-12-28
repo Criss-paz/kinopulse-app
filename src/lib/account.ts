@@ -1,6 +1,6 @@
-import { deviceId, endpoint, statsEnabled } from './stats'
+import { deviceId, endpoint, platform, statsEnabled } from './stats'
 import { getAppearance, setAppearance } from './appearance'
-import { onAccountStored } from './profiles'
+import { deviceProfiles, onAccountStored, removeProfile } from './profiles'
 
 // The optional profile (worker/stats, /account). The session token lives on this device; the profile
 // is cached next to it so the app can show the name and avatar without waiting for the server.
@@ -16,7 +16,22 @@ export interface Profile {
   favorites: string[]
   notify: { requests: boolean; weekly: boolean; new: boolean }
   prefs: Prefs
+  /** What the admin lets this profile use (older workers don't send it: everything). */
+  perms?: Perms
 }
+
+export interface Perms {
+  movies: boolean
+  series: boolean
+  /** Ver juntos: create and join rooms. */
+  parties: boolean
+  /** Name, avatar, photo and colors. */
+  customize: boolean
+  /** Ask for movies (Más → Pedir una película). */
+  requests: boolean
+}
+
+const ALL_PERMS: Perms = { movies: true, series: true, parties: true, customize: true, requests: true }
 
 export interface Prefs {
   accent: string
@@ -51,6 +66,28 @@ export function cachedProfile(): Profile | null {
   }
 }
 
+// A kids profile has no session of its own: it watches under the device's (first) signed-in account,
+// whose limits and permissions it shares.
+const ownerAccount = () => deviceProfiles().find((p) => p.kind === 'account' && p.token)
+
+/** Someone signed in on this device: without it the app shows only the sign-in screen. */
+export const signedInOnDevice = () => !!accountToken() || !!ownerAccount()
+
+const ownerToken = () => accountToken() ?? ownerAccount()?.token ?? null
+
+/** What the profile in use may do (a kids profile: what its device's account may). */
+export function perms(): Perms {
+  let p = cachedProfile()
+  if (!p) {
+    try {
+      p = JSON.parse(ownerAccount()?.profile || 'null') as Profile | null
+    } catch {
+      p = null
+    }
+  }
+  return { ...ALL_PERMS, ...p?.perms }
+}
+
 function store(token: string | null, profile: Profile | null) {
   try {
     if (token) localStorage.setItem(TOKEN_KEY, token)
@@ -77,10 +114,10 @@ export const authHeader = (): Record<string, string> => {
   return t ? { Authorization: `Bearer ${t}` } : {}
 }
 
-async function call(path: string, body?: object): Promise<{ status: number; data: Record<string, unknown> }> {
+async function call(path: string, body?: object, token = accountToken()): Promise<{ status: number; data: Record<string, unknown> }> {
   const res = await fetch(endpoint(path), {
     method: body ? 'POST' : 'GET',
-    headers: { 'Content-Type': 'text/plain', ...authHeader() },
+    headers: { 'Content-Type': 'text/plain', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
     body: body ? JSON.stringify(body) : undefined,
     cache: 'no-store',
   })
@@ -109,10 +146,16 @@ export async function requestCode(email: string): Promise<'sent' | 'email' | 'li
   }
 }
 
-/** The profile on success; otherwise 'code' (wrong, with tries left), 'expired', 'tries' or 'network'. */
+/** How many devices may be signed in with one profile (the worker's MAX_DEVICES). */
+export const MAX_DEVICES = 4
+
+/**
+ * The profile on success; otherwise 'code' (wrong, with tries left), 'expired', 'tries', 'disabled'
+ * (the admin turned the profile off), 'devices' (already MAX_DEVICES signed in) or 'network'.
+ */
 export async function verifyCode(email: string, code: string): Promise<{ profile: Profile; created: boolean } | { error: string; left?: number }> {
   try {
-    const { status, data } = await call('/account/verify', { email, code })
+    const { status, data } = await call('/account/verify', { email, code, device: deviceId(), platform: platform() })
     if (status === 200) {
       store(data.token as string, data.profile as Profile)
       return { profile: data.profile as Profile, created: !!data.created }
@@ -125,7 +168,18 @@ export async function verifyCode(email: string, code: string): Promise<{ profile
 
 // Brings the cached profile up to date; a token the server no longer knows signs this device out.
 export async function refreshProfile(): Promise<void> {
-  if (!accountToken()) return
+  if (!accountToken()) {
+    // A kids profile: check the account it watches under; if that session is gone, so is it.
+    const owner = ownerAccount()
+    if (!owner) return
+    try {
+      const { status } = await call('/account', undefined, owner.token)
+      if (status === 401) removeProfile(owner.key)
+    } catch {
+      // offline: keep it
+    }
+    return
+  }
   try {
     const { status, data } = await call('/account')
     if (status === 200) store(accountToken(), data.profile as Profile)
@@ -162,18 +216,26 @@ export async function logout(): Promise<void> {
 }
 
 /** How many players a profile may have open at once (the worker's MAX_SCREENS). */
-export const MAX_SCREENS = 2
+export const MAX_SCREENS = 1
+
+export type ScreenClaim = 'ok' | 'limit' | 'movies' | 'series' | 'signedOut'
 
 /**
  * The player tells the server it is open with this movie (every minute) or closed (null).
- * 'limit' when the profile already has MAX_SCREENS other players open. Without a profile, offline
- * or with an older worker the movie just plays: the limit never stops anyone by mistake.
+ * 'limit' when the profile already has another player open; 'movies' / 'series' when the admin
+ * left that out of the profile; 'signedOut' when the session no longer works (signed out from the
+ * admin panel or the profile turned off). Offline or with an older worker the movie just plays: the
+ * limit never stops anyone by mistake.
  */
-export async function claimScreen(movieId: string | null): Promise<'ok' | 'limit'> {
-  if (!accountsEnabled() || !accountToken()) return 'ok'
+export async function claimScreen(movieId: string | null): Promise<ScreenClaim> {
+  const token = ownerToken()
+  if (!accountsEnabled() || !token) return 'ok'
   try {
-    const { status } = await call('/account/watch', { device: deviceId(), movie: movieId })
-    return status === 409 ? 'limit' : 'ok'
+    const { status, data } = await call('/account/watch', { device: deviceId(), movie: movieId }, token)
+    if (status === 409) return 'limit'
+    if (status === 403 && (data.error === 'movies' || data.error === 'series')) return data.error
+    if (status === 401) return 'signedOut'
+    return 'ok'
   } catch {
     return 'ok'
   }

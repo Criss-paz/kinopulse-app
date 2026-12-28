@@ -17,7 +17,10 @@
 //   GET  /account   POST /account {name, avatar, photo?, genres, favorites, notify}   (Authorization: Bearer <token>)
 //   POST /account/logout   POST /account/delete       (Bearer <token>)
 //   POST /account/watch {device, movie|null}  (Bearer <token>)  this player is open (every minute) or closed;
-//        409 when the profile already has two other players open
+//        409 when the profile already has another player open, 403 when its permissions leave that out
+//   GET  /admin/accounts                 (admin password)  every profile: state, permissions, devices, what it watches
+//   POST /admin/account {uid, disabled?, perms?}  (admin password)  turn a profile off/on or change what it may use
+//   POST /admin/session/revoke {uid, sid?}  (admin password)  sign out one device (sid) or all of them
 //   GET  /photo?u=UID&v=N                            a profile photo (public, cached)
 //   GET  /unsubscribe?u=TOKEN&t=requests|weekly|new|all   the link at the bottom of every mail
 //   POST /account/photo/remove {uid}  (admin password)  take down a profile photo
@@ -212,7 +215,7 @@ async function suggest(db, body, ua, request) {
   if (clean.length < 2) return false
   // Only profiles with an email may ask for movies.
   const account = await accountFrom(request, db)
-  if (!account) return false
+  if (!account || !parsePerms(account.perms).requests) return false
   const ts = now()
   const day = dayOf(ts)
   const { n } = await db.prepare(`SELECT COUNT(*) AS n FROM suggestions WHERE day = ?1 AND id = ?2`).bind(day, id).first()
@@ -508,6 +511,13 @@ const ACCOUNT_MIGRATIONS = [
   `ALTER TABLE accounts ADD COLUMN sync_code TEXT`,
   // When this profile last got the weekly digest (each one has its own day of the week).
   `ALTER TABLE accounts ADD COLUMN weekly_last INTEGER`,
+  // The admin can turn a profile off (it can't sign in or use its sessions) and choose what it may use.
+  `ALTER TABLE accounts ADD COLUMN disabled INTEGER NOT NULL DEFAULT 0`,
+  `ALTER TABLE accounts ADD COLUMN perms TEXT NOT NULL DEFAULT '{}'`,
+  // Which device each session is on, what kind it is, and when it was last used (for the admin panel).
+  `ALTER TABLE sessions ADD COLUMN device TEXT`,
+  `ALTER TABLE sessions ADD COLUMN label TEXT`,
+  `ALTER TABLE sessions ADD COLUMN last INTEGER`,
 ]
 
 const hex = (buf) => Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('')
@@ -536,6 +546,7 @@ function profileOf(a, env) {
     favorites: parseList(a.favorites),
     notify: { requests: !!a.n_requests, weekly: !!a.n_weekly, new: !!a.n_new },
     prefs: parsePrefs(a.prefs),
+    perms: parsePerms(a.perms),
   }
 }
 
@@ -558,17 +569,35 @@ function parsePrefs(raw) {
   }
 }
 
+// What a profile may use. Everything is on unless the admin turned it off.
+const PERMS = ['movies', 'series', 'parties', 'customize', 'requests']
+function parsePerms(raw) {
+  let p = {}
+  try {
+    p = typeof raw === 'string' ? JSON.parse(raw) : raw ?? {}
+  } catch {
+    p = {}
+  }
+  return Object.fromEntries(PERMS.map((k) => [k, p?.[k] !== false]))
+}
+
 const workerUrl = (env) => (env.WORKER_URL || 'https://kinopulse-stats.kinopulse.workers.dev').replace(/\/$/, '')
 const photoUrl = (env, uid, v) => `${workerUrl(env)}/photo?u=${uid}&v=${v}`
 
 const accountFrom = (request, db) => accountByToken(db, (request.headers.get('Authorization') || '').replace(/^Bearer /, ''))
 
+// A turned-off profile's sessions stop working at once (and work again if it is turned back on).
 async function accountByToken(db, token) {
   if (!/^[0-9a-f]{48}$/.test(token)) return null
-  return db
-    .prepare(`SELECT a.* FROM sessions s JOIN accounts a ON a.uid = s.uid WHERE s.token_hash = ?1`)
-    .bind(await sha256(token))
+  const hash = await sha256(token)
+  const a = await db
+    .prepare(`SELECT a.*, s.last AS session_last FROM sessions s JOIN accounts a ON a.uid = s.uid WHERE s.token_hash = ?1 AND a.disabled = 0`)
+    .bind(hash)
     .first()
+  // When the device last used it, for the admin panel: at most one write an hour per session.
+  const ts = now()
+  if (a && (a.session_last ?? 0) < ts - 3600) await db.prepare(`UPDATE sessions SET last = ?2 WHERE token_hash = ?1`).bind(hash, ts).run()
+  return a
 }
 
 // ---- Mail (Brevo) ----
@@ -705,7 +734,11 @@ async function requestCode(db, env, body, ip) {
   return ok ? { status: 200, sent: true } : { status: 502, error: 'mail' }
 }
 
-async function verifyCode(db, env, body) {
+// At most this many devices signed in with one profile; the admin can sign any of them out.
+const MAX_DEVICES = 4
+const KIND_LABEL = { tv: 'TV', phone: 'Celular', tablet: 'Tablet', pc: 'Computadora' }
+
+async function verifyCode(db, env, body, ua) {
   const email = String(body.email ?? '').trim().toLowerCase()
   const code = String(body.code ?? '').replace(/\D/g, '')
   if (!EMAIL.test(email) || code.length !== 6) return { status: 400, error: 'code' }
@@ -718,6 +751,16 @@ async function verifyCode(db, env, body) {
     return { status: 400, error: 'code', left: MAX_CODE_TRIES - row.tries - 1 }
   }
   let account = await db.prepare(`SELECT * FROM accounts WHERE email = ?1`).bind(email).first()
+  if (account?.disabled) return { status: 403, error: 'disabled' }
+  // The same device signing in again takes its old session's place instead of counting twice.
+  const device = UUID.test(body.device ?? '') ? body.device : null
+  if (account) {
+    const { n } = await db
+      .prepare(`SELECT COUNT(*) AS n FROM sessions WHERE uid = ?1 AND (?2 IS NULL OR device IS NULL OR device != ?2)`)
+      .bind(account.uid, device)
+      .first()
+    if (n >= MAX_DEVICES) return { status: 409, error: 'devices', max: MAX_DEVICES }
+  }
   if (!account) {
     const name = cleanText(email.split('@')[0].replace(/[._-]+/g, ' '), MAX_NAME_CHARS) || 'Cinéfilo'
     await db
@@ -729,7 +772,10 @@ async function verifyCode(db, env, body) {
   const token = randomToken()
   await db.batch([
     db.prepare(`DELETE FROM email_codes WHERE email = ?1`).bind(email),
-    db.prepare(`INSERT INTO sessions (token_hash, uid, created) VALUES (?1, ?2, ?3)`).bind(await sha256(token), account.uid, ts),
+    db.prepare(`DELETE FROM sessions WHERE uid = ?1 AND device = ?2`).bind(account.uid, device ?? ''),
+    db
+      .prepare(`INSERT INTO sessions (token_hash, uid, created, device, label, last) VALUES (?1, ?2, ?3, ?4, ?5, ?3)`)
+      .bind(await sha256(token), account.uid, ts, device, `${KIND_LABEL[kindOf(body.platform, ua)]} · ${browserOf(body.platform, ua)}`),
     db
       .prepare(
         `INSERT INTO email_log (email, first_requested, last_requested, verified_at) VALUES (?1, ?2, ?2, ?2)
@@ -741,6 +787,11 @@ async function verifyCode(db, env, body) {
 }
 
 async function saveProfile(db, env, account, body) {
+  // Without "customize", the name, avatar, photo and colors stay as they are; the rest can change.
+  if (!parsePerms(account.perms).customize) {
+    const prefs = parsePrefs(account.prefs)
+    body = { ...body, name: account.name, avatar: account.avatar, photo: undefined, prefs: { ...parsePrefs(body.prefs ?? account.prefs), accent: prefs.accent, background: prefs.background } }
+  }
   const name = cleanText(body.name, MAX_NAME_CHARS).replace(/\n/g, ' ')
   if (name.length < 2) return { status: 400, error: 'name' }
   const bad = badWordsIn(name)
@@ -786,9 +837,10 @@ async function deleteAccount(db, uid) {
   ])
 }
 
-// At most two players open at once per profile (a movie, an episode or a "Ver juntos" room). Each
-// player renews its claim every minute while open; a closed one stops counting after SCREEN_TTL_S.
-const MAX_SCREENS = 2
+// One player open at a time per profile (a movie, an episode or a "Ver juntos" room), however many
+// devices are signed in. Each player renews its claim every minute while open; a closed one stops
+// counting after SCREEN_TTL_S.
+const MAX_SCREENS = 1
 const SCREEN_TTL_S = 150
 const SCREEN_ITEM = /^kps?_\d{1,6}(_s\d{1,3}e\d{1,4})?$/
 
@@ -800,6 +852,8 @@ async function claimScreen(db, account, body) {
     return { status: 204 }
   }
   if (!SCREEN_ITEM.test(body.movie ?? '')) return { status: 400, error: 'movie' }
+  const kind = body.movie.startsWith('kps_') ? 'series' : 'movies'
+  if (!parsePerms(account.perms)[kind]) return { status: 403, error: kind }
   const ts = now()
   const { n } = await db
     .prepare(`SELECT COUNT(*) AS n FROM screens WHERE uid = ?1 AND device != ?2 AND last >= ?3`)
@@ -1064,6 +1118,7 @@ const partyRoom = (env, code) => env.PARTY.get(env.PARTY.idFromName(code))
 
 async function createParty(env, account, body) {
   if (!account) return { status: 401 }
+  if (!parsePerms(account.perms).parties) return { status: 403, error: 'parties' }
   if (!MOVIE.test(body?.movie ?? '')) return { status: 400 }
   for (let i = 0; i < 5; i++) {
     const code = Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => CODE_CHARS[b % CODE_CHARS.length]).join('')
@@ -1085,7 +1140,7 @@ async function joinParty(request, env, searchParams) {
   const code = searchParams.get('code') || ''
   const protocols = (request.headers.get('Sec-WebSocket-Protocol') || '').split(',').map((s) => s.trim())
   const account = protocols[0] === 'kp' ? await accountByToken(env.DB, protocols[1] || '') : null
-  if (!ROOM_CODE.test(code) || !account) return null
+  if (!ROOM_CODE.test(code) || !account || !parsePerms(account.perms).parties) return null
   // A kids profile has no account of its own: it comes in with the grown-up's session on that device,
   // under its own name and drawing, and the room keeps it out of the chat.
   const kids = searchParams.get('kids') === '1'
@@ -1113,6 +1168,69 @@ async function partiesForAdmin(db, from, to) {
     ).bind(from, to),
   ])
   return { live: live.results, perDay: perDay.results, recent: recent.results }
+}
+
+// ---- Accounts, for the admin panel ----
+
+async function accountsForAdmin(db) {
+  const ts = now()
+  const [accounts, sessions, screens] = await db.batch([
+    db.prepare(`SELECT uid, email, name, avatar, created, disabled, perms FROM accounts ORDER BY created DESC LIMIT 1000`),
+    db.prepare(`SELECT uid, substr(token_hash, 1, 12) AS sid, label, created, last FROM sessions ORDER BY COALESCE(last, created) DESC`),
+    db.prepare(`SELECT uid, movie FROM screens WHERE last >= ?1`).bind(ts - SCREEN_TTL_S),
+  ])
+  const byUid = (rows) => rows.reduce((m, r) => m.set(r.uid, [...(m.get(r.uid) ?? []), r]), new Map())
+  const sessionsOf = byUid(sessions.results)
+  const watchingOf = byUid(screens.results)
+  return {
+    maxDevices: MAX_DEVICES,
+    accounts: accounts.results.map((a) => {
+      const own = sessionsOf.get(a.uid) ?? []
+      return {
+        uid: a.uid,
+        email: a.email,
+        name: a.name,
+        avatar: a.avatar,
+        created: a.created,
+        disabled: !!a.disabled,
+        perms: parsePerms(a.perms),
+        lastSeen: own.reduce((t, s) => Math.max(t, s.last ?? s.created), 0) || null,
+        sessions: own.map(({ sid, label, created, last }) => ({ sid, label, created, last })),
+        watching: (watchingOf.get(a.uid) ?? []).map((w) => w.movie),
+      }
+    }),
+  }
+}
+
+async function updateAccount(db, body) {
+  if (!/^[0-9a-f]{16}$/.test(body.uid ?? '')) return false
+  const a = await db.prepare(`SELECT perms FROM accounts WHERE uid = ?1`).bind(body.uid).first()
+  if (!a) return false
+  const stmts = []
+  if (typeof body.disabled === 'boolean') {
+    stmts.push(db.prepare(`UPDATE accounts SET disabled = ?2 WHERE uid = ?1`).bind(body.uid, body.disabled ? 1 : 0))
+    // Turned off: whatever it is watching stops counting now (the player notices on its next minute).
+    if (body.disabled) stmts.push(db.prepare(`DELETE FROM screens WHERE uid = ?1`).bind(body.uid))
+  }
+  if (body.perms && typeof body.perms === 'object') {
+    const changed = PERMS.filter((k) => typeof body.perms[k] === 'boolean').map((k) => [k, body.perms[k]])
+    stmts.push(db.prepare(`UPDATE accounts SET perms = ?2 WHERE uid = ?1`).bind(body.uid, JSON.stringify({ ...parsePerms(a.perms), ...Object.fromEntries(changed) })))
+  }
+  if (!stmts.length) return false
+  await db.batch(stmts)
+  return true
+}
+
+// sid: the first 12 characters of the session's hash (what the panel lists); without it, every session.
+async function revokeSessions(db, body) {
+  if (!/^[0-9a-f]{16}$/.test(body.uid ?? '')) return false
+  if (body.sid !== undefined && !/^[0-9a-f]{12}$/.test(body.sid)) return false
+  await db.batch(
+    body.sid
+      ? [db.prepare(`DELETE FROM sessions WHERE uid = ?1 AND substr(token_hash, 1, 12) = ?2`).bind(body.uid, body.sid)]
+      : [db.prepare(`DELETE FROM sessions WHERE uid = ?1`).bind(body.uid), db.prepare(`DELETE FROM screens WHERE uid = ?1`).bind(body.uid)],
+  )
+  return true
 }
 
 // Answers that many clients ask for, kept at Cloudflare's edge for a while: the database has a daily
@@ -1187,7 +1305,7 @@ export default {
       }
       if (request.method === 'POST' && pathname === '/account/verify') {
         const body = await readBody(request)
-        const r = body ? await verifyCode(env.DB, env, body) : { status: 400 }
+        const r = body ? await verifyCode(env.DB, env, body, request.headers.get('User-Agent') || '') : { status: 400 }
         return reply(r.status, r)
       }
       if (pathname === '/account' || pathname === '/account/logout' || pathname === '/account/delete' || pathname === '/account/sync' || pathname === '/account/watch') {
@@ -1233,6 +1351,15 @@ export default {
         if (!body || !/^[0-9a-f]{16}$/.test(body.uid ?? '')) return reply(400)
         await env.DB.prepare(`UPDATE accounts SET photo = NULL WHERE uid = ?1`).bind(body.uid).run()
         return reply(204)
+      }
+      if (pathname === '/admin/accounts' || pathname === '/admin/account' || pathname === '/admin/session/revoke') {
+        const status = await authorize(request, env, env.DB)
+        if (status !== 200) return reply(status, { error: status })
+        if (request.method === 'GET' && pathname === '/admin/accounts') return reply(200, await accountsForAdmin(env.DB))
+        const body = request.method === 'POST' ? await readBody(request) : null
+        if (!body) return reply(400)
+        const ok = pathname === '/admin/account' ? await updateAccount(env.DB, body) : await revokeSessions(env.DB, body)
+        return reply(ok ? 204 : 400)
       }
       if (request.method === 'GET' && pathname === '/top') return reply(200, await cached('top', 1800, () => top(env.DB)), 'public, max-age=600')
       if (pathname === '/sync' && request.method === 'POST') {

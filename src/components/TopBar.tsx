@@ -6,6 +6,7 @@ import { CloseIcon, MenuIcon, PowerIcon, RefreshIcon, SearchIcon, UsersIcon } fr
 import { statsEnabled } from '../lib/stats'
 import { activeProfile, deviceProfiles } from '../lib/profiles'
 import { deviceProfileImage } from './ProfilePicker'
+import { perms } from '../lib/account'
 
 interface Props {
   searchQuery: string
@@ -105,7 +106,7 @@ export default function TopBar({ searchQuery, onSearch, onExit, onSecret, onOpen
           {searchOpen ? <CloseIcon /> : <SearchIcon />}
           <span className="hidden md:inline">{searchOpen ? 'Cerrar' : 'Buscar'}</span>
         </button>
-        {statsEnabled() && (
+        {statsEnabled() && perms().parties && (
           <button data-nav className="kp-btn kp-icon-btn" onClick={onJoinParty} aria-label="Ver juntos: unirme a una sala con un código">
             <UsersIcon />
             <span className="hidden md:inline">Ver juntos</span>

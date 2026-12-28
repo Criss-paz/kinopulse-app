@@ -21,7 +21,7 @@ import {
 import { focusEl, focusFirst } from '../lib/spatial'
 import { reportProblem, statsEnabled, type ReportKind } from '../lib/stats'
 import { CloseIcon, FilmIcon, StarIcon } from './Icons'
-import { cachedProfile } from '../lib/account'
+import { cachedProfile, perms } from '../lib/account'
 import { avatarUrl } from '../lib/avatars'
 import { profileImage } from './Profile'
 import { PinPad } from './Welcome'
@@ -303,7 +303,7 @@ export default function Details({ movie, onPlay, onOpen, onBack, invite, onParty
                 ⟲ Desde el principio
               </button>
             )}
-            {statsEnabled() && (
+            {statsEnabled() && perms().parties && (
               <button data-nav className="kp-btn" onClick={() => guard(startParty)} disabled={partyBusy}>
                 👥 {partyBusy ? 'Creando sala…' : 'Ver juntos'}
               </button>

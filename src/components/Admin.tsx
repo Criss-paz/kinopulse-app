@@ -4,6 +4,7 @@ import { categories, formatDuration, movies, refreshLiveCatalog } from '../lib/c
 import { focusFirst } from '../lib/spatial'
 import { fetchStats, markSuggestionDone, statsEnabled, StatsError, type Stats } from '../lib/stats'
 import AdminComments from './AdminComments'
+import AdminAccounts from './AdminAccounts'
 
 const PASS_KEY = 'kp_admin_pass'
 // The server keeps the totals for a minute: asking more often only spends its daily database reads.
@@ -572,6 +573,8 @@ export default function Admin({ onBack }: { onBack: () => void }) {
             )}
 
             {stats.parties && <PartiesPanel parties={stats.parties} />}
+
+            <AdminAccounts password={password} />
 
             {stats.emails && (
               <section className="kp-panel mt-6">
