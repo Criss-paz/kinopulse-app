@@ -20133,6 +20133,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_078c775a1b.mp4",
               "type": "mp4",
               "synopsis": "Cuando reaparecen rostros del pasado, «el hombre más visible de Nueva York» debe influir en la opinión pública."
+            },
+            {
+              "n": 8,
+              "title": "Locura para dos",
+              "duration": 54,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_8d2f1ab6f5.mp4",
+              "type": "mp4",
+              "synopsis": "Con su relación en una encrucijada, Joe le da un regalo a Bronte para probar su compromiso. Kate encuentra un hombro en el que apoyarse."
             }
           ]
         }
