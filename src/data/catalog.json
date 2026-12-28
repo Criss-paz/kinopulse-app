@@ -20149,6 +20149,14 @@
               "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_181acee30c.mp4",
               "type": "mp4",
               "synopsis": "Joe debe usar todas sus habilidades para liberarse del control financiero de los Lockwood. Kate recurre al engaño para lograr su objetivo."
+            },
+            {
+              "n": 10,
+              "title": "El final",
+              "duration": 55,
+              "stream": "https://huggingface.co/datasets/Criss-paz/kp-media-vault/resolve/main/kp_asset_6bbec2688f.mp4",
+              "type": "mp4",
+              "synopsis": "Joe comienza un nuevo y arriesgado capítulo con la esperanza de pasar la página. Pero como en todas las grandes historias, aún le espera un último giro."
             }
           ]
         }
